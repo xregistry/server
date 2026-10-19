@@ -9,7 +9,7 @@
     "entries": [
       {
         "subtest": {
-          "name": "TestTDSmoke",
+          "name": "TestSmoke",
           "status": "PASS",
           "pass": 60,
           "fail": 0,
@@ -390,7 +390,7 @@
     "entries": [
       {
         "subtest": {
-          "name": "TestTDSmoke",
+          "name": "TestSmoke",
           "status": "PASS",
           "pass": 60,
           "fail": 0,

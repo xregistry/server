@@ -9,7 +9,7 @@
     "entries": [
       {
         "subtest": {
-          "name": "TestTDSmoke",
+          "name": "TestSmoke",
           "status": "FAIL",
           "pass": 8,
           "fail": 4,
@@ -64,6 +64,26 @@
                   {
                     "status": "PASS",
                     "text": "TestSniff (cached)"
+                  },
+                  {
+                    "status": "PASS",
+                    "text": "'GET /model' MUST return 200"
+                  },
+                  {
+                    "status": "LOG",
+                    "text": "HTTP status: 200 OK"
+                  },
+                  {
+                    "status": "LOG",
+                    "text": "HTTP body: {\n"
+                  },
+                  {
+                    "status": "PASS",
+                    "text": "'GET /model' MUST return a non-empty body"
+                  },
+                  {
+                    "status": "FAIL",
+                    "text": "'GET /model' MUST return a JSON body"
                   },
                   {
                     "subtest": {
