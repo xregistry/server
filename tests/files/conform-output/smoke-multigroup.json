@@ -250,23 +250,23 @@
                   },
                   {
                     "status": "PASS",
-                    "text": "\"name\" MAY be present, but is missing"
+                    "text": "\"name\" MAY be present, and is absent"
                   },
                   {
                     "status": "PASS",
-                    "text": "\"description\" MAY be present, but is missing"
+                    "text": "\"description\" MAY be present, and is absent"
                   },
                   {
                     "status": "PASS",
-                    "text": "\"documentation\" MAY be present, but is missing"
+                    "text": "\"documentation\" MAY be present, and is absent"
                   },
                   {
                     "status": "PASS",
-                    "text": "\"icon\" MUST != \"\" (if present), but is missing"
+                    "text": "\"icon\" MUST != \"\" (if present), and is absent"
                   },
                   {
                     "status": "PASS",
-                    "text": "\"labels\" MAY be present, but is missing"
+                    "text": "\"labels\" MAY be present, and is absent"
                   },
                   {
                     "status": "PASS",
@@ -571,23 +571,23 @@
                   },
                   {
                     "status": "PASS",
-                    "text": "\"name\" MAY be present, but is missing"
+                    "text": "\"name\" MAY be present, and is absent"
                   },
                   {
                     "status": "PASS",
-                    "text": "\"description\" MAY be present, but is missing"
+                    "text": "\"description\" MAY be present, and is absent"
                   },
                   {
                     "status": "PASS",
-                    "text": "\"documentation\" MAY be present, but is missing"
+                    "text": "\"documentation\" MAY be present, and is absent"
                   },
                   {
                     "status": "PASS",
-                    "text": "\"icon\" MUST != \"\" (if present), but is missing"
+                    "text": "\"icon\" MUST != \"\" (if present), and is absent"
                   },
                   {
                     "status": "PASS",
-                    "text": "\"labels\" MAY be present, but is missing"
+                    "text": "\"labels\" MAY be present, and is absent"
                   },
                   {
                     "status": "PASS",
