@@ -3424,7 +3424,7 @@ Pass: 86   Fail: 5   Warn: 0   Skip: 3
    │  ├─ PASS: TestCapabilities (cached)
    │  ├─ PASS: TestGroups (cached)
    │  ├─ FAIL: GET /widgets?filter=widgetid=NULL
-   │  │  ├─ PASS: 'GET /widgets?filter=widgetid=NULL' MUST return 200
+   │  │  ├─ PASS: 'GET /widgets?filter=widgetid=NULL' MUST return 200 or 201
    │  │  ├─ 'GET /widgets?filter=widgetid=NULL' Body:
    │  │  │  not-json
    │  │  │$SPACE$SPACE
@@ -3432,7 +3432,7 @@ Pass: 86   Fail: 5   Warn: 0   Skip: 3
    │  │  │        body
    │  │  └─ FAIL: 'GET /widgets?filter=widgetid=NULL' MUST return a JSON body
    │  └─ FAIL: GET /widgets?filter=widgetid=null
-   │     ├─ PASS: 'GET /widgets?filter=widgetid=null' MUST return 200
+   │     ├─ PASS: 'GET /widgets?filter=widgetid=null' MUST return 200 or 201
    │     ├─ 'GET /widgets?filter=widgetid=null' Body:
    │     │  not-json
    │     │$SPACE$SPACE
@@ -3487,7 +3487,7 @@ Pass: 82   Fail: 5   Warn: 0   Skip: 3
    │  ├─ PASS: TestCapabilities (cached)
    │  ├─ PASS: TestGroups (cached)
    │  └─ FAIL: GET /widgets?filter=widgetid=NULL
-   │     ├─ PASS: 'GET /widgets?filter=widgetid=NULL' MUST return 200
+   │     ├─ PASS: 'GET /widgets?filter=widgetid=NULL' MUST return 200 or 201
    │     ├─ 'GET /widgets?filter=widgetid=NULL' Body:
    │     │  not-json
    │     │$SPACE$SPACE

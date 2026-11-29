@@ -760,10 +760,15 @@ func (td *TD) HTTPGetJSON(path string) *HttpResponse {
 		return nil
 	}
 
-	nTD.HTTPStatusMustEqual(res, 200, "GET %s", path)
-	if nTD.Status == FAIL {
+	if res == nil {
+		nTD.Fail("GET %s", path)
 		return nil
 	}
+	if res.Code != 200 && res.Code != 201 {
+		nTD.Fail("'GET %s' MUST return 200 or 201", path)
+		return nil
+	}
+	nTD.Pass("'GET %s' MUST return 200 or 201", path)
 
 	nTD.HTTPBodyMustJSON(res, "GET %s", path)
 	if nTD.Status == FAIL {

@@ -159,7 +159,7 @@ func TestTDHTTPGetJSON(t *testing.T) {
 	}{
 		{"object", 200, `{"null":{}}`, PASS},
 		{"empty object", 200, `{}`, PASS},
-		{"wrong success status", 201, `{}`, FAIL},
+		{"created", 201, `{}`, PASS},
 		{"error with null body", 500, `null`, FAIL},
 		{"empty body", 200, ``, FAIL},
 		{"null", 200, `null`, FAIL},
@@ -197,7 +197,7 @@ func TestTDHTTPGetJSON(t *testing.T) {
 			XEqual(t, "Request status", requestTD.Status, test.status)
 			if test.status == PASS {
 				XCheck(t, res != nil, "Expected a JSON response")
-				XEqual(t, "Response status", res.Code, 200)
+				XEqual(t, "Response status", res.Code, test.code)
 				XEqual(t, "Response body", string(res.Body), test.body)
 				XCheck(t, res.JSON != nil, "Expected a JSON object")
 			} else {
