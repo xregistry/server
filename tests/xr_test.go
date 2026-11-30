@@ -3554,11 +3554,11 @@ Pass: 79   Fail: 5   Warn: 0   Skip: 3
    │  ├─ SKIP: "shortself" - Capabilities not available
    │  ├─ PASS: "xid" (/) MUST = "/"
    │  ├─ PASS: "epoch" (1) MUST >= 0
-   │  ├─ PASS: "name" MAY be present, but is missing
-   │  ├─ PASS: "description" MAY be present, but is missing
-   │  ├─ PASS: "documentation" MAY be present, but is missing
-   │  ├─ PASS: "icon" MUST != "" (if present), but is missing
-   │  ├─ PASS: "labels" MAY be present, but is missing
+   │  ├─ PASS: "name" MAY be present, and is absent
+   │  ├─ PASS: "description" MAY be present, and is absent
+   │  ├─ PASS: "documentation" MAY be present, and is absent
+   │  ├─ PASS: "icon" MUST != "" (if present), and is absent
+   │  ├─ PASS: "labels" MAY be present, and is absent
    │  ├─ PASS: "createdat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
    │  ├─ PASS: "modifiedat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
    │  ├─ PASS: "capabilities" MUST NOT be present, and isn't
@@ -4193,18 +4193,18 @@ Pass: 16   Fail: 17   Warn: 1   Skip: 3
    │  │  └─ PASS: "registryid" (TestXRConformBasic) MUST >= "TestXRConformBasic"
    │  ├─ PASS: testing EXIST
    │  │  ├─ PASS: "registryid" MUST be present
-   │  │  ├─ PASS: FAIL: "name" MUST be present, but is missing
+   │  │  ├─ PASS: FAIL: "name" MUST be present, and is absent
    │  │  └─ PASS: FAIL: "registryid" (TestXRConformBasic) MUST be of type "int"
    │  ├─ PASS: testing OPTIONAL
    │  │  ├─ PASS: "registryid" (TestXRConformBasic) MUST = "TestXRConformBasic"
    │  │  ├─ PASS: FAIL: "registryid" (TestXRConformBasic) MUST = ""
    │  │  ├─ PASS: "registryid" (TestXRConformBasic) MUST != ""
    │  │  ├─ PASS: FAIL: "registryid" (TestXRConformBasic) MUST != "TestXRConformBasic"
-   │  │  └─ PASS: "name" MUST != "" (if present), but is missing
+   │  │  └─ PASS: "name" MUST != "" (if present), and is absent
    │  └─ PASS: testing REQUIRED
    │     ├─ PASS: "registryid" (TestXRConformBasic) MUST != ""
    │     ├─ PASS: "registryid" (TestXRConformBasic) MUST = "TestXRConformBasic"
-   │     └─ PASS: FAIL: "name" MUST be present, but is missing
+   │     └─ PASS: FAIL: "name" MUST be present, and is absent
    ├─ PASS: Timestamp testsQ
    │  ├─ PASS: EQ
    │  │  ├─ PASS: "createdat" (2026-08-23T02:04:59.263754424Z) MUST = "<timestamp>"
@@ -4221,23 +4221,23 @@ Pass: 16   Fail: 17   Warn: 1   Skip: 3
    │  │  ├─ PASS: "createdat" (2026-08-23T02:04:59.263754424Z) MAY = "2026-01-01T12:00:00Z"
    │  │  ├─ PASS: FAIL: "createdat" (2026-08-23T02:04:59.263754424Z) MUST = "2026/01/01T12:00:00"
    │  │  ├─ PASS: FAIL: "registryid" (TestXRConformBasic) MUST be of type "timestamp"
-   │  │  └─ PASS: FAIL: "description" MUST be present, but is missing
+   │  │  └─ PASS: FAIL: "description" MUST be present, and is absent
    │  ├─ PASS: NE
    │  │  ├─ PASS: "createdat" (2026-08-23T02:04:59.263754424Z) MUST != "2026-01-01T12:00:00Z"
    │  │  ├─ PASS: FAIL: "createdat" (2026-08-23T02:04:59.263754424Z) MUST != "2026-08-23T02:04:59.263754424Z"
    │  │  ├─ PASS: FAIL: "createdat" (2026-08-23T02:04:59.263754424Z) MUST != "<timestamp>"
    │  │  ├─ PASS: FAIL: "createdat" (2026-08-23T02:04:59.263754424Z) MUST != "<timestamp>"
-   │  │  ├─ PASS: FAIL: "foo" MUST be present, but is missing
+   │  │  ├─ PASS: FAIL: "foo" MUST be present, and is absent
    │  │  ├─ PASS: "createdat" (2026-08-23T02:04:59.263754424Z) SHOULD != "2026-01-01T12:00:00Z"
    │  │  ├─ PASS: WARN: "createdat" (2026-08-23T02:04:59.263754424Z) SHOULD != "2026-08-23T02:04:59.263754424Z"
    │  │  ├─ PASS: WARN: "createdat" (2026-08-23T02:04:59.263754424Z) SHOULD != "<timestamp>"
    │  │  ├─ PASS: WARN: "createdat" (2026-08-23T02:04:59.263754424Z) SHOULD != "<timestamp>"
-   │  │  ├─ PASS: FAIL: "foo" MUST be present, but is missing
+   │  │  ├─ PASS: FAIL: "foo" MUST be present, and is absent
    │  │  ├─ PASS: "createdat" (2026-08-23T02:04:59.263754424Z) MAY != "2026-01-01T12:00:00Z"
    │  │  ├─ PASS: "createdat" (2026-08-23T02:04:59.263754424Z) MAY != "2026-08-23T02:04:59.263754424Z"
    │  │  ├─ PASS: "createdat" (2026-08-23T02:04:59.263754424Z) MAY != "<timestamp>"
    │  │  ├─ PASS: "createdat" (2026-08-23T02:04:59.263754424Z) MAY != "<timestamp>"
-   │  │  └─ PASS: FAIL: "foo" MUST be present, but is missing
+   │  │  └─ PASS: FAIL: "foo" MUST be present, and is absent
    │  ├─ PASS: LT
    │  │  ├─ PASS: "createdat" (2026-08-23T02:04:59.263754424Z) MUST < "3026-01-01T12:00:00Z"
    │  │  ├─ PASS: FAIL: "createdat" (2026-08-23T02:04:59.263754424Z) MUST < "2026-01-01T12:00:00Z"
@@ -4267,7 +4267,7 @@ Pass: 16   Fail: 17   Warn: 1   Skip: 3
    │     ├─ PASS: "createdat" (2026-08-23T02:04:59.263754424Z) MUST = "2026-08-23T02:04:59.263754424Z"
    │     ├─ PASS: FAIL: "createdat" (2026-08-23T02:04:59.263754424Z) MUST = "2026-01-01T12:00:00Z"
    │     ├─ PASS: FAIL: "createdat" (2026-08-23T02:04:59.263754424Z) MUST != "2026-08-23T02:04:59.263754424Z"
-   │     └─ PASS: "foo" MUST != "ts" (if present), but is missing
+   │     └─ PASS: "foo" MUST != "ts" (if present), and is absent
    ├─ PASS: Int checks
    │  ├─ PASS: EQ
    │  │  ├─ PASS: "epoch" (4) MUST = 4
@@ -4327,7 +4327,7 @@ Pass: 16   Fail: 17   Warn: 1   Skip: 3
    │     ├─ PASS: FAIL: "epoch" (4) MUST = 10000
    │     ├─ PASS: "epoch" (4) MUST = 4
    │     ├─ PASS: FAIL: "epoch" (4) MUST != 4
-   │     └─ PASS: "foo" MUST != 1 (if present), but is missing
+   │     └─ PASS: "foo" MUST != 1 (if present), and is absent
    ├─ PASS: Float/decimal tests
    │  ├─ PASS: EQ
    │  │  ├─ PASS: "dec" (1.1) MUST = 1.1
@@ -4387,7 +4387,7 @@ Pass: 16   Fail: 17   Warn: 1   Skip: 3
    │     ├─ PASS: FAIL: "dec" (1.1) MUST = 10000
    │     ├─ PASS: "dec" (1.1) MUST = 1.1
    │     ├─ PASS: FAIL: "dec" (1.1) MUST != 1.1
-   │     └─ PASS: "foo" MUST != 0 (if present), but is missing
+   │     └─ PASS: "foo" MUST != 0 (if present), and is absent
    ├─ PASS: Bool checks
    │  ├─ PASS: EQ
    │  │  ├─ PASS: "bool" (true) MUST = true
@@ -4438,7 +4438,7 @@ Pass: 16   Fail: 17   Warn: 1   Skip: 3
    │     ├─ PASS: FAIL: "bool" (true) MUST = false
    │     ├─ PASS: "bool" (true) MUST = true
    │     ├─ PASS: FAIL: "bool" (true) MUST != true
-   │     └─ PASS: "foo" MUST != true (if present), but is missing
+   │     └─ PASS: "foo" MUST != true (if present), and is absent
    └─ PASS: Exists checks
       ├─ PASS: MUST
       │  ├─ PASS: "xid" MUST be present
@@ -4446,11 +4446,11 @@ Pass: 16   Fail: 17   Warn: 1   Skip: 3
       │  ├─ PASS: "epoch" MUST be present
       │  ├─ PASS: "createdat" MUST be present
       │  ├─ PASS: FAIL: "xid" (/) MUST be of type "timestamp"
-      │  ├─ PASS: FAIL: "foo" MUST be present, but is missing
-      │  ├─ PASS: FAIL: "name" MUST be present, but is missing
-      │  ├─ PASS: FAIL: "name" MUST be present, but is missing
-      │  ├─ PASS: FAIL: "foo" MUST be present, but is missing
-      │  ├─ PASS: FAIL: "foo" MUST be present, but is missing
+      │  ├─ PASS: FAIL: "foo" MUST be present, and is absent
+      │  ├─ PASS: FAIL: "name" MUST be present, and is absent
+      │  ├─ PASS: FAIL: "name" MUST be present, and is absent
+      │  ├─ PASS: FAIL: "foo" MUST be present, and is absent
+      │  ├─ PASS: FAIL: "foo" MUST be present, and is absent
       │  └─ PASS: FAIL: "epoch" (4) MUST be of type "string"
       ├─ PASS: SHOULD
       │  ├─ PASS: "xid" SHOULD be present
@@ -4458,23 +4458,23 @@ Pass: 16   Fail: 17   Warn: 1   Skip: 3
       │  ├─ PASS: "epoch" SHOULD be present
       │  ├─ PASS: "createdat" SHOULD be present
       │  ├─ PASS: FAIL: "xid" (/) MUST be of type "timestamp"
-      │  ├─ PASS: WARN: "foo" SHOULD be present, but is missing
-      │  ├─ PASS: WARN: "name" SHOULD be present, but is missing
-      │  ├─ PASS: WARN: "name" SHOULD be present, but is missing
-      │  ├─ PASS: WARN: "foo" SHOULD be present, but is missing
-      │  ├─ PASS: WARN: "foo" SHOULD be present, but is missing
+      │  ├─ PASS: WARN: "foo" SHOULD be present, and is absent
+      │  ├─ PASS: WARN: "name" SHOULD be present, and is absent
+      │  ├─ PASS: WARN: "name" SHOULD be present, and is absent
+      │  ├─ PASS: WARN: "foo" SHOULD be present, and is absent
+      │  ├─ PASS: WARN: "foo" SHOULD be present, and is absent
       │  └─ PASS: FAIL: "epoch" (4) MUST be of type "string"
       ├─ PASS: MAY
       │  ├─ PASS: "xid" MAY be present
       │  ├─ PASS: "registryid" MAY be present
       │  ├─ PASS: "epoch" MAY be present
       │  ├─ PASS: "createdat" MAY be present
-      │  ├─ PASS: "foo" MAY be present, but is missing
+      │  ├─ PASS: "foo" MAY be present, and is absent
       │  ├─ PASS: FAIL: "xid" (/) MUST be of type "timestamp"
-      │  ├─ PASS: "name" MAY be present, but is missing
-      │  ├─ PASS: "name" MAY be present, but is missing
-      │  ├─ PASS: "foo" MAY be present, but is missing
-      │  ├─ PASS: "foo" MAY be present, but is missing
+      │  ├─ PASS: "name" MAY be present, and is absent
+      │  ├─ PASS: "name" MAY be present, and is absent
+      │  ├─ PASS: "foo" MAY be present, and is absent
+      │  ├─ PASS: "foo" MAY be present, and is absent
       │  └─ PASS: FAIL: "epoch" (4) MUST be of type "string"
       ├─ PASS: MUST NOT
       │  ├─ PASS: FAIL: "xid" MUST NOT be present, but is

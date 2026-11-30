@@ -1011,7 +1011,7 @@ func (td *TD) ObjCheck(obj map[string]any, attr string, args ...any) {
 			if text != "" {
 				td.Fail(text)
 			} else {
-				td.Fail("%q MUST be present, but is missing", attr)
+				td.Fail("%q MUST be present, and is absent", attr)
 			}
 			return
 		}
@@ -1032,7 +1032,7 @@ func (td *TD) ObjCheck(obj map[string]any, attr string, args ...any) {
 			}
 			op = fmt.Sprintf("%s %v (if present)", op, expNice)
 		}
-		what := fmt.Sprintf("%q %s %s, but is missing",
+		what := fmt.Sprintf("%q %s %s, and is absent",
 			attr, must, op)
 
 		if text != "" {
