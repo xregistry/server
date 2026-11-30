@@ -7,10 +7,10 @@ metadata:
 spec:
   containers:
   - image: ghcr.io/xregistry/xrserver
-    imagePullPolicy: Never
+    imagePullPolicy: IfNotPresent
     name: xrserver
     command: [ "/xrserver" ]
-    args: [ "--recreate" ]
+    args: [ "-vv" ]
     ports:
     - containerPort: 8080
       protocol: TCP

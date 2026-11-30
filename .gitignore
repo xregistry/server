@@ -26,6 +26,8 @@
 /.devimage
 /.xrlint
 /.ui.tar
+/.k3dtest
+/.benchmark
 
 # Junk
 /hostit
