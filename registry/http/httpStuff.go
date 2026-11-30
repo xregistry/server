@@ -659,6 +659,12 @@ func HTTPGETContent(info *registry.RequestInfo) *XRError {
 		return (xErr)
 	}
 
+	selfAny := registry.SpecProps["self"].Internals.GetFn(entity)
+	if self, ok := selfAny.(string); ok {
+		httpWriter.SetHeader("xRegistry-detailsurl",
+			EncodeHeaderValue(self+"$details"))
+	}
+
 	if info.VersionUID == "" {
 		httpWriter.SetHeader("xRegistry-versionscount",
 			fmt.Sprintf("%d", versionsCount))

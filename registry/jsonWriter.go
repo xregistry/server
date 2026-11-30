@@ -330,18 +330,18 @@ func (jw *JsonWriter) WriteEntity() *XRError {
 			return nil
 		}
 
+		if addSpace {
+			jw.Printf("%s\n", extra)
+			extra = ""
+			addSpace = false
+		}
+
 		// "RESOURCE" has a special serialization func
 		if e.Type == ENTITY_RESOURCE || e.Type == ENTITY_VERSION {
 			rm := e.GetResourceModel()
 			if rm.GetHasDocument() && key == rm.Singular {
 				return SerializeResourceContents(jw, jw.Entity, &extra)
 			}
-		}
-
-		if addSpace {
-			jw.Printf("%s\n", extra)
-			extra = ""
-			addSpace = false
 		}
 
 		buf := []byte(nil)
