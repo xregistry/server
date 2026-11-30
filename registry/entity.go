@@ -1117,10 +1117,9 @@ func InitOrderedSpecProps() {
 			},
 		},
 		{
-			Name:      "documenturl",
-			Type:      STRING,
-			ReadOnly:  true,
-			Immutable: true,
+			Name:     "documenturl",
+			Type:     STRING,
+			ReadOnly: true,
 
 			Internals: &AttrInternals{
 				Types:     StrTypes(ENTITY_VERSION),

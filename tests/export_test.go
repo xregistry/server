@@ -943,8 +943,7 @@ func TestExportBasic(t *testing.T) {
               "documenturl": {
                 "name": "documenturl",
                 "type": "string",
-                "readonly": true,
-                "immutable": true
+                "readonly": true
               }
             },
             "resourceattributes": {

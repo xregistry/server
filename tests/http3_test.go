@@ -651,8 +651,7 @@ func TestHTTPModelSource(t *testing.T) {
               "documenturl": {
                 "name": "documenturl",
                 "type": "string",
-                "readonly": true,
-                "immutable": true
+                "readonly": true
               }
             },
             "resourceattributes": {
@@ -5666,6 +5665,1896 @@ func TestHTTPHeaderEncoding(t *testing.T) {
   },
   "txid": "xxx",
   "source": "xxx"
+}
+`,
+	})
+}
+
+// Tests the "documenturl" attribute and the "xRegistry-documenturl" and
+// "xRegistry-detailsurl" HTTP headers:
+// - hasdocument true/false
+// - local content, fileurl and fileproxyurl
+// - xref set/unset
+// - ?doc (docview) set/unset
+// - default and non-default Versions, collections, inlining and writes
+func TestHTTPDocumentURL(t *testing.T) {
+	reg := NewRegistry("TestHTTPDocumentURL")
+	defer PassDeleteReg(t, reg)
+
+	XHTTP(t, reg, "PUT", "/modelsource", `{
+  "groups": {
+    "dirs": {
+      "singular": "dir",
+      "resources": {
+        "files": { "singular": "file" },
+        "nofiles": { "singular": "nofile", "hasdocument": false }
+      }
+    }
+  }
+}`, 200, "*")
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "hasdoc=true: create w/ content",
+		URL:    "/dirs/d1/files/f1",
+		Method: "PUT",
+		ReqHeaders: []string{
+			"Content-Type: text/plain",
+		},
+		ReqBody: `hello`,
+		Code:    201,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
+			"Location: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.071284277Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: f1",
+			"xRegistry-isdefault: true",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f1/meta",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.071284277Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-versionid: 1",
+			"xRegistry-versionscount: 1",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
+			"xRegistry-xid: /dirs/d1/files/f1",
+		},
+		ResBody: `hello`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "hasdoc=true: GET content",
+		URL:    "/dirs/d1/files/f1",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.071284277Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: f1",
+			"xRegistry-isdefault: true",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f1/meta",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.071284277Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-versionid: 1",
+			"xRegistry-versionscount: 1",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
+			"xRegistry-xid: /dirs/d1/files/f1",
+		},
+		ResBody: `hello`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET $details",
+		URL:        "/dirs/d1/files/f1$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f1",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/f1$details",
+  "xid": "/dirs/d1/files/f1",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.071284277Z",
+  "modifiedat": "2026-11-30T18:06:30.071284277Z",
+  "ancestorid": "1",
+  "contenttype": "text/plain",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET $details?doc",
+		URL:        "/dirs/d1/files/f1$details?doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f1",
+  "self": "#",
+  "xid": "/dirs/d1/files/f1",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET content?doc",
+		URL:        "/dirs/d1/files/f1?doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f1",
+  "self": "#",
+  "xid": "/dirs/d1/files/f1",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "hasdoc=true: GET version content",
+		URL:    "/dirs/d1/files/f1/versions/1",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.071284277Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/1",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: f1",
+			"xRegistry-isdefault: true",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.071284277Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/1",
+			"xRegistry-versionid: 1",
+			"xRegistry-xid: /dirs/d1/files/f1/versions/1",
+		},
+		ResBody: `hello`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET version $details",
+		URL:        "/dirs/d1/files/f1/versions/1$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f1",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+  "xid": "/dirs/d1/files/f1/versions/1",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.071284277Z",
+  "modifiedat": "2026-11-30T18:06:30.071284277Z",
+  "ancestorid": "1",
+  "contenttype": "text/plain",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/1"
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET meta (no doc attrs)",
+		URL:        "/dirs/d1/files/f1/meta",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f1",
+  "self": "http://localhost:8181/dirs/d1/files/f1/meta",
+  "xid": "/dirs/d1/files/f1/meta",
+  "epoch": 1,
+  "createdat": "2026-11-30T18:06:30.071284277Z",
+  "modifiedat": "2026-11-30T18:06:30.071284277Z",
+  "readonly": false,
+
+  "defaultversionid": "1",
+  "defaultversionurl": "http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+  "defaultversionsticky": false
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "hasdoc=true: create v2 (v1 no longer default)",
+		URL:    "/dirs/d1/files/f1/versions/2",
+		Method: "PUT",
+		ReqHeaders: []string{
+			"Content-Type: text/plain",
+		},
+		ReqBody: `world`,
+		Code:    201,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/2",
+			"Location: http://localhost:8181/dirs/d1/files/f1/versions/2",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.078039126Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/2$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/2",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: f1",
+			"xRegistry-isdefault: true",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.078039126Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/2",
+			"xRegistry-versionid: 2",
+			"xRegistry-xid: /dirs/d1/files/f1/versions/2",
+		},
+		ResBody: `world`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "hasdoc=true: GET default is v2",
+		URL:    "/dirs/d1/files/f1",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/2",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.078039126Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: f1",
+			"xRegistry-isdefault: true",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f1/meta",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.078039126Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-versionid: 2",
+			"xRegistry-versionscount: 2",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
+			"xRegistry-xid: /dirs/d1/files/f1",
+		},
+		ResBody: `world`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET v1 $details not default",
+		URL:        "/dirs/d1/files/f1/versions/1$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f1",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+  "xid": "/dirs/d1/files/f1/versions/1",
+  "epoch": 1,
+  "isdefault": false,
+  "createdat": "2026-11-30T18:06:30.071284277Z",
+  "modifiedat": "2026-11-30T18:06:30.071284277Z",
+  "ancestorid": "1",
+  "contenttype": "text/plain",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/1"
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET versions collection",
+		URL:        "/dirs/d1/files/f1/versions",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "1": {
+    "fileid": "f1",
+    "versionid": "1",
+    "self": "http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+    "xid": "/dirs/d1/files/f1/versions/1",
+    "epoch": 1,
+    "isdefault": false,
+    "createdat": "2026-11-30T18:06:30.071284277Z",
+    "modifiedat": "2026-11-30T18:06:30.071284277Z",
+    "ancestorid": "1",
+    "contenttype": "text/plain",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/1"
+  },
+  "2": {
+    "fileid": "f1",
+    "versionid": "2",
+    "self": "http://localhost:8181/dirs/d1/files/f1/versions/2$details",
+    "xid": "/dirs/d1/files/f1/versions/2",
+    "epoch": 1,
+    "isdefault": true,
+    "createdat": "2026-11-30T18:06:30.078039126Z",
+    "modifiedat": "2026-11-30T18:06:30.078039126Z",
+    "ancestorid": "1",
+    "contenttype": "text/plain",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/2"
+  }
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET versions collection ?doc",
+		URL:        "/dirs/d1/files/f1/versions?doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "1": {
+    "fileid": "f1",
+    "versionid": "1",
+    "self": "#/1",
+    "xid": "/dirs/d1/files/f1/versions/1",
+    "epoch": 1,
+    "isdefault": false,
+    "createdat": "2026-11-30T18:06:30.071284277Z",
+    "modifiedat": "2026-11-30T18:06:30.071284277Z",
+    "ancestorid": "1",
+    "contenttype": "text/plain"
+  },
+  "2": {
+    "fileid": "f1",
+    "versionid": "2",
+    "self": "#/2",
+    "xid": "/dirs/d1/files/f1/versions/2",
+    "epoch": 1,
+    "isdefault": true,
+    "createdat": "2026-11-30T18:06:30.078039126Z",
+    "modifiedat": "2026-11-30T18:06:30.078039126Z",
+    "ancestorid": "1",
+    "contenttype": "text/plain"
+  }
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET resources collection",
+		URL:        "/dirs/d1/files",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "f1": {
+    "fileid": "f1",
+    "versionid": "2",
+    "self": "http://localhost:8181/dirs/d1/files/f1$details",
+    "xid": "/dirs/d1/files/f1",
+    "epoch": 1,
+    "isdefault": true,
+    "createdat": "2026-11-30T18:06:30.078039126Z",
+    "modifiedat": "2026-11-30T18:06:30.078039126Z",
+    "ancestorid": "1",
+    "contenttype": "text/plain",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
+    "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
+
+    "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
+    "versionscount": 2
+  }
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET resources collection ?doc",
+		URL:        "/dirs/d1/files?doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "f1": {
+    "fileid": "f1",
+    "self": "#/f1",
+    "xid": "/dirs/d1/files/f1",
+
+    "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
+
+    "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
+    "versionscount": 2
+  }
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "hasdoc=true: create JSON content",
+		URL:    "/dirs/d1/files/f2",
+		Method: "PUT",
+		ReqHeaders: []string{
+			"Content-Type: application/json",
+		},
+		ReqBody: `{"a":1}`,
+		Code:    201,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/f2/versions/1",
+			"Location: http://localhost:8181/dirs/d1/files/f2",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.08230392Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f2$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f2",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: f2",
+			"xRegistry-isdefault: true",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f2/meta",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.08230392Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f2",
+			"xRegistry-versionid: 1",
+			"xRegistry-versionscount: 1",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f2/versions",
+			"xRegistry-xid: /dirs/d1/files/f2",
+		},
+		ResBody: `{"a":1}`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET $details?inline=file",
+		URL:        "/dirs/d1/files/f2$details?inline=file",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f2",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/f2$details",
+  "xid": "/dirs/d1/files/f2",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.08230392Z",
+  "modifiedat": "2026-11-30T18:06:30.08230392Z",
+  "ancestorid": "1",
+  "contenttype": "application/json",
+
+  "file": {
+    "a": 1
+  },
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET $details?inline=file&doc",
+		URL:        "/dirs/d1/files/f2$details?inline=file&doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f2",
+  "self": "#",
+  "xid": "/dirs/d1/files/f2",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET group ?inline=files.versions",
+		URL:        "/dirs/d1?inline=files.versions",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "dirid": "d1",
+  "self": "http://localhost:8181/dirs/d1",
+  "xid": "/dirs/d1",
+  "epoch": 2,
+  "createdat": "2026-11-30T18:06:30.071284277Z",
+  "modifiedat": "2026-11-30T18:06:30.08230392Z",
+
+  "files": {
+    "f1": {
+      "fileid": "f1",
+      "versionid": "2",
+      "self": "http://localhost:8181/dirs/d1/files/f1$details",
+      "xid": "/dirs/d1/files/f1",
+      "epoch": 1,
+      "isdefault": true,
+      "createdat": "2026-11-30T18:06:30.078039126Z",
+      "modifiedat": "2026-11-30T18:06:30.078039126Z",
+      "ancestorid": "1",
+      "contenttype": "text/plain",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
+      "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
+
+      "versions": {
+        "1": {
+          "fileid": "f1",
+          "versionid": "1",
+          "self": "http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+          "xid": "/dirs/d1/files/f1/versions/1",
+          "epoch": 1,
+          "isdefault": false,
+          "createdat": "2026-11-30T18:06:30.071284277Z",
+          "modifiedat": "2026-11-30T18:06:30.071284277Z",
+          "ancestorid": "1",
+          "contenttype": "text/plain",
+
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/1"
+        },
+        "2": {
+          "fileid": "f1",
+          "versionid": "2",
+          "self": "http://localhost:8181/dirs/d1/files/f1/versions/2$details",
+          "xid": "/dirs/d1/files/f1/versions/2",
+          "epoch": 1,
+          "isdefault": true,
+          "createdat": "2026-11-30T18:06:30.078039126Z",
+          "modifiedat": "2026-11-30T18:06:30.078039126Z",
+          "ancestorid": "1",
+          "contenttype": "text/plain",
+
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/2"
+        }
+      },
+      "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
+      "versionscount": 2
+    },
+    "f2": {
+      "fileid": "f2",
+      "versionid": "1",
+      "self": "http://localhost:8181/dirs/d1/files/f2$details",
+      "xid": "/dirs/d1/files/f2",
+      "epoch": 1,
+      "isdefault": true,
+      "createdat": "2026-11-30T18:06:30.08230392Z",
+      "modifiedat": "2026-11-30T18:06:30.08230392Z",
+      "ancestorid": "1",
+      "contenttype": "application/json",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f2",
+
+      "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
+
+      "versions": {
+        "1": {
+          "fileid": "f2",
+          "versionid": "1",
+          "self": "http://localhost:8181/dirs/d1/files/f2/versions/1$details",
+          "xid": "/dirs/d1/files/f2/versions/1",
+          "epoch": 1,
+          "isdefault": true,
+          "createdat": "2026-11-30T18:06:30.08230392Z",
+          "modifiedat": "2026-11-30T18:06:30.08230392Z",
+          "ancestorid": "1",
+          "contenttype": "application/json",
+
+          "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/1"
+        }
+      },
+      "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
+      "versionscount": 1
+    }
+  },
+  "filesurl": "http://localhost:8181/dirs/d1/files",
+  "filescount": 2,
+  "nofilesurl": "http://localhost:8181/dirs/d1/nofiles",
+  "nofilescount": 0
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET group ?inline=files.versions&doc",
+		URL:        "/dirs/d1?inline=files.versions&doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "dirid": "d1",
+  "self": "#",
+  "xid": "/dirs/d1",
+  "epoch": 2,
+  "createdat": "2026-11-30T18:06:30.071284277Z",
+  "modifiedat": "2026-11-30T18:06:30.08230392Z",
+
+  "files": {
+    "f1": {
+      "fileid": "f1",
+      "self": "#/files/f1",
+      "xid": "/dirs/d1/files/f1",
+
+      "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
+
+      "versions": {
+        "1": {
+          "fileid": "f1",
+          "versionid": "1",
+          "self": "#/files/f1/versions/1",
+          "xid": "/dirs/d1/files/f1/versions/1",
+          "epoch": 1,
+          "isdefault": false,
+          "createdat": "2026-11-30T18:06:30.071284277Z",
+          "modifiedat": "2026-11-30T18:06:30.071284277Z",
+          "ancestorid": "1",
+          "contenttype": "text/plain"
+        },
+        "2": {
+          "fileid": "f1",
+          "versionid": "2",
+          "self": "#/files/f1/versions/2",
+          "xid": "/dirs/d1/files/f1/versions/2",
+          "epoch": 1,
+          "isdefault": true,
+          "createdat": "2026-11-30T18:06:30.078039126Z",
+          "modifiedat": "2026-11-30T18:06:30.078039126Z",
+          "ancestorid": "1",
+          "contenttype": "text/plain"
+        }
+      },
+      "versionsurl": "#/files/f1/versions",
+      "versionscount": 2
+    },
+    "f2": {
+      "fileid": "f2",
+      "self": "#/files/f2",
+      "xid": "/dirs/d1/files/f2",
+
+      "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
+
+      "versions": {
+        "1": {
+          "fileid": "f2",
+          "versionid": "1",
+          "self": "#/files/f2/versions/1",
+          "xid": "/dirs/d1/files/f2/versions/1",
+          "epoch": 1,
+          "isdefault": true,
+          "createdat": "2026-11-30T18:06:30.08230392Z",
+          "modifiedat": "2026-11-30T18:06:30.08230392Z",
+          "ancestorid": "1",
+          "contenttype": "application/json"
+        }
+      },
+      "versionsurl": "#/files/f2/versions",
+      "versionscount": 1
+    }
+  },
+  "filesurl": "#/files",
+  "filescount": 2,
+  "nofilesurl": "http://localhost:8181/dirs/d1/nofiles",
+  "nofilescount": 0
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=true: GET $details?inline=meta",
+		URL:        "/dirs/d1/files/f2$details?inline=meta",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f2",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/f2$details",
+  "xid": "/dirs/d1/files/f2",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.08230392Z",
+  "modifiedat": "2026-11-30T18:06:30.08230392Z",
+  "ancestorid": "1",
+  "contenttype": "application/json",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
+  "meta": {
+    "fileid": "f2",
+    "self": "http://localhost:8181/dirs/d1/files/f2/meta",
+    "xid": "/dirs/d1/files/f2/meta",
+    "epoch": 1,
+    "createdat": "2026-11-30T18:06:30.08230392Z",
+    "modifiedat": "2026-11-30T18:06:30.08230392Z",
+    "readonly": false,
+
+    "defaultversionid": "1",
+    "defaultversionurl": "http://localhost:8181/dirs/d1/files/f2/versions/1$details",
+    "defaultversionsticky": false
+  },
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:    "fileurl: create",
+		URL:     "/dirs/d1/files/f3$details",
+		Method:  "PUT",
+		ReqBody: `{"fileurl":"http://example.com/f3"}`,
+		Code:    201,
+		ResHeaders: []string{
+			"Location: http://localhost:8181/dirs/d1/files/f3$details",
+		},
+		ResBody: `{
+  "fileid": "f3",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/f3$details",
+  "xid": "/dirs/d1/files/f3",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.086517817Z",
+  "modifiedat": "2026-11-30T18:06:30.086517817Z",
+  "ancestorid": "1",
+
+  "fileurl": "http://example.com/f3",
+  "documenturl": "http://example.com/f3",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f3/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f3/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "fileurl: GET content",
+		URL:    "/dirs/d1/files/f3",
+		Method: "GET",
+		Code:   303,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/f3/versions/1",
+			"Location: http://example.com/f3",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.086517817Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f3$details",
+			"xRegistry-documenturl: http://example.com/f3",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: f3",
+			"xRegistry-fileurl: http://example.com/f3",
+			"xRegistry-isdefault: true",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f3/meta",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.086517817Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f3",
+			"xRegistry-versionid: 1",
+			"xRegistry-versionscount: 1",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f3/versions",
+			"xRegistry-xid: /dirs/d1/files/f3",
+		},
+		ResBody: ``,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "fileurl: GET $details",
+		URL:        "/dirs/d1/files/f3$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f3",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/f3$details",
+  "xid": "/dirs/d1/files/f3",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.086517817Z",
+  "modifiedat": "2026-11-30T18:06:30.086517817Z",
+  "ancestorid": "1",
+
+  "fileurl": "http://example.com/f3",
+  "documenturl": "http://example.com/f3",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f3/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f3/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "fileurl: GET $details?doc",
+		URL:        "/dirs/d1/files/f3$details?doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f3",
+  "self": "#",
+  "xid": "/dirs/d1/files/f3",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f3/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f3/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "fileurl: GET content?doc",
+		URL:        "/dirs/d1/files/f3?doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f3",
+  "self": "#",
+  "xid": "/dirs/d1/files/f3",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f3/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f3/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "fileurl: GET version $details",
+		URL:        "/dirs/d1/files/f3/versions/1$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f3",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/f3/versions/1$details",
+  "xid": "/dirs/d1/files/f3/versions/1",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.086517817Z",
+  "modifiedat": "2026-11-30T18:06:30.086517817Z",
+  "ancestorid": "1",
+
+  "fileurl": "http://example.com/f3",
+  "documenturl": "http://example.com/f3"
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:    "fileproxyurl: create",
+		URL:     "/dirs/d1/files/f4$details",
+		Method:  "PUT",
+		ReqBody: `{"fileproxyurl":"http://localhost:8282/EMPTY-Proxy"}`,
+		Code:    201,
+		ResHeaders: []string{
+			"Location: http://localhost:8181/dirs/d1/files/f4$details",
+		},
+		ResBody: `{
+  "fileid": "f4",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/f4$details",
+  "xid": "/dirs/d1/files/f4",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.089030565Z",
+  "modifiedat": "2026-11-30T18:06:30.089030565Z",
+  "ancestorid": "1",
+
+  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f4",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f4/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f4/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "fileproxyurl: GET content",
+		URL:    "/dirs/d1/files/f4",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/f4/versions/1",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.089030565Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f4$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f4",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: f4",
+			"xRegistry-fileproxyurl: http://localhost:8282/EMPTY-Proxy",
+			"xRegistry-isdefault: true",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f4/meta",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.089030565Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f4",
+			"xRegistry-versionid: 1",
+			"xRegistry-versionscount: 1",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f4/versions",
+			"xRegistry-xid: /dirs/d1/files/f4",
+		},
+		ResBody: `hello-Proxy
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "fileproxyurl: GET $details",
+		URL:        "/dirs/d1/files/f4$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f4",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/f4$details",
+  "xid": "/dirs/d1/files/f4",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.089030565Z",
+  "modifiedat": "2026-11-30T18:06:30.089030565Z",
+  "ancestorid": "1",
+
+  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f4",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f4/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f4/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "fileproxyurl: GET $details?doc",
+		URL:        "/dirs/d1/files/f4$details?doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f4",
+  "self": "#",
+  "xid": "/dirs/d1/files/f4",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f4/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f4/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:    "xref: create",
+		URL:     "/dirs/d1/files/fx/meta",
+		Method:  "PUT",
+		ReqBody: `{"xref":"/dirs/d1/files/f1"}`,
+		Code:    201,
+		ResHeaders: []string{
+			"Location: http://localhost:8181/dirs/d1/files/fx/meta",
+		},
+		ResBody: `{
+  "fileid": "fx",
+  "self": "http://localhost:8181/dirs/d1/files/fx/meta",
+  "xid": "/dirs/d1/files/fx/meta",
+  "xref": "/dirs/d1/files/f1",
+  "epoch": 2,
+  "createdat": "2026-11-30T18:06:30.071284277Z",
+  "modifiedat": "2026-11-30T18:06:30.078039126Z",
+  "readonly": false,
+
+  "defaultversionid": "2",
+  "defaultversionurl": "http://localhost:8181/dirs/d1/files/fx/versions/2$details",
+  "defaultversionsticky": false
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "xref: GET content",
+		URL:    "/dirs/d1/files/fx",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/fx/versions/2",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.078039126Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/fx$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/fx",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: fx",
+			"xRegistry-isdefault: true",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/fx/meta",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.078039126Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/fx",
+			"xRegistry-versionid: 2",
+			"xRegistry-versionscount: 2",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/fx/versions",
+			"xRegistry-xid: /dirs/d1/files/fx",
+		},
+		ResBody: `world`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "xref: GET $details",
+		URL:        "/dirs/d1/files/fx$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "fx",
+  "versionid": "2",
+  "self": "http://localhost:8181/dirs/d1/files/fx$details",
+  "xid": "/dirs/d1/files/fx",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.078039126Z",
+  "modifiedat": "2026-11-30T18:06:30.078039126Z",
+  "ancestorid": "1",
+  "contenttype": "text/plain",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/fx/versions",
+  "versionscount": 2
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "xref: GET $details?doc",
+		URL:        "/dirs/d1/files/fx$details?doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "fx",
+  "self": "#",
+  "xid": "/dirs/d1/files/fx",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta"
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "xref: GET content?doc",
+		URL:        "/dirs/d1/files/fx?doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "fx",
+  "self": "#",
+  "xid": "/dirs/d1/files/fx",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta"
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "xref: GET meta",
+		URL:        "/dirs/d1/files/fx/meta",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "fx",
+  "self": "http://localhost:8181/dirs/d1/files/fx/meta",
+  "xid": "/dirs/d1/files/fx/meta",
+  "xref": "/dirs/d1/files/f1",
+  "epoch": 2,
+  "createdat": "2026-11-30T18:06:30.071284277Z",
+  "modifiedat": "2026-11-30T18:06:30.078039126Z",
+  "readonly": false,
+
+  "defaultversionid": "2",
+  "defaultversionurl": "http://localhost:8181/dirs/d1/files/fx/versions/2$details",
+  "defaultversionsticky": false
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "xref: GET versions",
+		URL:        "/dirs/d1/files/fx/versions",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "1": {
+    "fileid": "fx",
+    "versionid": "1",
+    "self": "http://localhost:8181/dirs/d1/files/fx/versions/1$details",
+    "xid": "/dirs/d1/files/fx/versions/1",
+    "epoch": 1,
+    "isdefault": false,
+    "createdat": "2026-11-30T18:06:30.071284277Z",
+    "modifiedat": "2026-11-30T18:06:30.071284277Z",
+    "ancestorid": "1",
+    "contenttype": "text/plain",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/fx/versions/1"
+  },
+  "2": {
+    "fileid": "fx",
+    "versionid": "2",
+    "self": "http://localhost:8181/dirs/d1/files/fx/versions/2$details",
+    "xid": "/dirs/d1/files/fx/versions/2",
+    "epoch": 1,
+    "isdefault": true,
+    "createdat": "2026-11-30T18:06:30.078039126Z",
+    "modifiedat": "2026-11-30T18:06:30.078039126Z",
+    "ancestorid": "1",
+    "contenttype": "text/plain",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/fx/versions/2"
+  }
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "xref: GET version $details",
+		URL:        "/dirs/d1/files/fx/versions/1$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "fx",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/fx/versions/1$details",
+  "xid": "/dirs/d1/files/fx/versions/1",
+  "epoch": 1,
+  "isdefault": false,
+  "createdat": "2026-11-30T18:06:30.071284277Z",
+  "modifiedat": "2026-11-30T18:06:30.071284277Z",
+  "ancestorid": "1",
+  "contenttype": "text/plain",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx/versions/1"
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "xref: GET version content",
+		URL:    "/dirs/d1/files/fx/versions/1",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/fx/versions/1",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.071284277Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/fx/versions/1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/fx/versions/1",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: fx",
+			"xRegistry-isdefault: false",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.071284277Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/fx/versions/1",
+			"xRegistry-versionid: 1",
+			"xRegistry-xid: /dirs/d1/files/fx/versions/1",
+		},
+		ResBody: `hello`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "xref: GET group ?inline=files",
+		URL:        "/dirs/d1?inline=files",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "dirid": "d1",
+  "self": "http://localhost:8181/dirs/d1",
+  "xid": "/dirs/d1",
+  "epoch": 5,
+  "createdat": "2026-11-30T18:06:30.071284277Z",
+  "modifiedat": "2026-11-30T18:06:30.093808368Z",
+
+  "files": {
+    "f1": {
+      "fileid": "f1",
+      "versionid": "2",
+      "self": "http://localhost:8181/dirs/d1/files/f1$details",
+      "xid": "/dirs/d1/files/f1",
+      "epoch": 1,
+      "isdefault": true,
+      "createdat": "2026-11-30T18:06:30.078039126Z",
+      "modifiedat": "2026-11-30T18:06:30.078039126Z",
+      "ancestorid": "1",
+      "contenttype": "text/plain",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
+      "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
+
+      "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
+      "versionscount": 2
+    },
+    "f2": {
+      "fileid": "f2",
+      "versionid": "1",
+      "self": "http://localhost:8181/dirs/d1/files/f2$details",
+      "xid": "/dirs/d1/files/f2",
+      "epoch": 1,
+      "isdefault": true,
+      "createdat": "2026-11-30T18:06:30.08230392Z",
+      "modifiedat": "2026-11-30T18:06:30.08230392Z",
+      "ancestorid": "1",
+      "contenttype": "application/json",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f2",
+
+      "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
+
+      "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
+      "versionscount": 1
+    },
+    "f3": {
+      "fileid": "f3",
+      "versionid": "1",
+      "self": "http://localhost:8181/dirs/d1/files/f3$details",
+      "xid": "/dirs/d1/files/f3",
+      "epoch": 1,
+      "isdefault": true,
+      "createdat": "2026-11-30T18:06:30.086517817Z",
+      "modifiedat": "2026-11-30T18:06:30.086517817Z",
+      "ancestorid": "1",
+
+      "fileurl": "http://example.com/f3",
+      "documenturl": "http://example.com/f3",
+
+      "metaurl": "http://localhost:8181/dirs/d1/files/f3/meta",
+
+      "versionsurl": "http://localhost:8181/dirs/d1/files/f3/versions",
+      "versionscount": 1
+    },
+    "f4": {
+      "fileid": "f4",
+      "versionid": "1",
+      "self": "http://localhost:8181/dirs/d1/files/f4$details",
+      "xid": "/dirs/d1/files/f4",
+      "epoch": 1,
+      "isdefault": true,
+      "createdat": "2026-11-30T18:06:30.089030565Z",
+      "modifiedat": "2026-11-30T18:06:30.089030565Z",
+      "ancestorid": "1",
+
+      "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+      "documenturl": "http://localhost:8181/dirs/d1/files/f4",
+
+      "metaurl": "http://localhost:8181/dirs/d1/files/f4/meta",
+
+      "versionsurl": "http://localhost:8181/dirs/d1/files/f4/versions",
+      "versionscount": 1
+    },
+    "fx": {
+      "fileid": "fx",
+      "versionid": "2",
+      "self": "http://localhost:8181/dirs/d1/files/fx$details",
+      "xid": "/dirs/d1/files/fx",
+      "epoch": 1,
+      "isdefault": true,
+      "createdat": "2026-11-30T18:06:30.078039126Z",
+      "modifiedat": "2026-11-30T18:06:30.078039126Z",
+      "ancestorid": "1",
+      "contenttype": "text/plain",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/fx",
+
+      "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
+
+      "versionsurl": "http://localhost:8181/dirs/d1/files/fx/versions",
+      "versionscount": 2
+    }
+  },
+  "filesurl": "http://localhost:8181/dirs/d1/files",
+  "filescount": 5,
+  "nofilesurl": "http://localhost:8181/dirs/d1/nofiles",
+  "nofilescount": 0
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:    "xref to fileurl: create",
+		URL:     "/dirs/d1/files/fy/meta",
+		Method:  "PUT",
+		ReqBody: `{"xref":"/dirs/d1/files/f3"}`,
+		Code:    201,
+		ResHeaders: []string{
+			"Location: http://localhost:8181/dirs/d1/files/fy/meta",
+		},
+		ResBody: `{
+  "fileid": "fy",
+  "self": "http://localhost:8181/dirs/d1/files/fy/meta",
+  "xid": "/dirs/d1/files/fy/meta",
+  "xref": "/dirs/d1/files/f3",
+  "epoch": 1,
+  "createdat": "2026-11-30T18:06:30.086517817Z",
+  "modifiedat": "2026-11-30T18:06:30.086517817Z",
+  "readonly": false,
+
+  "defaultversionid": "1",
+  "defaultversionurl": "http://localhost:8181/dirs/d1/files/fy/versions/1$details",
+  "defaultversionsticky": false
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "xref to fileurl: GET content",
+		URL:    "/dirs/d1/files/fy",
+		Method: "GET",
+		Code:   303,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/fy/versions/1",
+			"Location: http://example.com/f3",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.086517817Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/fy$details",
+			"xRegistry-documenturl: http://example.com/f3",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: fy",
+			"xRegistry-fileurl: http://example.com/f3",
+			"xRegistry-isdefault: true",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/fy/meta",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.086517817Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/fy",
+			"xRegistry-versionid: 1",
+			"xRegistry-versionscount: 1",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/fy/versions",
+			"xRegistry-xid: /dirs/d1/files/fy",
+		},
+		ResBody: ``,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "xref to fileurl: GET $details",
+		URL:        "/dirs/d1/files/fy$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "fy",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/fy$details",
+  "xid": "/dirs/d1/files/fy",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.086517817Z",
+  "modifiedat": "2026-11-30T18:06:30.086517817Z",
+  "ancestorid": "1",
+
+  "fileurl": "http://example.com/f3",
+  "documenturl": "http://example.com/f3",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/fy/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/fy/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "xref removed: PUT meta w/o xref",
+		URL:        "/dirs/d1/files/fx/meta",
+		Method:     "PUT",
+		ReqBody:    `{}`,
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "fx",
+  "self": "http://localhost:8181/dirs/d1/files/fx/meta",
+  "xid": "/dirs/d1/files/fx/meta",
+  "epoch": 2,
+  "createdat": "2026-11-30T18:06:30.093808368Z",
+  "modifiedat": "2026-11-30T18:06:30.102412445Z",
+  "readonly": false,
+
+  "defaultversionid": "3",
+  "defaultversionurl": "http://localhost:8181/dirs/d1/files/fx/versions/3$details",
+  "defaultversionsticky": false
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "xref removed: GET $details",
+		URL:        "/dirs/d1/files/fx$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "fx",
+  "versionid": "3",
+  "self": "http://localhost:8181/dirs/d1/files/fx$details",
+  "xid": "/dirs/d1/files/fx",
+  "epoch": 1,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.102412445Z",
+  "modifiedat": "2026-11-30T18:06:30.102412445Z",
+  "ancestorid": "3",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/fx/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:    "hasdoc=false: create",
+		URL:     "/dirs/d1/nofiles/n1",
+		Method:  "PUT",
+		ReqBody: `{"name":"n1"}`,
+		Code:    201,
+		ResHeaders: []string{
+			"Location: http://localhost:8181/dirs/d1/nofiles/n1",
+		},
+		ResBody: `{
+  "nofileid": "n1",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/nofiles/n1",
+  "xid": "/dirs/d1/nofiles/n1",
+  "epoch": 1,
+  "name": "n1",
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.103400243Z",
+  "modifiedat": "2026-11-30T18:06:30.103400243Z",
+  "ancestorid": "1",
+
+  "metaurl": "http://localhost:8181/dirs/d1/nofiles/n1/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/nofiles/n1/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=false: GET",
+		URL:        "/dirs/d1/nofiles/n1",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "nofileid": "n1",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/nofiles/n1",
+  "xid": "/dirs/d1/nofiles/n1",
+  "epoch": 1,
+  "name": "n1",
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.103400243Z",
+  "modifiedat": "2026-11-30T18:06:30.103400243Z",
+  "ancestorid": "1",
+
+  "metaurl": "http://localhost:8181/dirs/d1/nofiles/n1/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/nofiles/n1/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=false: GET $details",
+		URL:        "/dirs/d1/nofiles/n1$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "nofileid": "n1",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/nofiles/n1",
+  "xid": "/dirs/d1/nofiles/n1",
+  "epoch": 1,
+  "name": "n1",
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.103400243Z",
+  "modifiedat": "2026-11-30T18:06:30.103400243Z",
+  "ancestorid": "1",
+
+  "metaurl": "http://localhost:8181/dirs/d1/nofiles/n1/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/nofiles/n1/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=false: GET $details?doc",
+		URL:        "/dirs/d1/nofiles/n1$details?doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "nofileid": "n1",
+  "self": "#",
+  "xid": "/dirs/d1/nofiles/n1",
+
+  "metaurl": "http://localhost:8181/dirs/d1/nofiles/n1/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/nofiles/n1/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=false: GET ?doc",
+		URL:        "/dirs/d1/nofiles/n1?doc",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "nofileid": "n1",
+  "self": "#",
+  "xid": "/dirs/d1/nofiles/n1",
+
+  "metaurl": "http://localhost:8181/dirs/d1/nofiles/n1/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/nofiles/n1/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=false: GET version",
+		URL:        "/dirs/d1/nofiles/n1/versions/1",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "nofileid": "n1",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/nofiles/n1/versions/1",
+  "xid": "/dirs/d1/nofiles/n1/versions/1",
+  "epoch": 1,
+  "name": "n1",
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.103400243Z",
+  "modifiedat": "2026-11-30T18:06:30.103400243Z",
+  "ancestorid": "1"
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=false: GET versions",
+		URL:        "/dirs/d1/nofiles/n1/versions",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "1": {
+    "nofileid": "n1",
+    "versionid": "1",
+    "self": "http://localhost:8181/dirs/d1/nofiles/n1/versions/1",
+    "xid": "/dirs/d1/nofiles/n1/versions/1",
+    "epoch": 1,
+    "name": "n1",
+    "isdefault": true,
+    "createdat": "2026-11-30T18:06:30.103400243Z",
+    "modifiedat": "2026-11-30T18:06:30.103400243Z",
+    "ancestorid": "1"
+  }
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:    "hasdoc=false: xref create",
+		URL:     "/dirs/d1/nofiles/nx/meta",
+		Method:  "PUT",
+		ReqBody: `{"xref":"/dirs/d1/nofiles/n1"}`,
+		Code:    201,
+		ResHeaders: []string{
+			"Location: http://localhost:8181/dirs/d1/nofiles/nx/meta",
+		},
+		ResBody: `{
+  "nofileid": "nx",
+  "self": "http://localhost:8181/dirs/d1/nofiles/nx/meta",
+  "xid": "/dirs/d1/nofiles/nx/meta",
+  "xref": "/dirs/d1/nofiles/n1",
+  "epoch": 1,
+  "createdat": "2026-11-30T18:06:30.103400243Z",
+  "modifiedat": "2026-11-30T18:06:30.103400243Z",
+  "readonly": false,
+
+  "defaultversionid": "1",
+  "defaultversionurl": "http://localhost:8181/dirs/d1/nofiles/nx/versions/1",
+  "defaultversionsticky": false
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=false: xref GET",
+		URL:        "/dirs/d1/nofiles/nx",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "nofileid": "nx",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/nofiles/nx",
+  "xid": "/dirs/d1/nofiles/nx",
+  "epoch": 1,
+  "name": "n1",
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.103400243Z",
+  "modifiedat": "2026-11-30T18:06:30.103400243Z",
+  "ancestorid": "1",
+
+  "metaurl": "http://localhost:8181/dirs/d1/nofiles/nx/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/nofiles/nx/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=false: xref GET $details",
+		URL:        "/dirs/d1/nofiles/nx$details",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "nofileid": "nx",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/nofiles/nx",
+  "xid": "/dirs/d1/nofiles/nx",
+  "epoch": 1,
+  "name": "n1",
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.103400243Z",
+  "modifiedat": "2026-11-30T18:06:30.103400243Z",
+  "ancestorid": "1",
+
+  "metaurl": "http://localhost:8181/dirs/d1/nofiles/nx/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/nofiles/nx/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "hasdoc=false: GET group ?inline=nofiles.versions",
+		URL:        "/dirs/d1?inline=nofiles.versions",
+		Method:     "GET",
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "dirid": "d1",
+  "self": "http://localhost:8181/dirs/d1",
+  "xid": "/dirs/d1",
+  "epoch": 8,
+  "createdat": "2026-11-30T18:06:30.071284277Z",
+  "modifiedat": "2026-11-30T18:06:30.107513846Z",
+
+  "filesurl": "http://localhost:8181/dirs/d1/files",
+  "filescount": 6,
+  "nofiles": {
+    "n1": {
+      "nofileid": "n1",
+      "versionid": "1",
+      "self": "http://localhost:8181/dirs/d1/nofiles/n1",
+      "xid": "/dirs/d1/nofiles/n1",
+      "epoch": 1,
+      "name": "n1",
+      "isdefault": true,
+      "createdat": "2026-11-30T18:06:30.103400243Z",
+      "modifiedat": "2026-11-30T18:06:30.103400243Z",
+      "ancestorid": "1",
+
+      "metaurl": "http://localhost:8181/dirs/d1/nofiles/n1/meta",
+
+      "versions": {
+        "1": {
+          "nofileid": "n1",
+          "versionid": "1",
+          "self": "http://localhost:8181/dirs/d1/nofiles/n1/versions/1",
+          "xid": "/dirs/d1/nofiles/n1/versions/1",
+          "epoch": 1,
+          "name": "n1",
+          "isdefault": true,
+          "createdat": "2026-11-30T18:06:30.103400243Z",
+          "modifiedat": "2026-11-30T18:06:30.103400243Z",
+          "ancestorid": "1"
+        }
+      },
+      "versionsurl": "http://localhost:8181/dirs/d1/nofiles/n1/versions",
+      "versionscount": 1
+    },
+    "nx": {
+      "nofileid": "nx",
+      "versionid": "1",
+      "self": "http://localhost:8181/dirs/d1/nofiles/nx",
+      "xid": "/dirs/d1/nofiles/nx",
+      "epoch": 1,
+      "name": "n1",
+      "isdefault": true,
+      "createdat": "2026-11-30T18:06:30.103400243Z",
+      "modifiedat": "2026-11-30T18:06:30.103400243Z",
+      "ancestorid": "1",
+
+      "metaurl": "http://localhost:8181/dirs/d1/nofiles/nx/meta",
+
+      "versions": {
+        "1": {
+          "nofileid": "nx",
+          "versionid": "1",
+          "self": "http://localhost:8181/dirs/d1/nofiles/nx/versions/1",
+          "xid": "/dirs/d1/nofiles/nx/versions/1",
+          "epoch": 1,
+          "name": "n1",
+          "isdefault": true,
+          "createdat": "2026-11-30T18:06:30.103400243Z",
+          "modifiedat": "2026-11-30T18:06:30.103400243Z",
+          "ancestorid": "1"
+        }
+      },
+      "versionsurl": "http://localhost:8181/dirs/d1/nofiles/nx/versions",
+      "versionscount": 1
+    }
+  },
+  "nofilesurl": "http://localhost:8181/dirs/d1/nofiles",
+  "nofilescount": 2
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "readonly: documenturl header on PUT is ignored",
+		URL:    "/dirs/d1/files/f5",
+		Method: "PUT",
+		ReqHeaders: []string{
+			"xRegistry-documenturl: http://foo.com",
+		},
+		ReqBody: `x`,
+		Code:    201,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/f5/versions/1",
+			"Location: http://localhost:8181/dirs/d1/files/f5",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.110005237Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f5$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f5",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: f5",
+			"xRegistry-isdefault: true",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f5/meta",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.110005237Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f5",
+			"xRegistry-versionid: 1",
+			"xRegistry-versionscount: 1",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f5/versions",
+			"xRegistry-xid: /dirs/d1/files/f5",
+		},
+		ResBody: `x`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:   "readonly: detailsurl header on PUT is ignored",
+		URL:    "/dirs/d1/files/f7",
+		Method: "PUT",
+		ReqHeaders: []string{
+			"xRegistry-detailsurl: http://foo.com",
+		},
+		ReqBody: `x`,
+		Code:    201,
+		ResHeaders: []string{
+			"Content-Location: http://localhost:8181/dirs/d1/files/f7/versions/1",
+			"Location: http://localhost:8181/dirs/d1/files/f7",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-createdat: 2026-11-30T18:06:30.110005237Z",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f7$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f7",
+			"xRegistry-epoch: 1",
+			"xRegistry-fileid: f7",
+			"xRegistry-isdefault: true",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f7/meta",
+			"xRegistry-modifiedat: 2026-11-30T18:06:30.110005237Z",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f7",
+			"xRegistry-versionid: 1",
+			"xRegistry-versionscount: 1",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f7/versions",
+			"xRegistry-xid: /dirs/d1/files/f7",
+		},
+		ResBody: `x`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "readonly: $details body",
+		URL:        "/dirs/d1/files/f5$details",
+		Method:     "PUT",
+		ReqBody:    `{"documenturl":"http://foo.com"}`,
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f5",
+  "versionid": "1",
+  "self": "http://localhost:8181/dirs/d1/files/f5$details",
+  "xid": "/dirs/d1/files/f5",
+  "epoch": 2,
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.110005237Z",
+  "modifiedat": "2026-11-30T18:06:30.111745823Z",
+  "ancestorid": "1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f5",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f5/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f5/versions",
+  "versionscount": 1
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       "update w/ PATCH keeps documenturl",
+		URL:        "/dirs/d1/files/f1$details",
+		Method:     "PATCH",
+		ReqBody:    `{"name":"patched"}`,
+		Code:       200,
+		ResHeaders: []string{},
+		ResBody: `{
+  "fileid": "f1",
+  "versionid": "2",
+  "self": "http://localhost:8181/dirs/d1/files/f1$details",
+  "xid": "/dirs/d1/files/f1",
+  "epoch": 2,
+  "name": "patched",
+  "isdefault": true,
+  "createdat": "2026-11-30T18:06:30.078039126Z",
+  "modifiedat": "2026-11-30T18:06:30.113171131Z",
+  "ancestorid": "1",
+  "contenttype": "text/plain",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
+  "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
+
+  "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
+  "versionscount": 2
 }
 `,
 	})

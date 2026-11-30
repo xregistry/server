@@ -1541,8 +1541,7 @@ func TestModelResourceCreate(t *testing.T) {
             "documenturl": {
               "name": "documenturl",
               "type": "string",
-              "readonly": true,
-              "immutable": true
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -2026,8 +2025,7 @@ func TestModelResourceCreate(t *testing.T) {
             "documenturl": {
               "name": "documenturl",
               "type": "string",
-              "readonly": true,
-              "immutable": true
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -2676,8 +2674,7 @@ func TestModelResourceCreate(t *testing.T) {
             "documenturl": {
               "name": "documenturl",
               "type": "string",
-              "readonly": true,
-              "immutable": true
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -3446,8 +3443,7 @@ func TestModelResourceCreate(t *testing.T) {
             "documenturl": {
               "name": "documenturl",
               "type": "string",
-              "readonly": true,
-              "immutable": true
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -4191,8 +4187,7 @@ func TestModelResourceCreate(t *testing.T) {
             "documenturl": {
               "name": "documenturl",
               "type": "string",
-              "readonly": true,
-              "immutable": true
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -4814,8 +4809,7 @@ func TestModelResourceCreate(t *testing.T) {
             "documenturl": {
               "name": "documenturl",
               "type": "string",
-              "readonly": true,
-              "immutable": true
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -5453,8 +5447,7 @@ func TestModelResourceCreate(t *testing.T) {
             "documenturl": {
               "name": "documenturl",
               "type": "string",
-              "readonly": true,
-              "immutable": true
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -6095,8 +6088,7 @@ func TestModelResourceCreate(t *testing.T) {
               "documenturl": {
                 "name": "documenturl",
                 "type": "string",
-                "readonly": true,
-                "immutable": true
+                "readonly": true
               }
             },
             "resourceattributes": {
@@ -6777,8 +6769,7 @@ func TestModelResourceCreate(t *testing.T) {
               "documenturl": {
                 "name": "documenturl",
                 "type": "string",
-                "readonly": true,
-                "immutable": true
+                "readonly": true
               }
             },
             "resourceattributes": {
@@ -8079,8 +8070,7 @@ func TestModelMultCreate(t *testing.T) {
             "documenturl": {
               "name": "documenturl",
               "type": "string",
-              "readonly": true,
-              "immutable": true
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -8415,8 +8405,7 @@ func TestModelMultCreate(t *testing.T) {
             "documenturl": {
               "name": "documenturl",
               "type": "string",
-              "readonly": true,
-              "immutable": true
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -8930,8 +8919,7 @@ func TestModelMultCreate(t *testing.T) {
             "documenturl": {
               "name": "documenturl",
               "type": "string",
-              "readonly": true,
-              "immutable": true
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -9266,8 +9254,7 @@ func TestModelMultCreate(t *testing.T) {
             "documenturl": {
               "name": "documenturl",
               "type": "string",
-              "readonly": true,
-              "immutable": true
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -10111,8 +10098,7 @@ func TestModelMult2Create(t *testing.T) {
               "documenturl": {
                 "name": "documenturl",
                 "type": "string",
-                "readonly": true,
-                "immutable": true
+                "readonly": true
               }
             },
             "resourceattributes": {
@@ -10600,8 +10586,7 @@ func TestModelMult2Create(t *testing.T) {
               "documenturl": {
                 "name": "documenturl",
                 "type": "string",
-                "readonly": true,
-                "immutable": true
+                "readonly": true
               }
             },
             "resourceattributes": {

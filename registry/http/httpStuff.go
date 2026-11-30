@@ -2564,6 +2564,13 @@ func ExtractIncomingObject(info *registry.RequestInfo, body []byte) (Object, *XR
 				}
 			}
 
+			if key == "detailsurl" {
+				// Blindly ignore xRegistry-detailsurl since it's read-only
+				// and not really defined as an attribute. It's just an http
+				// special case header
+				continue
+			}
+
 			decoded, err := DecodeHeaderValue(value[0])
 			if err != nil {
 				return nil, NewXRError("header_error", "/"+info.OriginalPath,
