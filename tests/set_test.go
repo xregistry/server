@@ -165,7 +165,9 @@ func TestSetResource(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:00.00Z",
   "modifiedat": "2024-01-01T12:00:00.00Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 
@@ -181,7 +183,9 @@ func TestSetResource(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:00.00Z",
   "modifiedat": "2024-01-01T12:00:00.01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 
@@ -197,6 +201,8 @@ func TestSetResource(t *testing.T) {
   "createdat": "2024-01-01T12:00:00.00Z",
   "modifiedat": "2024-01-01T12:00:00.01Z",
   "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -217,7 +223,9 @@ func TestSetResource(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:00.00Z",
   "modifiedat": "2024-01-01T12:00:00.01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 
@@ -233,7 +241,9 @@ func TestSetResource(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:00.00Z",
   "modifiedat": "2024-01-01T12:00:00.01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 }
@@ -567,6 +577,8 @@ func TestSetLabels(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -595,7 +607,9 @@ func TestSetLabels(t *testing.T) {
               },
               "createdat": "2024-01-01T12:00:03Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             },
             "v2": {
               "fileid": "f1",
@@ -614,7 +628,9 @@ func TestSetLabels(t *testing.T) {
               },
               "createdat": "2024-01-01T12:00:03Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v2"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -670,6 +686,8 @@ func TestSetLabels(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -698,7 +716,9 @@ func TestSetLabels(t *testing.T) {
               },
               "createdat": "2024-01-01T12:00:03Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             },
             "v2": {
               "fileid": "f1",
@@ -717,7 +737,9 @@ func TestSetLabels(t *testing.T) {
               },
               "createdat": "2024-01-01T12:00:03Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v2"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",

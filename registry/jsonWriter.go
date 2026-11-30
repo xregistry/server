@@ -330,18 +330,20 @@ func (jw *JsonWriter) WriteEntity() *XRError {
 			return nil
 		}
 
+		// "RESOURCE" has a special serialization func. It only consumes the
+		// pending space if it actually writes something
+		if e.Type == ENTITY_RESOURCE || e.Type == ENTITY_VERSION {
+			rm := e.GetResourceModel()
+			if rm.GetHasDocument() && key == rm.Singular {
+				return SerializeResourceContents(jw, jw.Entity, &extra,
+					&addSpace)
+			}
+		}
+
 		if addSpace {
 			jw.Printf("%s\n", extra)
 			extra = ""
 			addSpace = false
-		}
-
-		// "RESOURCE" has a special serialization func
-		if e.Type == ENTITY_RESOURCE || e.Type == ENTITY_VERSION {
-			rm := e.GetResourceModel()
-			if rm.GetHasDocument() && key == rm.Singular {
-				return SerializeResourceContents(jw, jw.Entity, &extra)
-			}
 		}
 
 		buf := []byte(nil)
@@ -516,7 +518,8 @@ func (jw *JsonWriter) WriteEntity() *XRError {
 	return nil
 }
 
-func SerializeResourceContents(jw *JsonWriter, e *Entity, extra *string) *XRError {
+func SerializeResourceContents(jw *JsonWriter, e *Entity, extra *string,
+	addSpace *bool) *XRError {
 	PanicIf(e.Type != ENTITY_RESOURCE && e.Type != ENTITY_VERSION, "Bad eType: %d", e.Type)
 	// Add the "resource*" props
 	_, rm := jw.Entity.GetModels()
@@ -558,6 +561,12 @@ func SerializeResourceContents(jw *JsonWriter, e *Entity, extra *string) *XRErro
 
 	if data == nil {
 		return nil
+	}
+
+	// We're going to write something so add the pending blank line, if any
+	if *addSpace {
+		*extra += "\n"
+		*addSpace = false
 	}
 
 	ct := ""

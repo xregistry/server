@@ -38,7 +38,9 @@ func TestVersionCreate(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:00.00Z",
   "modifiedat": "2024-01-01T12:00:00.00Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 
@@ -52,7 +54,9 @@ func TestVersionCreate(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:00.00Z",
   "modifiedat": "2024-01-01T12:00:00.00Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v2"
 }
 `)
 
@@ -69,7 +73,9 @@ func TestVersionCreate(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:00.00Z",
   "modifiedat": "2024-01-01T12:00:00.01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v2"
 }
 `)
 
@@ -84,6 +90,8 @@ func TestVersionCreate(t *testing.T) {
   "createdat": "2026-07-31T13:40:27.46166805Z",
   "modifiedat": "2026-07-31T13:40:28.46166805Z",
   "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -115,7 +123,9 @@ func TestVersionCreate(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:00.00Z",
   "modifiedat": "2024-01-01T12:00:00.00Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d2/files/f1/versions/v1"
 }
 `)
 
@@ -129,7 +139,9 @@ func TestVersionCreate(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:00.00Z",
   "modifiedat": "2024-01-01T12:00:00.00Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d2/files/f1/versions/v1.1"
 }
 `)
 
@@ -149,7 +161,9 @@ func TestVersionCreate(t *testing.T) {
   "isdefault": false,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 	XCheckGet(t, reg, "/dirs/d1/files/f1/versions/xxx", `{
@@ -217,6 +231,8 @@ func TestVersionCreate(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v2",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
@@ -290,6 +306,8 @@ func TestVersionCreate(t *testing.T) {
     "modifiedat": "2024-01-01T12:00:01Z",
     "ancestorid": "v1.1",
 
+    "documenturl": "http://localhost:8181/dirs/d2/files/f1",
+
     "metaurl": "http://localhost:8181/dirs/d2/files/f1/meta",
     "meta": {
       "fileid": "f1",
@@ -336,6 +354,8 @@ func TestVersionDefault(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
     "fileid": "f1",
@@ -371,6 +391,8 @@ func TestVersionDefault(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
     "fileid": "f1",
@@ -405,6 +427,8 @@ func TestVersionDefault(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
     "fileid": "f1",
@@ -438,6 +462,8 @@ func TestVersionDefault(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v2",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
@@ -475,6 +501,8 @@ func TestVersionDefault(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v3",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
     "fileid": "f1",
@@ -508,6 +536,8 @@ func TestVersionDefault(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v3",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
@@ -555,6 +585,8 @@ func TestVersionDefault(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "v2",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
     "fileid": "f1",
@@ -589,6 +621,8 @@ func TestVersionDefault(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v4",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
     "fileid": "f1",
@@ -621,6 +655,8 @@ func TestVersionDefault(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "v5",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
@@ -678,6 +714,8 @@ func TestVersionDefaultMaxVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v2",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
     "fileid": "f1",
@@ -711,6 +749,8 @@ func TestVersionDefaultMaxVersions(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v3",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
@@ -752,6 +792,8 @@ func TestVersionDefaultMaxVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "v4",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
     "fileid": "f1",
@@ -777,7 +819,9 @@ func TestVersionDefaultMaxVersions(t *testing.T) {
       "isdefault": true,
       "createdat": "2024-01-01T12:00:01Z",
       "modifiedat": "2024-01-01T12:00:02Z",
-      "ancestorid": "v4"
+      "ancestorid": "v4",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v4"
     },
     "v7": {
       "fileid": "f1",
@@ -788,7 +832,9 @@ func TestVersionDefaultMaxVersions(t *testing.T) {
       "isdefault": false,
       "createdat": "2024-01-01T12:00:02Z",
       "modifiedat": "2024-01-01T12:00:02Z",
-      "ancestorid": "v7"
+      "ancestorid": "v7",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v7"
     },
     "v8": {
       "fileid": "f1",
@@ -799,7 +845,9 @@ func TestVersionDefaultMaxVersions(t *testing.T) {
       "isdefault": false,
       "createdat": "2024-01-01T12:00:02Z",
       "modifiedat": "2024-01-01T12:00:02Z",
-      "ancestorid": "v7"
+      "ancestorid": "v7",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v8"
     }
   },
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",

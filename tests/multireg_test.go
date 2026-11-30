@@ -102,6 +102,8 @@ func TestMultiReg(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "1",
 
+  "documenturl": "http://localhost:8181/xregs/reg2/reg2_dirs/d2/reg2_files/f2",
+
   "metaurl": "http://localhost:8181/`+regCollectionSegment+`/reg2/reg2_dirs/d2/reg2_files/f2/meta",
 
   "versionsurl": "http://localhost:8181/`+regCollectionSegment+`/reg2/reg2_dirs/d2/reg2_files/f2/versions",

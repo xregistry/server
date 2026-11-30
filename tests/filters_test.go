@@ -230,7 +230,9 @@ func TestFiltersBasic(t *testing.T) {
   "isdefault": false,
   "createdat": "2024-12-01T12:00:02Z",
   "modifiedat": "2024-12-01T12:00:02Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `,
 		},
@@ -341,6 +343,8 @@ func TestFiltersBasic(t *testing.T) {
           "modifiedat": "2024-12-01T12:00:02Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d2/files/f2",
+
           "metaurl": "http://localhost:8181/dirs/d2/files/f2/meta",
           "meta": {
             "fileid": "f2",
@@ -366,7 +370,9 @@ func TestFiltersBasic(t *testing.T) {
               "isdefault": false,
               "createdat": "2024-12-01T12:00:02Z",
               "modifiedat": "2024-12-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d2/files/f2/versions/v1"
             },
             "v1.1": {
               "fileid": "f2",
@@ -380,7 +386,9 @@ func TestFiltersBasic(t *testing.T) {
               },
               "createdat": "2024-12-01T12:00:02Z",
               "modifiedat": "2024-12-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d2/files/f2/versions/v1.1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d2/files/f2/versions",
@@ -471,6 +479,8 @@ func TestFiltersBasic(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d2/files/f2",
+
           "metaurl": "http://localhost:8181/dirs/d2/files/f2/meta",
           "meta": {
             "fileid": "f2",
@@ -496,7 +506,9 @@ func TestFiltersBasic(t *testing.T) {
               "isdefault": false,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d2/files/f2/versions/v1"
             },
             "v1.1": {
               "fileid": "f2",
@@ -510,7 +522,9 @@ func TestFiltersBasic(t *testing.T) {
               },
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d2/files/f2/versions/v1.1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d2/files/f2/versions",
@@ -1755,6 +1769,8 @@ func TestFiltersURLs(t *testing.T) {
     "modifiedat": "2024-01-01T12:00:01Z",
     "ancestorid": "1",
 
+    "documenturl": "http://localhost:8181/dirs/d2/datas/d2",
+
     "metaurl": "http://localhost:8181/dirs/d2/datas/d2/meta",
 
     "versionsurl": "http://localhost:8181/dirs/d2/datas/d2/versions",
@@ -2003,6 +2019,8 @@ func TestFiltersORMask(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -2028,7 +2046,9 @@ func TestFiltersORMask(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "1"
+              "ancestorid": "1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2063,6 +2083,8 @@ func TestFiltersORMask(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "1",
 
+          "documenturl": "http://localhost:8181/schemagroups/sg1/schemas/s1",
+
           "metaurl": "http://localhost:8181/schemagroups/sg1/schemas/s1/meta",
           "meta": {
             "schemaid": "s1",
@@ -2089,7 +2111,9 @@ func TestFiltersORMask(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "1"
+              "ancestorid": "1",
+
+              "documenturl": "http://localhost:8181/schemagroups/sg1/schemas/s1/versions/1"
             }
           },
           "versionsurl": "http://localhost:8181/schemagroups/sg1/schemas/s1/versions",
@@ -2106,6 +2130,8 @@ func TestFiltersORMask(t *testing.T) {
           "createdat": "2024-01-01T12:00:02Z",
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "1",
+
+          "documenturl": "http://localhost:8181/schemagroups/sg1/schemas/s2",
 
           "metaurl": "http://localhost:8181/schemagroups/sg1/schemas/s2/meta",
           "meta": {
@@ -2133,7 +2159,9 @@ func TestFiltersORMask(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "1"
+              "ancestorid": "1",
+
+              "documenturl": "http://localhost:8181/schemagroups/sg1/schemas/s2/versions/1"
             }
           },
           "versionsurl": "http://localhost:8181/schemagroups/sg1/schemas/s2/versions",
@@ -2252,6 +2280,8 @@ func TestFiltersORMaskDiscriminating(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -2278,7 +2308,9 @@ func TestFiltersORMaskDiscriminating(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "1"
+              "ancestorid": "1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2295,6 +2327,8 @@ func TestFiltersORMaskDiscriminating(t *testing.T) {
           "createdat": "2024-01-01T12:00:02Z",
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "1",
+
+          "documenturl": "http://localhost:8181/dirs/d1/files/f2",
 
           "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
           "meta": {
@@ -2322,7 +2356,9 @@ func TestFiltersORMaskDiscriminating(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "1"
+              "ancestorid": "1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
@@ -2353,6 +2389,8 @@ func TestFiltersORMaskDiscriminating(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "1",
 
+          "documenturl": "http://localhost:8181/dirs/d2/files/f3",
+
           "metaurl": "http://localhost:8181/dirs/d2/files/f3/meta",
           "meta": {
             "fileid": "f3",
@@ -2379,7 +2417,9 @@ func TestFiltersORMaskDiscriminating(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "1"
+              "ancestorid": "1",
+
+              "documenturl": "http://localhost:8181/dirs/d2/files/f3/versions/1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d2/files/f3/versions",

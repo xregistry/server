@@ -104,6 +104,8 @@ func TestFormatSimple(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -215,6 +217,8 @@ func TestFormatSimple(t *testing.T) {
 			"xRegistry-fileid: f2",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f2",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f2$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f2",
 			"xRegistry-xid: /dirs/d1/files/f2",
 			"xRegistry-epoch: 2",
 			"xRegistry-isdefault: true",
@@ -289,6 +293,8 @@ func TestFormatSimple(t *testing.T) {
 			"xRegistry-fileid: f2",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f2",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f2$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f2",
 			"xRegistry-xid: /dirs/d1/files/f2",
 			"xRegistry-epoch: 3",
 			"xRegistry-isdefault: true",
@@ -335,6 +341,8 @@ func TestFormatSimple(t *testing.T) {
 			"xRegistry-fileid: f2",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f2",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f2$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f2",
 			"xRegistry-xid: /dirs/d1/files/f2",
 			"xRegistry-epoch: 4",
 			"xRegistry-isdefault: true",
@@ -396,6 +404,8 @@ func TestFormatSimple(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f3",
 			"xRegistry-xid: /dirs/d1/files/f3",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -580,6 +590,8 @@ func TestFormatCompatSimple(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
 			"xRegistry-xid: /dirs/d1/files/f1",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -660,6 +672,8 @@ func TestFormatCompatSimple(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
 			"xRegistry-xid: /dirs/d1/files/f1",
 			"xRegistry-epoch: 2",
 			"xRegistry-isdefault: true",
@@ -736,6 +750,8 @@ func TestFormatCompatSimple(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 2",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/2",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/2$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/2",
 			"xRegistry-xid: /dirs/d1/files/f1/versions/2",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -1027,6 +1043,8 @@ func TestFormatSimpleJson(t *testing.T) {
   "format": "jsonSchema/draft-07",
   "formatvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -1050,6 +1068,8 @@ func TestFormatSimpleJson(t *testing.T) {
   "contenttype": "application/json",
   "format": "jsonSchema/draft-08",
   "formatvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -1213,6 +1233,8 @@ func TestFormatStrict(t *testing.T) {
   "formatvalidated": true,
   "compatibilityvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`/versions",
@@ -1285,6 +1307,8 @@ func TestFormatStrict(t *testing.T) {
   "modifiedat": "2026-04-15T11:16:34.135061948Z",
   "ancestorid": "1",
   "contenttype": "application/json",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`/meta",
 
@@ -1547,6 +1571,8 @@ func TestFormatNotStrict(t *testing.T) {
   "formatvalidated": true,
   "compatibilityvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`/versions",
@@ -1620,6 +1646,8 @@ func TestFormatNotStrict(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "application/json",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`/versions",
@@ -1647,6 +1675,8 @@ func TestFormatNotStrict(t *testing.T) {
   "formatvalidatedreason": "Unknown format",
   "compatibilityvalidated": false,
   "compatibilityvalidatedreason": "Unknown format",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`/meta",
 
@@ -1826,6 +1856,7 @@ func TestFormatNotStrict(t *testing.T) {
   "compatibilityvalidatedreason": "Data stored externally",
 
   "fileurl": "http://example.com",
+  "documenturl": "http://example.com",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f.`+af.Name+`/meta",
 
@@ -1904,6 +1935,8 @@ func TestFormatCompatModes(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
   "compatibilityvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -2031,6 +2064,8 @@ func TestFormatCompatModes(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2099,6 +2134,8 @@ func TestFormatXrefCascadeOnDirectSave(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2140,6 +2177,8 @@ func TestFormatXrefCascadeOnDirectSave(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/fx/versions",
@@ -2167,7 +2206,9 @@ func TestFormatXrefCascadeOnDirectSave(t *testing.T) {
     "ancestorid": "1",
     "contenttype": "application/json",
     "format": "numbers",
-    "formatvalidated": true
+    "formatvalidated": true,
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v2"
   }
 }
 `)
@@ -2188,6 +2229,8 @@ func TestFormatXrefCascadeOnDirectSave(t *testing.T) {
   "contenttype": "application/json",
   "format": "numbers",
   "formatvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
@@ -2261,6 +2304,8 @@ func TestFormatXrefCompatModeChangeCascade(t *testing.T) {
   "formatvalidated": true,
   "compatibilityvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2319,6 +2364,8 @@ func TestFormatXrefCompatModeChangeCascade(t *testing.T) {
   "formatvalidated": true,
   "compatibilityvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/fx/versions",
@@ -2345,6 +2392,8 @@ func TestFormatXrefCompatModeChangeCascade(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
   "compatibilityvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -2387,6 +2436,8 @@ func TestFormatXrefCompatModeChangeCascade(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
   "compatibilityvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
@@ -2465,6 +2516,8 @@ func TestFormatXrefValidationFailureCascade(t *testing.T) {
   "compatibilityvalidated": false,
   "compatibilityvalidatedreason": "Unknown format",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2510,6 +2563,8 @@ func TestFormatXrefValidationFailureCascade(t *testing.T) {
   "compatibilityvalidated": false,
   "compatibilityvalidatedreason": "Unknown format",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/fx/versions",
@@ -2538,6 +2593,8 @@ func TestFormatXrefValidationFailureCascade(t *testing.T) {
   "formatvalidated": true,
   "compatibilityvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2559,6 +2616,8 @@ func TestFormatXrefValidationFailureCascade(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
   "compatibilityvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
@@ -2629,6 +2688,8 @@ func TestFormatXrefValidationFailureCascadeAfterUpdate(t *testing.T) {
   "formatvalidated": true,
   "compatibilityvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2670,6 +2731,8 @@ func TestFormatXrefValidationFailureCascadeAfterUpdate(t *testing.T) {
   "formatvalidated": true,
   "compatibilityvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/fx/versions",
@@ -2700,6 +2763,8 @@ func TestFormatXrefValidationFailureCascadeAfterUpdate(t *testing.T) {
   "compatibilityvalidated": false,
   "compatibilityvalidatedreason": "Unknown format",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2724,6 +2789,8 @@ func TestFormatXrefValidationFailureCascadeAfterUpdate(t *testing.T) {
   "formatvalidatedreason": "Unknown format",
   "compatibilityvalidated": false,
   "compatibilityvalidatedreason": "Unknown format",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
@@ -2796,6 +2863,8 @@ func TestFormatXrefTargetUpdateRejectionDoesNotCorruptMirror(t *testing.T) {
   "formatvalidated": true,
   "compatibilityvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2836,6 +2905,8 @@ func TestFormatXrefTargetUpdateRejectionDoesNotCorruptMirror(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
   "compatibilityvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
@@ -2882,6 +2953,8 @@ func TestFormatXrefTargetUpdateRejectionDoesNotCorruptMirror(t *testing.T) {
   "formatvalidated": true,
   "compatibilityvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2906,6 +2979,8 @@ func TestFormatXrefTargetUpdateRejectionDoesNotCorruptMirror(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
   "compatibilityvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
@@ -2999,6 +3074,8 @@ func TestFormatXrefModelRevalidationCompatCascade(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -3021,6 +3098,8 @@ func TestFormatXrefModelRevalidationCompatCascade(t *testing.T) {
   "contenttype": "application/json",
   "format": "numbers",
   "formatvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -3062,6 +3141,8 @@ func TestFormatXrefModelRevalidationCompatCascade(t *testing.T) {
   "contenttype": "application/json",
   "format": "numbers",
   "formatvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
@@ -3498,6 +3579,12 @@ func TestFormatXrefModelRevalidationCompatCascade(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true,
+              "immutable": true
             }
           },
           "resourceattributes": {
@@ -3713,6 +3800,8 @@ func TestFormatXrefModelRevalidationCompatCascade(t *testing.T) {
   "formatvalidated": true,
   "compatibilityvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -3738,6 +3827,8 @@ func TestFormatXrefModelRevalidationCompatCascade(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
   "compatibilityvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
@@ -3780,6 +3871,8 @@ func TestFormatModelOffClearsStaleFormatValidated(t *testing.T) {
   "format": "numbers",
   "formatvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -3807,6 +3900,8 @@ func TestFormatModelOffClearsStaleFormatValidated(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "application/json",
   "format": "numbers",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -3854,6 +3949,8 @@ func TestFormatModelOffClearsStaleCompatValidated(t *testing.T) {
   "formatvalidated": true,
   "compatibilityvalidated": true,
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -3883,6 +3980,8 @@ func TestFormatModelOffClearsStaleCompatValidated(t *testing.T) {
   "contenttype": "application/json",
   "format": "numbers",
   "formatvalidated": true,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 

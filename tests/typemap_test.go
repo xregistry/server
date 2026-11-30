@@ -82,6 +82,8 @@ func TestTypeMap(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "bad/bad",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -100,7 +102,9 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "1",
   "contenttype": "bad/bad",
+
   "filebase64": "Zm9v",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -135,7 +139,9 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "1",
   "contenttype": "bad/bad",
+
   "file": "foo",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -170,7 +176,9 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "1",
   "contenttype": "bad/bad",
+
   "file": "foo",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -205,7 +213,9 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "1",
   "contenttype": "bad/bad",
+
   "file": "foo",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -240,7 +250,9 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "1",
   "contenttype": "bad/bad",
+
   "filebase64": "Zm9v",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -275,7 +287,9 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "1",
   "contenttype": "bad/bad",
+
   "file": "foo",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -298,6 +312,8 @@ func TestTypeMap(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "bad/bad",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -316,7 +332,9 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "1",
   "contenttype": "bad/bad",
+
   "file": "{\"foo\":\"bar\"}",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -351,9 +369,11 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "1",
   "contenttype": "bad/bad",
+
   "file": {
     "foo": "bar"
   },
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -388,7 +408,9 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "1",
   "contenttype": "bad/bad",
+
   "filebase64": "eyJmb28iOiJiYXIifQ==",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -410,6 +432,8 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -427,7 +451,9 @@ func TestTypeMap(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "1",
+
   "filebase64": "Zm9vImJhcg==",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -466,6 +492,8 @@ func TestTypeMap(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "application/json",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -484,7 +512,9 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "1",
   "contenttype": "application/json",
+
   "filebase64": "Zm9vImJhcg==",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -519,7 +549,9 @@ func TestTypeMap(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "1",
   "contenttype": "application/json",
+
   "file": "foo\"bar",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -618,6 +650,8 @@ func TestTypeMapMixedCase(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "tEXt/myjson; charset=utf-8",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -635,9 +669,11 @@ func TestTypeMapMixedCase(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "1",
   "contenttype": "tEXt/myjson; charset=utf-8",
+
   "file": {
     "a": 1
   },
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -659,6 +695,8 @@ func TestTypeMapMixedCase(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "text/mystr; charset=utf-8",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -676,7 +714,9 @@ func TestTypeMapMixedCase(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "1",
   "contenttype": "text/mystr; charset=utf-8",
+
   "file": "{\"a\": 1}",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -698,6 +738,8 @@ func TestTypeMapMixedCase(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "TEXT/MYBIN",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -715,7 +757,9 @@ func TestTypeMapMixedCase(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:03Z",
   "ancestorid": "1",
   "contenttype": "TEXT/MYBIN",
+
   "filebase64": "eyJhIjogMX0=",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -737,6 +781,8 @@ func TestTypeMapMixedCase(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "application/json; charset=utf-8",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -754,9 +800,11 @@ func TestTypeMapMixedCase(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:04Z",
   "ancestorid": "1",
   "contenttype": "application/json; charset=utf-8",
+
   "file": {
     "a": 1
   },
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -778,6 +826,8 @@ func TestTypeMapMixedCase(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "text/plain",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -795,7 +845,9 @@ func TestTypeMapMixedCase(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:05Z",
   "ancestorid": "1",
   "contenttype": "text/plain",
+
   "file": "{\"a\": 1}",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -817,6 +869,8 @@ func TestTypeMapMixedCase(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "foo/unknown",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -834,7 +888,9 @@ func TestTypeMapMixedCase(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:06Z",
   "ancestorid": "1",
   "contenttype": "foo/unknown",
+
   "filebase64": "eyJhIjogMX0=",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
