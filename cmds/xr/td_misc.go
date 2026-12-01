@@ -1,7 +1,6 @@
 package main
 
 import (
-	"github.com/xregistry/server/cmds/xr/xrlib"
 	. "github.com/xregistry/server/common"
 	"github.com/xregistry/server/registry"
 )
@@ -89,19 +88,13 @@ func TestTDDepCacheFail(td *TD) {
 
 func TestTDUtils(td *TD) {
 	reg := td.GetRegistry()
-	cliReg := (*xrlib.CLIReg)(reg)
-	res, xErr := HttpDo(&HttpRequest{
-		Verb:    "GET",
-		URL:     cliReg.WithPath("/"),
-		Headers: xrlib.HTTPHeaders,
-		Body:    nil,
-		Debug:   VerboseCount > 2,
-	})
-	td.NoErrorStop(xErr, "Retrieving registry root MUST work")
+
+	res := td.HTTPGetJSON("/")
+	if res == nil {
+		return
+	}
 
 	td.Log("==== PASSing tests ====")
-	td.HTTPStatusMustEqual(res, 200, "GET /")
-	td.HTTPBodyMustJSON(res, "GET /")
 
 	td.ObjReqMustEq(res.JSON, "specversion", SPECVERSION)
 	td.ObjReqMustNe(res.JSON, "registryid", "")
@@ -112,7 +105,7 @@ func TestTDUtils(td *TD) {
 	td.ObjReqMustEq(res.JSON, "createdat", "ts")
 	td.ObjReqMustEq(res.JSON, "modifiedat", "ts")
 
-	_, xErr = (*registry.Registry)(reg).GetCapabilities()
+	_, xErr := (*registry.Registry)(reg).GetCapabilities()
 	td.NoErrorStop(xErr, "Retrieving capabilities MUST work")
 
 	if reg.Capabilities == nil {

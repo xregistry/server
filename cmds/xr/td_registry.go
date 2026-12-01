@@ -4,7 +4,6 @@ import (
 	"net/url"
 	"regexp"
 
-	"github.com/xregistry/server/cmds/xr/xrlib"
 	. "github.com/xregistry/server/common"
 	"github.com/xregistry/server/registry"
 )
@@ -13,17 +12,7 @@ func TestSniff(td *TD) {
 	reg := td.GetRegistry()
 	td.Log("Server URL: %s", reg.GetServerURL())
 
-	res, xErr := HttpDo(&HttpRequest{
-		Verb:    "GET",
-		URL:     td.GetRegistry().WithPath("/"),
-		Headers: xrlib.HTTPHeaders,
-		Body:    nil,
-		Debug:   VerboseCount > 2,
-	})
-	td.NoErrorStop(xErr)
-
-	td.HTTPStatusMustEqual(res, 200, "GET /")
-	td.HTTPBodyMustJSON(res, "GET /")
+	td.HTTPGetJSON("/")
 }
 
 func TestRegistry(td *TD) {
@@ -40,18 +29,10 @@ func TestModel(td *TD) {
 	td.DependsOn(TestSniff)
 	reg := td.GetRegistry()
 
-	res, xErr := HttpDo(&HttpRequest{
-		Verb:    "GET",
-		URL:     td.GetRegistry().WithPath("/model"),
-		Headers: xrlib.HTTPHeaders,
-		Body:    nil,
-		Debug:   VerboseCount > 2,
-	})
-	td.NoErrorStop(xErr)
-
-	// td.Log("Model: %s", string(res.Body))
-	td.HTTPStatusMustEqual(res, 200, "GET /model")
-	td.HTTPBodyMustJSON(res, "GET /model")
+	res := td.HTTPGetJSON("/model")
+	if res == nil {
+		return
+	}
 
 	nTD := NewTD(td, "Parsing model MUST work")
 	model, xErr := registry.ParseModel(res.Body, (*registry.Registry)(reg))
@@ -97,34 +78,20 @@ func TestCapabilities(td *TD) {
 	// supported
 
 	// Load from /capabilities first
-	res1, xErr := HttpDo(&HttpRequest{
-		Verb:    "GET",
-		URL:     td.GetRegistry().WithPath("/capabilities"),
-		Headers: xrlib.HTTPHeaders,
-		Body:    nil,
-		Debug:   VerboseCount > 2,
-	})
-	td.NoErrorStop(xErr)
-
-	td.HTTPStatusMustEqual(res1, 200, "GET /capabilities")
-	td.HTTPBodyMustJSON(res1, "GET /capabilities")
+	res1 := td.HTTPGetJSON("/capabilities")
+	if res1 == nil {
+		return
+	}
 
 	nTD = NewTD(td, "Parsing capabilities MUST work")
 	_, xErr = ParseCapabilities(res1.Body)
 	nTD.NoError(xErr)
 
 	// Load from / and make sure 'capabilities' isn't there w/o ?inline
-	res2, xErr := HttpDo(&HttpRequest{
-		Verb:    "GET",
-		URL:     td.GetRegistry().WithPath("/"),
-		Headers: xrlib.HTTPHeaders,
-		Body:    nil,
-		Debug:   VerboseCount > 2,
-	})
-	td.NoErrorStop(xErr)
-
-	td.HTTPStatusMustEqual(res2, 200, "GET /")
-	td.HTTPBodyMustJSON(res2, "GET /")
+	res2 := td.HTTPGetJSON("/")
+	if res2 == nil {
+		return
+	}
 	_, ok := td.GetObjProp(res2.JSON, "capabilities")
 	td.MustEqual(ok, false, "'GET /' MUST NOT include 'capabilities' attribute")
 
@@ -133,25 +100,17 @@ func TestCapabilities(td *TD) {
 	nTD = NewTD(td, "Testing ?inline=capabilities")
 	if reg.Capabilities.FlagEnabled("inline") {
 		// Load from / and look for "capabilities" attribute
-		res2, xErr = HttpDo(&HttpRequest{
-			Verb:    "GET",
-			URL:     td.GetRegistry().WithPath("/?inline=capabilities"),
-			Headers: xrlib.HTTPHeaders,
-			Body:    nil,
-			Debug:   VerboseCount > 2,
-		})
-		td.NoErrorStop(xErr)
+		inlineRes := nTD.HTTPGetJSON("/?inline=capabilities")
+		if inlineRes == nil {
+			return
+		}
 
-		// td.Log("Capabilities: %s", string(res2.Body))
-		nTD.HTTPStatusMustEqual(res2, 200, "GET /?inline=capabilities")
-		nTD.HTTPBodyMustJSON(res2, "GET /?inline=capabilities")
-
-		nTD.ObjMustExist(res2.JSON, "capabilities")
+		nTD.ObjMustExist(inlineRes.JSON, "capabilities")
 
 		// Both capabilities MUST be the same JSON
 		// We may need to do a sorted-json-diff instead at some point
 		// res1.JSON["foo"] = "foo"
-		nTD.ObjReqMustEq(res2.JSON, "capabilities", res1.JSON,
+		nTD.ObjReqMustEq(inlineRes.JSON, "capabilities", res1.JSON,
 			"/capabilities MUST = ?inline=capabilities")
 	} else {
 		nTD.Skip("?inline not supported")
@@ -181,17 +140,10 @@ func TestRegistryRoot(td *TD) {
 	reg := td.GetRegistry()
 
 	// Get the root so we can check its attributes
-	res, xErr := HttpDo(&HttpRequest{
-		Verb:    "GET",
-		URL:     td.GetRegistry().WithPath("/"),
-		Headers: xrlib.HTTPHeaders,
-		Body:    nil,
-		Debug:   VerboseCount > 2,
-	})
-	td.NoErrorStop(xErr)
-
-	td.HTTPStatusMustEqual(res, 200, "GET /")
-	td.HTTPBodyMustJSON(res, "GET /")
+	res := td.HTTPGetJSON("/")
+	if res == nil {
+		return
+	}
 
 	td.Log("Root: %s", string(res.Body))
 	td.ObjReqMustGt(res.JSON, "specversion", "1.0")
@@ -199,7 +151,7 @@ func TestRegistryRoot(td *TD) {
 	td.ObjReqMustNe(res.JSON, "self", "")
 	reg.SetStuff("self", MustString(res.JSON["self"]))
 
-	_, xErr = (*registry.Registry)(reg).GetCapabilities()
+	_, xErr := (*registry.Registry)(reg).GetCapabilities()
 	td.NoErrorStop(xErr, "Retrieving capabilities MUST work")
 
 	if reg.Capabilities == nil {
@@ -256,17 +208,10 @@ func TestGroups(td *TD) {
 	for _, groupType := range SortedKeys(reg.Model.Groups) {
 		gm := reg.Model.Groups[groupType]
 		gmPath := "/" + gm.Plural
-		gmRes, xErr := HttpDo(&HttpRequest{
-			Verb:    "GET",
-			URL:     td.GetRegistry().WithPath(gmPath),
-			Headers: xrlib.HTTPHeaders,
-			Body:    nil,
-			Debug:   VerboseCount > 2,
-		})
-		td.NoErrorStop(xErr)
-
-		td.HTTPStatusMustEqual(gmRes, 200, "GET "+gmPath)
-		td.HTTPBodyMustJSON(gmRes, "GET "+gmPath)
+		gmRes := td.HTTPGetJSON(gmPath)
+		if gmRes == nil {
+			continue
+		}
 
 		td.Log(gmPath + ":" + ToJSON(gmRes.JSON))
 
@@ -284,17 +229,10 @@ func TestGroups(td *TD) {
 			gTD := NewTD(td, "Group: %s", id)
 			gPath := gmPath + "/" + id
 
-			gRes, xErr := HttpDo(&HttpRequest{
-				Verb:    "GET",
-				URL:     td.GetRegistry().WithPath(gPath),
-				Headers: xrlib.HTTPHeaders,
-				Body:    nil,
-				Debug:   VerboseCount > 2,
-			})
-			td.NoErrorStop(xErr)
-
-			gTD.HTTPStatusMustEqual(gRes, 200, "GET "+gPath)
-			gTD.HTTPBodyMustJSON(gRes, "GET "+gPath)
+			gRes := gTD.HTTPGetJSON(gPath)
+			if gRes == nil {
+				continue
+			}
 
 			gTD.ObjReqMustEq(gRes.JSON, gm.Singular+"id", id)
 			gTD.ObjReqMustEq(gRes.JSON, "self",
@@ -417,17 +355,10 @@ func TestResources(td *TD) {
 			rm := gm.Resources[k]
 
 			rPath := groupPath + "/" + rm.Plural
-			rmRes, xErr := HttpDo(&HttpRequest{
-				Verb:    "GET",
-				URL:     td.GetRegistry().WithPath(rPath),
-				Headers: xrlib.HTTPHeaders,
-				Body:    nil,
-				Debug:   VerboseCount > 2,
-			})
-			td.NoErrorStop(xErr)
-
-			td.HTTPStatusMustEqual(rmRes, 200, "GET "+rPath)
-			td.HTTPBodyMustJSON(rmRes, "GET "+rPath)
+			rmRes := td.HTTPGetJSON(rPath)
+			if rmRes == nil {
+				continue
+			}
 
 			td.Log(rPath + ":" + ToJSON(rmRes.JSON))
 
@@ -446,21 +377,8 @@ func TestResources(td *TD) {
 				// TODO conditional $details - check xReg http headers
 				rPath := rPath + "/" + k + "$details"
 
-				rRes, xErr := HttpDo(&HttpRequest{
-					Verb:    "GET",
-					URL:     td.GetRegistry().WithPath(rPath),
-					Headers: xrlib.HTTPHeaders,
-					Body:    nil,
-					Debug:   VerboseCount > 2,
-				})
-				td.NoErrorStop(xErr)
-
-				rTD.HTTPStatusMustEqual(rRes, 200, "GET "+rPath)
+				rRes := rTD.HTTPGetJSON(rPath)
 				if rRes == nil {
-					break
-				}
-				rTD.HTTPBodyMustJSON(rRes, "GET "+rPath)
-				if rRes.JSON == nil {
 					break
 				}
 

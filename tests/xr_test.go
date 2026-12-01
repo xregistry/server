@@ -3045,7 +3045,7 @@ func TestXRConformRunGroups(t *testing.T) {
    ├─ PASS: TestRegistryRoot (cached)
    ├─ SKIP: TestGroups (skip:2)
    └─ SKIP: TestResources (skip:3)
-Pass: 54   Fail: 0   Warn: 0   Skip: 7
+Pass: 59   Fail: 0   Warn: 0   Skip: 7
 `, "", 0)
 }
 
@@ -3068,7 +3068,7 @@ func TestXRConformRunAllBeforeSmoke(t *testing.T) {
    ├─ PASS: TestModel (cached)
    ├─ PASS: TestCapabilities (cached)
    └─ PASS: TestRegistryRoot (cached)
-Pass: 58   Fail: 0   Warn: 0   Skip: 9
+Pass: 63   Fail: 0   Warn: 0   Skip: 9
 `, "", 0)
 }
 
@@ -3091,7 +3091,7 @@ func TestXRConformRunAllAfterSmoke(t *testing.T) {
    ├─ SKIP: TestGroups (skip:2)
    ├─ SKIP: TestFilter (skip:2)
    └─ SKIP: TestResources (skip:3)
-Pass: 58   Fail: 0   Warn: 0   Skip: 9
+Pass: 63   Fail: 0   Warn: 0   Skip: 9
 `, "", 0)
 }
 
@@ -3121,7 +3121,7 @@ func TestXRConformFilter(t *testing.T) {
    ├─ PASS: TestGroups
    ├─ PASS: TestFilter
    └─ PASS: TestResources (skip:1)
-Pass: 91   Fail: 0   Warn: 0   Skip: 3
+Pass: 98   Fail: 0   Warn: 0   Skip: 3
 `,
 		},
 		{
@@ -3144,7 +3144,7 @@ Pass: 91   Fail: 0   Warn: 0   Skip: 3
    ├─ PASS: TestRegistryRoot (cached)
    ├─ PASS: TestGroups (cached)
    └─ PASS: TestResources (cached)
-Pass: 95   Fail: 0   Warn: 0   Skip: 3
+Pass: 102   Fail: 0   Warn: 0   Skip: 3
 `,
 		},
 		{
@@ -3164,13 +3164,9 @@ Pass: 95   Fail: 0   Warn: 0   Skip: 3
    │  ├─ PASS: capabilities.available MUST include "entities"
    │  ├─ PASS: capabilities.available MUST include "model"
    │  ├─ PASS: capabilities.available.entities MUST NOT be "mutable"
-   │  ├─ PASS: 'GET /capabilities' MUST return 200
-   │  ├─ PASS: 'GET /capabilities' MUST return a non-empty body
-   │  ├─ PASS: 'GET /capabilities' MUST return a JSON body
+   │  ├─ PASS: GET /capabilities
    │  ├─ PASS: Parsing capabilities MUST work
-   │  ├─ PASS: 'GET /' MUST return 200
-   │  ├─ PASS: 'GET /' MUST return a non-empty body
-   │  ├─ PASS: 'GET /' MUST return a JSON body
+   │  ├─ PASS: GET /
    │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
    │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
    │  │  └─ SKIP: ?inline not supported
@@ -3183,7 +3179,7 @@ Pass: 95   Fail: 0   Warn: 0   Skip: 3
    └─ PASS: TestResources (skip:1)
       ├─ PASS: TestGroups (cached)
       └─ SKIP: No Resource Types defined for "widgets" Group Type - leaving
-Pass: 78   Fail: 0   Warn: 0   Skip: 5
+Pass: 85   Fail: 0   Warn: 0   Skip: 5
 `,
 		},
 		{
@@ -3202,13 +3198,9 @@ Pass: 78   Fail: 0   Warn: 0   Skip: 5
    │  ├─ PASS: capabilities.available MUST include "entities"
    │  ├─ PASS: capabilities.available MUST include "model"
    │  ├─ PASS: capabilities.available.entities MUST NOT be "mutable"
-   │  ├─ PASS: 'GET /capabilities' MUST return 200
-   │  ├─ PASS: 'GET /capabilities' MUST return a non-empty body
-   │  ├─ PASS: 'GET /capabilities' MUST return a JSON body
+   │  ├─ PASS: GET /capabilities
    │  ├─ PASS: Parsing capabilities MUST work
-   │  ├─ PASS: 'GET /' MUST return 200
-   │  ├─ PASS: 'GET /' MUST return a non-empty body
-   │  ├─ PASS: 'GET /' MUST return a JSON body
+   │  ├─ PASS: GET /
    │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
    │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
    │  │  └─ SKIP: ?inline not supported
@@ -3217,9 +3209,7 @@ Pass: 78   Fail: 0   Warn: 0   Skip: 5
    ├─ SKIP: TestGroups (skip:2)
    │  ├─ PASS: TestModel (cached)
    │  ├─ PASS: TestCapabilities (cached)
-   │  ├─ PASS: 'GET /widgets' MUST return 200
-   │  ├─ PASS: 'GET /widgets' MUST return a non-empty body
-   │  ├─ PASS: 'GET /widgets' MUST return a JSON body
+   │  ├─ PASS: GET /widgets
    │  └─ SKIP: No groups defined for group type "widgets"
    ├─ SKIP: TestFilter (skip:3)
    │  ├─ PASS: TestCapabilities (cached)
@@ -3228,7 +3218,7 @@ Pass: 78   Fail: 0   Warn: 0   Skip: 5
    └─ SKIP: TestResources (skip:3)
       ├─ SKIP: TestGroups (cached)
       └─ SKIP: No Group Types defined - leaving
-Pass: 58   Fail: 0   Warn: 0   Skip: 10
+Pass: 64   Fail: 0   Warn: 0   Skip: 10
 `,
 		},
 	}
@@ -3405,7 +3395,7 @@ func TestXRConformFilterResponses(t *testing.T) {
    │     ├─ Exp(int): 0
    │     └─ Got(int): 2
    └─ PASS: TestResources (skip:1)
-Pass: 86   Fail: 5   Warn: 0   Skip: 3
+Pass: 93   Fail: 5   Warn: 0   Skip: 3
 `,
 		},
 		{
@@ -3440,7 +3430,7 @@ Pass: 86   Fail: 5   Warn: 0   Skip: 3
    │     │        body
    │     └─ FAIL: 'GET /widgets?filter=widgetid=null' MUST return a JSON body
    └─ PASS: TestResources (skip:1)
-Pass: 81   Fail: 7   Warn: 0   Skip: 3
+Pass: 88   Fail: 7   Warn: 0   Skip: 3
 `,
 		},
 		{
@@ -3467,7 +3457,7 @@ Pass: 81   Fail: 7   Warn: 0   Skip: 3
    │  └─ PASS: 'GET /widgets?filter=widgetid=null' MUST return an empty
    │           collection
    └─ PASS: TestResources (skip:1)
-Pass: 82   Fail: 5   Warn: 0   Skip: 3
+Pass: 89   Fail: 5   Warn: 0   Skip: 3
 `,
 		},
 		{
@@ -3495,7 +3485,7 @@ Pass: 82   Fail: 5   Warn: 0   Skip: 3
    │     │        body
    │     └─ FAIL: 'GET /widgets?filter=widgetid=NULL' MUST return a JSON body
    └─ PASS: TestResources (skip:1)
-Pass: 79   Fail: 5   Warn: 0   Skip: 3
+Pass: 86   Fail: 5   Warn: 0   Skip: 3
 `,
 		},
 	}
@@ -3544,9 +3534,7 @@ Pass: 79   Fail: 5   Warn: 0   Skip: 3
    ├─ PASS: TestRegistryRoot (skip:2)
    │  ├─ PASS: TestModel (cached)
    │  ├─ SKIP: TestCapabilities (cached)
-   │  ├─ PASS: 'GET /' MUST return 200
-   │  ├─ PASS: 'GET /' MUST return a non-empty body
-   │  ├─ PASS: 'GET /' MUST return a JSON body
+   │  ├─ PASS: GET /
    │  ├─ PASS: "specversion" ($SPECVERSION) MUST > "1.0"
    │  ├─ PASS: "registryid" (TestXRConformFilterResponses) MUST != ""
    │  ├─ PASS: "self" (http://localhost:8282/TestXRConformFilterResponses/)
@@ -3574,7 +3562,7 @@ Pass: 79   Fail: 5   Warn: 0   Skip: 3
    └─ SKIP: TestResources (skip:3)
       ├─ SKIP: TestGroups (cached)
       └─ SKIP: No Group Types defined - leaving
-Pass: 35   Fail: 0   Warn: 0   Skip: 13
+Pass: 38   Fail: 0   Warn: 0   Skip: 13
 `), "*", 0)
 	XEqual(t, "Filter requests",
 		strings.Count(cliResult.Stderr, "?filter="), 0)
@@ -3633,60 +3621,42 @@ func TestXRConformAllGroupResources(t *testing.T) {
    ├─ SKIP: TestGroups (skip:2)
    │  ├─ PASS: TestModel (cached)
    │  ├─ PASS: TestCapabilities (cached)
-   │  ├─ PASS: 'GET /agroups' MUST return 200
-   │  ├─ PASS: 'GET /agroups' MUST return a non-empty body
-   │  ├─ PASS: 'GET /agroups' MUST return a JSON body
+   │  ├─ PASS: GET /agroups
    │  ├─ PASS: "ag1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
    │  ├─ PASS: Value of "ag1" MUST NOT be nil
    │  ├─ PASS: Group: ag1
-   │  ├─ PASS: 'GET /mgroups' MUST return 200
-   │  ├─ PASS: 'GET /mgroups' MUST return a non-empty body
-   │  ├─ PASS: 'GET /mgroups' MUST return a JSON body
+   │  ├─ PASS: GET /mgroups
    │  ├─ SKIP: No groups defined for group type "mgroups"
-   │  ├─ PASS: 'GET /ngroups' MUST return 200
-   │  ├─ PASS: 'GET /ngroups' MUST return a non-empty body
-   │  ├─ PASS: 'GET /ngroups' MUST return a JSON body
+   │  ├─ PASS: GET /ngroups
    │  ├─ PASS: "ng1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
    │  ├─ PASS: Value of "ng1" MUST NOT be nil
    │  ├─ PASS: Group: ng1
-   │  ├─ PASS: 'GET /zgroups' MUST return 200
-   │  ├─ PASS: 'GET /zgroups' MUST return a non-empty body
-   │  ├─ PASS: 'GET /zgroups' MUST return a JSON body
+   │  ├─ PASS: GET /zgroups
    │  ├─ PASS: "zg1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
    │  ├─ PASS: Value of "zg1" MUST NOT be nil
    │  └─ PASS: Group: zg1
    └─ PASS: TestResources (skip:3)
       ├─ SKIP: TestGroups (cached)
-      ├─ PASS: 'GET /agroups/ag1/bresources' MUST return 200
-      ├─ PASS: 'GET /agroups/ag1/bresources' MUST return a non-empty body
-      ├─ PASS: 'GET /agroups/ag1/bresources' MUST return a JSON body
+      ├─ PASS: GET /agroups/ag1/bresources
       ├─ PASS: "br1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
       ├─ PASS: Value of "br1" MUST NOT be nil
       ├─ PASS: Resource: br1
-      ├─ PASS: 'GET /agroups/ag1/mresources' MUST return 200
-      ├─ PASS: 'GET /agroups/ag1/mresources' MUST return a non-empty body
-      ├─ PASS: 'GET /agroups/ag1/mresources' MUST return a JSON body
+      ├─ PASS: GET /agroups/ag1/mresources
       ├─ SKIP: No resources defined for resource type  "mresources" - leaving
-      ├─ PASS: 'GET /agroups/ag1/yresources' MUST return 200
-      ├─ PASS: 'GET /agroups/ag1/yresources' MUST return a non-empty body
-      ├─ PASS: 'GET /agroups/ag1/yresources' MUST return a JSON body
+      ├─ PASS: GET /agroups/ag1/yresources
       ├─ PASS: "yr1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
       ├─ PASS: Value of "yr1" MUST NOT be nil
       ├─ PASS: Resource: yr1
       ├─ SKIP: No Resource Types defined for "ngroups" Group Type - leaving
-      ├─ PASS: 'GET /zgroups/zg1/aresources' MUST return 200
-      ├─ PASS: 'GET /zgroups/zg1/aresources' MUST return a non-empty body
-      ├─ PASS: 'GET /zgroups/zg1/aresources' MUST return a JSON body
+      ├─ PASS: GET /zgroups/zg1/aresources
       ├─ PASS: "ar1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
       ├─ PASS: Value of "ar1" MUST NOT be nil
       ├─ PASS: Resource: ar1
-      ├─ PASS: 'GET /zgroups/zg1/zresources' MUST return 200
-      ├─ PASS: 'GET /zgroups/zg1/zresources' MUST return a non-empty body
-      ├─ PASS: 'GET /zgroups/zg1/zresources' MUST return a JSON body
+      ├─ PASS: GET /zgroups/zg1/zresources
       ├─ PASS: "zr1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
       ├─ PASS: Value of "zr1" MUST NOT be nil
       └─ PASS: Resource: zr1
-Pass: 210   Fail: 0   Warn: 0   Skip: 5
+Pass: 232   Fail: 0   Warn: 0   Skip: 5
 `, "", 0)
 
 	XCLI(t, "conform -d3 "+target, "",
@@ -3699,7 +3669,7 @@ Pass: 210   Fail: 0   Warn: 0   Skip: 5
    ├─ SKIP: TestGroups (skip:2)
    ├─ PASS: TestFilter (skip:1)
    └─ PASS: TestResources (skip:3)
-Pass: 226   Fail: 0   Warn: 0   Skip: 6
+Pass: 248   Fail: 0   Warn: 0   Skip: 6
 `, "", 0)
 
 	XCLI(t, "conform --run all -d3 "+target, "",
@@ -3712,7 +3682,7 @@ Pass: 226   Fail: 0   Warn: 0   Skip: 6
    ├─ SKIP: TestGroups (skip:2)
    ├─ PASS: TestFilter (skip:1)
    └─ PASS: TestResources (skip:3)
-Pass: 226   Fail: 0   Warn: 0   Skip: 6
+Pass: 248   Fail: 0   Warn: 0   Skip: 6
 `, "", 0)
 }
 
@@ -3766,14 +3736,14 @@ func TestXRConformOutput(t *testing.T) {
 	XCLI(t, "conform --run smoke http://localhost:8282/conform", "",
 		`PASS: http://localhost:8282/conform (skip:2)
 └─ PASS: TestTDSmoke (skip:2)
-Pass: 50   Fail: 0   Warn: 0   Skip: 2
+Pass: 55   Fail: 0   Warn: 0   Skip: 2
 `, "", 0)
 
 	XCLI(t, "conform --output text --run smoke "+
 		"http://localhost:8282/conform", "",
 		`PASS: http://localhost:8282/conform (skip:2)
 └─ PASS: TestTDSmoke (skip:2)
-Pass: 50   Fail: 0   Warn: 0   Skip: 2
+Pass: 55   Fail: 0   Warn: 0   Skip: 2
 `, "", 0)
 
 	const target = "http://localhost:8282/conform-multigroup"
@@ -3808,13 +3778,9 @@ func TestXRConformRepeatedTargetsUseFreshRegistries(t *testing.T) {
    │  ├─ PASS: capabilities.available MUST include "entities"
    │  ├─ PASS: capabilities.available MUST include "model"
    │  ├─ PASS: capabilities.available.entities MUST NOT be "mutable"
-   │  ├─ PASS: 'GET /capabilities' MUST return 200
-   │  ├─ PASS: 'GET /capabilities' MUST return a non-empty body
-   │  ├─ PASS: 'GET /capabilities' MUST return a JSON body
+   │  ├─ PASS: GET /capabilities
    │  ├─ PASS: Parsing capabilities MUST work
-   │  ├─ PASS: 'GET /' MUST return 200
-   │  ├─ PASS: 'GET /' MUST return a non-empty body
-   │  ├─ PASS: 'GET /' MUST return a JSON body
+   │  ├─ PASS: GET /
    │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
    │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
    │  │  └─ SKIP: ?inline not supported
@@ -3830,7 +3796,7 @@ func TestXRConformRepeatedTargetsUseFreshRegistries(t *testing.T) {
    └─ SKIP: TestResources (skip:3)
       ├─ SKIP: TestGroups (cached)
       └─ SKIP: No Group Types defined - leaving
-Pass: 53   Fail: 0   Warn: 0   Skip: 9
+Pass: 58   Fail: 0   Warn: 0   Skip: 9
 
 PASS: http://localhost:8282/conform (skip:9)
 └─ PASS: TestRegistry (skip:9)
@@ -3842,13 +3808,9 @@ PASS: http://localhost:8282/conform (skip:9)
    │  ├─ PASS: capabilities.available MUST include "entities"
    │  ├─ PASS: capabilities.available MUST include "model"
    │  ├─ PASS: capabilities.available.entities MUST NOT be "mutable"
-   │  ├─ PASS: 'GET /capabilities' MUST return 200
-   │  ├─ PASS: 'GET /capabilities' MUST return a non-empty body
-   │  ├─ PASS: 'GET /capabilities' MUST return a JSON body
+   │  ├─ PASS: GET /capabilities
    │  ├─ PASS: Parsing capabilities MUST work
-   │  ├─ PASS: 'GET /' MUST return 200
-   │  ├─ PASS: 'GET /' MUST return a non-empty body
-   │  ├─ PASS: 'GET /' MUST return a JSON body
+   │  ├─ PASS: GET /
    │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
    │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
    │  │  └─ SKIP: ?inline not supported
@@ -3864,7 +3826,7 @@ PASS: http://localhost:8282/conform (skip:9)
    └─ SKIP: TestResources (skip:3)
       ├─ SKIP: TestGroups (cached)
       └─ SKIP: No Group Types defined - leaving
-Pass: 53   Fail: 0   Warn: 0   Skip: 9
+Pass: 58   Fail: 0   Warn: 0   Skip: 9
 `, `*`, 0)
 
 	for _, check := range []struct {
@@ -3893,10 +3855,11 @@ func TestXRConformMalformedCapabilitiesRenderCompleteResult(t *testing.T) {
 	XCLI(t, "conform --run TestTDUtils -d0 "+target, "",
 		`FAIL: http://localhost:8282/conform-error
 └─ FAIL: TestTDUtils
+   ├─ PASS: GET /
+   │  ├─ PASS: 'GET /' MUST return 200
+   │  ├─ PASS: 'GET /' MUST return a non-empty body
+   │  └─ PASS: 'GET /' MUST return a JSON body
    ├─ ==== PASSing tests ====
-   ├─ PASS: 'GET /' MUST return 200
-   ├─ PASS: 'GET /' MUST return a non-empty body
-   ├─ PASS: 'GET /' MUST return a JSON body
    ├─ PASS: "specversion" (`+SPECVERSION+`) MUST = "`+SPECVERSION+`"
    ├─ PASS: "registryid" (conform-error) MUST != ""
    ├─ PASS: "self" (http://localhost:8282/conform-error/) MUST != ""
@@ -3908,7 +3871,7 @@ func TestXRConformMalformedCapabilitiesRenderCompleteResult(t *testing.T) {
    │  end of JSON input. Response: {
    │  .
    └─ FAIL: Retrieving capabilities MUST work
-Pass: 10   Fail: 3   Warn: 0   Skip: 0
+Pass: 11   Fail: 3   Warn: 0   Skip: 0
 `, ``, 1)
 }
 
@@ -3976,7 +3939,7 @@ func TestXRConformBasic(t *testing.T) {
 	// Also verifies the default Registry is conformant
 	XCLI(t, "conform", "", `PASS: http://localhost:8181
 └─ PASS: TestRegistry
-Pass: 117   Fail: 0   Warn: 0   Skip: 0
+Pass: 127   Fail: 0   Warn: 0   Skip: 0
 `, ``, 0)
 
 	XCLI(t, "conform --run TestTDAllPass -d0", "", `PASS: http://localhost:8181
@@ -4143,9 +4106,10 @@ Pass: 16   Fail: 17   Warn: 1   Skip: 3
 	XCLI(t, "conform --run TestTDUtils  -d0 --nowrap", "",
 		`PASS: http://localhost:8181
 └─ PASS: TestTDUtils
-   ├─ PASS: 'GET /' MUST return 200
-   ├─ PASS: 'GET /' MUST return a non-empty body
-   ├─ PASS: 'GET /' MUST return a JSON body
+   ├─ PASS: GET /
+   │  ├─ PASS: 'GET /' MUST return 200
+   │  ├─ PASS: 'GET /' MUST return a non-empty body
+   │  └─ PASS: 'GET /' MUST return a JSON body
    ├─ PASS: "specversion" ($SPECVERSION) MUST = "$SPECVERSION"
    ├─ PASS: "registryid" (TestXRConformBasic) MUST != ""
    ├─ PASS: "self" (http://localhost:8181/) MUST != ""
@@ -4507,7 +4471,7 @@ Pass: 16   Fail: 17   Warn: 1   Skip: 3
          ├─ PASS: FAIL: "epoch" (4) MUST be of type "string"
          ├─ PASS: "name" MAY NOT be present, and isn't
          └─ PASS: "name" MAY NOT be present, and isn't
-Pass: 366   Fail: 0   Warn: 0   Skip: 0
+Pass: 367   Fail: 0   Warn: 0   Skip: 0
 `, ``, 0)
 
 	// Test network issue
@@ -4516,11 +4480,13 @@ Pass: 366   Fail: 0   Warn: 0   Skip: 0
 └─ FAIL: TestRegistry
    ├─ FAIL: TestSniff
    │  ├─ Server URL: http://localhost:8888
-   │  └─ Unexpected error: There was an error talking to the server
-   │     \(http://localhost:8888/\): Get "http://localhost:8888/": dial tcp
-   │     .*:8888: connect: connection refused.
+   │  └─ FAIL: GET /
+   │     ├─ Unexpected error: There was an error talking to the server
+   │     │  \(http://localhost:8888/\): Get "http://localhost:8888/": dial tcp
+   │     │  .*:8888: connect: connection refused.
+   │     └─ FAIL: GET /
    └─ Dependency "TestSniff" failed, leaving
-Pass: 0   Fail: 3   Warn: 0   Skip: 0
+Pass: 0   Fail: 5   Warn: 0   Skip: 0
 `, ``, 1)
 }
 
