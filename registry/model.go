@@ -2450,8 +2450,10 @@ func (gm *GroupModel) SetModel(m *Model) {
 	gm.Attributes.SetModel(m)
 
 	for _, rm := range gm.Resources {
-		rm.GroupModel = gm
-		rm.SetModel(m)
+		if rm != nil {
+			rm.GroupModel = gm
+			rm.SetModel(m)
+		}
 	}
 }
 
@@ -3824,6 +3826,13 @@ func (attrs Attributes) Verify(namecharset string, ld *LevelData) *XRError {
 							ld.P(attr.Name).UI()))
 			}
 
+			if ifValue == nil {
+				return NewXRError("model_error", "/model",
+					"error_detail="+
+						fmt.Sprintf("%q has an empty ifvalues value for %q",
+							ld.P(attr.Name).UI(), valStr))
+			}
+
 			if valStr[0] == '^' {
 				return NewXRError("model_error", "/model",
 					"error_detail="+
@@ -3933,7 +3942,9 @@ func (ifvalues IfValues) SetModel(m *Model) {
 	}
 
 	for _, ifvalue := range ifvalues {
-		ifvalue.SiblingAttributes.SetModel(m)
+		if ifvalue != nil {
+			ifvalue.SiblingAttributes.SetModel(m)
+		}
 	}
 }
 
