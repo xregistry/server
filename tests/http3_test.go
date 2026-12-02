@@ -95,7 +95,7 @@ func TestHTTPMixedCase(t *testing.T) {
     },
     "DiR2_.-~@DiR": {
       "dirid": "DiR2_.-~@DiR",
-      "self": "#/dirs/DiR2_.-~@DiR",
+      "self": "#/dirs/DiR2_.-~0@DiR",
       "xid": "/dirs/DiR2_.-~@DiR",
       "epoch": 1,
       "createdat": "YYYY-MM-DDTHH:MM:01Z",
@@ -104,13 +104,13 @@ func TestHTTPMixedCase(t *testing.T) {
       "files": {
         "FiLe2_.-~@FiL": {
           "fileid": "FiLe2_.-~@FiL",
-          "self": "#/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL",
+          "self": "#/dirs/DiR2_.-~0@DiR/files/FiLe2_.-~0@FiL",
           "xid": "/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL",
 
-          "metaurl": "#/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/meta",
+          "metaurl": "#/dirs/DiR2_.-~0@DiR/files/FiLe2_.-~0@FiL/meta",
           "meta": {
             "fileid": "FiLe2_.-~@FiL",
-            "self": "#/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/meta",
+            "self": "#/dirs/DiR2_.-~0@DiR/files/FiLe2_.-~0@FiL/meta",
             "xid": "/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/meta",
             "epoch": 1,
             "createdat": "YYYY-MM-DDTHH:MM:01Z",
@@ -118,7 +118,7 @@ func TestHTTPMixedCase(t *testing.T) {
             "readonly": false,
 
             "defaultversionid": "666",
-            "defaultversionurl": "#/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/versions/666",
+            "defaultversionurl": "#/dirs/DiR2_.-~0@DiR/files/FiLe2_.-~0@FiL/versions/666",
             "defaultversionsticky": false
           },
 
@@ -126,7 +126,7 @@ func TestHTTPMixedCase(t *testing.T) {
             "666": {
               "fileid": "FiLe2_.-~@FiL",
               "versionid": "666",
-              "self": "#/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/versions/666",
+              "self": "#/dirs/DiR2_.-~0@DiR/files/FiLe2_.-~0@FiL/versions/666",
               "xid": "/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/versions/666",
               "epoch": 1,
               "isdefault": true,
@@ -135,13 +135,155 @@ func TestHTTPMixedCase(t *testing.T) {
               "ancestorid": "666"
             }
           },
-          "versionsurl": "#/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/versions",
+          "versionsurl": "#/dirs/DiR2_.-~0@DiR/files/FiLe2_.-~0@FiL/versions",
           "versionscount": 1
         }
       },
-      "filesurl": "#/dirs/DiR2_.-~@DiR/files",
+      "filesurl": "#/dirs/DiR2_.-~0@DiR/files",
       "filescount": 1
     }
+  }
+}
+`)
+
+	// Empty collection under a Group with a "~" in its ID
+	XHTTP(t, reg, "PUT", "/dirs/Em~Pty", "{}", 201, `{
+  "dirid": "Em~Pty",
+  "self": "http://localhost:8181/dirs/Em~Pty",
+  "xid": "/dirs/Em~Pty",
+  "epoch": 1,
+  "createdat": "YYYY-MM-DDTHH:MM:01Z",
+  "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
+
+  "filesurl": "http://localhost:8181/dirs/Em~Pty/files",
+  "filescount": 0
+}
+`)
+	XHTTP(t, reg, "GET", "/dirs?doc&inline=files", "", 200, `{
+  "Dir1": {
+    "dirid": "Dir1",
+    "self": "#/Dir1",
+    "xid": "/dirs/Dir1",
+    "epoch": 1,
+    "createdat": "YYYY-MM-DDTHH:MM:01Z",
+    "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
+
+    "files": {
+      "File1": {
+        "fileid": "File1",
+        "self": "#/Dir1/files/File1",
+        "xid": "/dirs/Dir1/files/File1",
+
+        "metaurl": "http://localhost:8181/dirs/Dir1/files/File1/meta",
+
+        "versionsurl": "http://localhost:8181/dirs/Dir1/files/File1/versions",
+        "versionscount": 1
+      }
+    },
+    "filesurl": "#/Dir1/files",
+    "filescount": 1
+  },
+  "DiR2_.-~@DiR": {
+    "dirid": "DiR2_.-~@DiR",
+    "self": "#/DiR2_.-~0@DiR",
+    "xid": "/dirs/DiR2_.-~@DiR",
+    "epoch": 1,
+    "createdat": "YYYY-MM-DDTHH:MM:01Z",
+    "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
+
+    "files": {
+      "FiLe2_.-~@FiL": {
+        "fileid": "FiLe2_.-~@FiL",
+        "self": "#/DiR2_.-~0@DiR/files/FiLe2_.-~0@FiL",
+        "xid": "/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL",
+
+        "metaurl": "http://localhost:8181/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/meta",
+
+        "versionsurl": "http://localhost:8181/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/versions",
+        "versionscount": 1
+      }
+    },
+    "filesurl": "#/DiR2_.-~0@DiR/files",
+    "filescount": 1
+  },
+  "Em~Pty": {
+    "dirid": "Em~Pty",
+    "self": "#/Em~0Pty",
+    "xid": "/dirs/Em~Pty",
+    "epoch": 1,
+    "createdat": "YYYY-MM-DDTHH:MM:02Z",
+    "modifiedat": "YYYY-MM-DDTHH:MM:02Z",
+
+    "files": {},
+    "filesurl": "#/Em~0Pty/files",
+    "filescount": 0
+  }
+}
+`)
+
+	// ?doc on a sub-path, with and without a filter, so "~" shows up in
+	// shortself/defaultversionurl-type relative (and absolute) URLs too
+	XHTTP(t, reg, "GET", "/dirs/DiR2_.-~@DiR?doc&inline", "", 200, `{
+  "dirid": "DiR2_.-~@DiR",
+  "self": "#",
+  "xid": "/dirs/DiR2_.-~@DiR",
+  "epoch": 1,
+  "createdat": "YYYY-MM-DDTHH:MM:01Z",
+  "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
+
+  "files": {
+    "FiLe2_.-~@FiL": {
+      "fileid": "FiLe2_.-~@FiL",
+      "self": "#/files/FiLe2_.-~0@FiL",
+      "xid": "/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL",
+
+      "metaurl": "#/files/FiLe2_.-~0@FiL/meta",
+      "meta": {
+        "fileid": "FiLe2_.-~@FiL",
+        "self": "#/files/FiLe2_.-~0@FiL/meta",
+        "xid": "/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/meta",
+        "epoch": 1,
+        "createdat": "YYYY-MM-DDTHH:MM:01Z",
+        "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
+        "readonly": false,
+
+        "defaultversionid": "666",
+        "defaultversionurl": "#/files/FiLe2_.-~0@FiL/versions/666",
+        "defaultversionsticky": false
+      },
+
+      "versions": {
+        "666": {
+          "fileid": "FiLe2_.-~@FiL",
+          "versionid": "666",
+          "self": "#/files/FiLe2_.-~0@FiL/versions/666",
+          "xid": "/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/versions/666",
+          "epoch": 1,
+          "isdefault": true,
+          "createdat": "YYYY-MM-DDTHH:MM:01Z",
+          "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
+          "ancestorid": "666"
+        }
+      },
+      "versionsurl": "#/files/FiLe2_.-~0@FiL/versions",
+      "versionscount": 1
+    }
+  },
+  "filesurl": "#/files",
+  "filescount": 1
+}
+`)
+	XHTTP(t, reg, "GET", "/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/versions?doc", "", 200, `{
+  "666": {
+    "fileid": "FiLe2_.-~@FiL",
+    "versionid": "666",
+    "self": "#/666",
+    "xid": "/dirs/DiR2_.-~@DiR/files/FiLe2_.-~@FiL/versions/666",
+    "epoch": 1,
+    "isdefault": true,
+    "createdat": "YYYY-MM-DDTHH:MM:01Z",
+    "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
+    "ancestorid": "666"
   }
 }
 `)

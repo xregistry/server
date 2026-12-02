@@ -129,7 +129,7 @@ func (jw *JsonWriter) WriteCollectionHeader(extra string) (string, *XRError) {
 		if len(p) == 0 || p[0] != '/' {
 			p = "/" + p
 		}
-		baseURL = "#" + p
+		baseURL = DOCVIEW_BASE + JSONPointerEscape(p)
 	} else {
 		baseURL = jw.info.BaseURL + path.Dir(jw.Entity.XID)
 	}
@@ -692,6 +692,7 @@ func (jw *JsonWriter) WriteEmptyCollection(hasXref bool, extra string, eType int
 			path = "/" + path
 		}
 		// filterString = jw.info.FiltersRelativeToAbstract(p)
+		path = JSONPointerEscape(path)
 	}
 
 	if inlineCollection {
