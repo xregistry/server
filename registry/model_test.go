@@ -208,6 +208,68 @@ func TestModelVerifySimple(t *testing.T) {
   },
   "source": ":registry:shared_model:1907"
 }`},
+		{"null attr value", Model{
+			Attributes: Attributes{
+				"attr1": nil,
+			},
+		}, `{
+  "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#model_error",
+  "title": "There was an error in the model definition provided: attribute \"attr1\" can't be empty.",
+  "subject": "/model",
+  "args": {
+    "error_detail": "attribute \"attr1\" can't be empty"
+  },
+  "source": "c4340b6445e4:registry:model:3516"
+}`},
+		{"null ifvalues value", Model{
+			Attributes: Attributes{
+				"attr1": {
+					Type: "integer",
+					IfValues: map[string]*IfValue{
+						"1": nil,
+					},
+				},
+			},
+		}, `{
+  "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#model_error",
+  "title": "There was an error in the model definition provided: \"attr1\" has an empty ifvalues value for \"1\".",
+  "subject": "/model",
+  "args": {
+    "error_detail": "\"attr1\" has an empty ifvalues value for \"1\""
+  },
+  "source": "c4340b6445e4:registry:model:3828"
+}`},
+		{"null group value", Model{
+			Groups: map[string]*GroupModel{
+				"dirs": nil,
+			},
+		}, `{
+  "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#model_error",
+  "title": "There was an error in the model definition provided: Group definition for \"dirs\" can't be empty.",
+  "subject": "/model",
+  "args": {
+    "error_detail": "Group definition for \"dirs\" can't be empty"
+  },
+  "source": "c4340b6445e4:registry:model:2126"
+}`},
+		{"null resource value", Model{
+			Groups: map[string]*GroupModel{
+				"dirs": {
+					Singular: "dir",
+					Resources: map[string]*ResourceModel{
+						"files": nil,
+					},
+				},
+			},
+		}, `{
+  "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#model_error",
+  "title": "There was an error in the model definition provided: Group \"dirs\" has an empty Resource \"files\".",
+  "subject": "/model",
+  "args": {
+    "error_detail": "Group \"dirs\" has an empty Resource \"files\""
+  },
+  "source": "c4340b6445e4:registry:model:2343"
+}`},
 	}
 
 	for _, test := range tests {
@@ -215,7 +277,7 @@ func TestModelVerifySimple(t *testing.T) {
 		xErr := test.model.Verify()
 		if test.err == "" && xErr != nil {
 			t.Fatalf("ModelVerify: %s - should have worked, got: %s",
-				test.name, xErr)
+				test.name, xErr.ToJSON())
 		}
 		if test.err != "" && xErr == nil {
 			t.Fatalf("ModelVerify: %s - should have failed with: %s",
