@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: xrserver
+  name: xrserver
+spec:
+  containers:
+  - image: ghcr.io/xregistry/xrserver
+    imagePullPolicy: IfNotPresent
+    name: xrserver
+    command: [ "/xrserver" ]
+    args: [ "-vv" ]
+    ports:
+    - containerPort: 8080
+      protocol: TCP
+    env:
+    - name: XR_BACKEND
+      value: "memory"
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: xrserver
+spec:
+  ports:
+  - nodePort: 32000
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    run: xrserver
+  sessionAffinity: None
+  type: NodePort
+

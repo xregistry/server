@@ -1,0 +1,48 @@
+#!/bin/bash
+
+set -e
+
+if ! which kubectl > /dev/null 2>&1 ; then
+    echo "# Installing kubectl"
+    misc/errOutput sudo curl -sfL "https://dl.k8s.io/release/$$(curl -L \
+        -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" \
+        -o /usr/bin/kubectl
+    sudo chmod +x /usr/bin/kubectl
+fi
+
+if ! which k3d > /dev/null 2>&1 ; then
+    echo "# Installing k3d..."
+    misc/errOutput sudo curl -sfL \
+        https://github.com/k3d-io/k3d/releases/latest/download/k3d-linux-amd64 \
+        -o /usr/bin/k3d
+    sudo chmod +x /usr/bin/k3d
+fi
+
+k3d cluster delete xreg > /dev/null 2>&1 || true
+
+# Test with mysql backend
+misc/errOutput k3d cluster create xreg --wait -p 8080:32000@loadbalancer
+misc/errOutput @k3d image import $XRSERVER_IMAGE:latest -c xreg
+sleep 2
+misc/errOutput kubectl apply -f misc/mysql.yaml
+misc/errOutput kubectl apply -f misc/deploy-mysql.yaml
+sleep 2
+misc/errOutput @kubectl wait --for=condition=Ready pod/mysql --timeout=60s
+misc/errOutput @kubectl wait --for=condition=Ready pod/xrserver --timeout=60s
+
+misc/errOutput -"curl localhost:8080/xreg" \
+    curl -s localhost:8080/xreg --retry-delay 5 --retry-all-errors --retry 5
+
+# Test with in-memory backend
+k3d cluster delete xreg > /dev/null 2>&1 || true
+misc/errOutput k3d cluster create xreg --wait -p 8080:32000@loadbalancer
+misc/errOutput @k3d image import $XRSERVER_IMAGE:latest -c xreg
+sleep 2
+misc/errOutput kubectl apply -f misc/deploy-mem.yaml
+sleep 2
+misc/errOutput @kubectl wait --for=condition=Ready pod/xrserver --timeout=60s
+
+misc/errOutput -"curl localhost:8080/xreg" \
+    curl -s localhost:8080/xreg --retry-delay 5 --retry-all-errors --retry 5
+
+k3d cluster delete xreg > /dev/null 2>&1 || true

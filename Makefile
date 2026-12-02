@@ -4,7 +4,7 @@ all: dev run
 dev: cmds docs test images
 
 # Run for each PR
-pr: clean dev benchmark
+pr: clean dev benchmark k3dtest
 	@echo
 	@echo "# Checking for uncommitted files"
 	@git diff
@@ -143,13 +143,15 @@ test: .test
 		( echo -e "\n**** Run gofmt:\n$$msg\n" ; exit 1 )
 	@touch .test
 
-benchmark: .cmds .mtest .ftest
+benchmark: .benchmark
+.benchmark: .cmds .mtest .ftest
 	@echo
 	@echo "# Benchmark in-memory"
 	@XR_BACKEND=memory misc/largetest
 	@echo
 	@echo "# Benchmark mysql"
 	@misc/largetest
+	@touch .benchmark
 
 # specattrs.js is checked in so that people can download it w/o needing to
 # build the entire server themselves.
@@ -330,22 +332,12 @@ mysql-client: mysql waitformysql
 		--protocol tcp || \
 		echo "If it failed, make sure mysql is ready"
 
-k3d: misc/mysql.yaml
-	@k3d cluster list | grep xreg > /dev/null || \
-		(creating k3d cluster || \
-		k3d cluster create xreg --wait \
-			-p $(DBPORT):32002@loadbalancer  \
-			-p 8080:32000@loadbalancer ; \
-		while ((kubectl get nodes 2>&1 || true ) | \
-		grep -e "E0727" -e "forbidden" > /dev/null 2>&1  ) ; \
-		do echo -n . ; sleep 1 ; done ; \
-		kubectl apply -f misc/mysql.yaml )
-
-k3dserver: k3d images
-	-kubectl delete -f misc/deploy.yaml 2> /dev/null
-	k3d image import $(XRSERVER_IMAGE) -c xreg
-	kubectl apply -f misc/deploy.yaml
-	sleep 2 ; kubectl logs -f xrserver
+k3dtest: .k3dtest
+.k3dtest: .images misc/k3dtest
+	@echo
+	@echo "# Testing deployment into K8s via k3d"
+	@misc/k3dtest
+	@touch .k3dtest
 
 prof: xrserver
 	@# May need to install: apt-get install graphviz
@@ -396,7 +388,7 @@ clean:
 	@rm -f xr xr.linux* xr.mac* xr.windows.*
 	@rm -f .errors .xrlint .cmds .utest .mtest .qtest .ftest .test \
 		.testimages .devimage .images .push \
-		.xr-all .xrserver-all
+		.xr-all .xrserver-all .k3dtest .benchmark
 	@go clean -cache -testcache
 	@-! which k3d > /dev/null || k3d cluster delete xreg > /dev/null 2>&1
 	@-docker rm -f mysql mysql-client > /dev/null 2>&1
