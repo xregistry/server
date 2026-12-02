@@ -367,6 +367,7 @@ func InitOrderedSpecProps() {
 								xid = "/" + xid
 							}
 							base = DOCVIEW_BASE
+							xid = JSONPointerEscape(xid)
 						} else {
 							isAbs = true
 							base = info.BaseURL
@@ -1206,6 +1207,7 @@ func InitOrderedSpecProps() {
 							if len(xid) > 0 && xid[0] != '/' {
 								xid = "/" + xid
 							}
+							xid = JSONPointerEscape(xid)
 						}
 					}
 
@@ -1330,6 +1332,7 @@ func InitOrderedSpecProps() {
 								if len(xid) == 0 || xid[0] != '/' {
 									xid = "/" + xid
 								}
+								xid = JSONPointerEscape(xid)
 							}
 						}
 					}

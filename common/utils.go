@@ -248,6 +248,11 @@ func EnvString(name string, def string) string {
 	return def
 }
 
+func JSONPointerEscape(val string) string {
+	// We only need to escape IDs not path separators (/)
+	return strings.ReplaceAll(val, "~", "~0")
+}
+
 func JSONEscape(obj interface{}) string {
 	buf, _ := json.Marshal(obj)
 	return string(buf[1 : len(buf)-1])
