@@ -179,6 +179,7 @@ GROUP: dirs / dir
     ├ createdat                      timestamp    y     -    y
     ├ description                    string       -     -    y
     ├ documentation                  url          -     -    y
+    ├ documenturl                    string       -     y    y
     ├ epoch                          uinteger     y     y    y
     ├ file                           any          -     -    y
     ├ filebase64                     string       -     -    y
@@ -251,6 +252,8 @@ GROUP: dirs / dir
   "createdat": "YYYY-MM-DDTHH:MM:01Z",
   "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
   "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -1518,6 +1521,11 @@ files2 / file2   true      0
         "name": "documentation",
         "type": "url"
       },
+      "documenturl": {
+        "name": "documenturl",
+        "type": "string",
+        "readonly": true
+      },
       "epoch": {
         "name": "epoch",
         "type": "uinteger",
@@ -2032,6 +2040,8 @@ func TestXRResourceFlags(t *testing.T) {
   "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
   "ancestorid": "1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2072,6 +2082,8 @@ func TestXRResourceFlags(t *testing.T) {
   "createdat": "YYYY-MM-DDTHH:MM:01Z",
   "modifiedat": "YYYY-MM-DDTHH:MM:02Z",
   "ancestorid": "1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -2115,6 +2127,8 @@ func TestXRResourceFlags(t *testing.T) {
   "modifiedat": "YYYY-MM-DDTHH:MM:02Z",
   "ancestorid": "1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2155,6 +2169,8 @@ func TestXRResourceFlags(t *testing.T) {
   "createdat": "YYYY-MM-DDTHH:MM:01Z",
   "modifiedat": "YYYY-MM-DDTHH:MM:02Z",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "versionscount": 1
 }
 `, "", 0)
@@ -2167,6 +2183,8 @@ func TestXRResourceFlags(t *testing.T) {
   "description": "file5",
   "createdat": "YYYY-MM-DDTHH:MM:01Z",
   "modifiedat": "YYYY-MM-DDTHH:MM:02Z",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "versionscount": 1
 }
@@ -2495,6 +2513,8 @@ func TestXRGet(t *testing.T) {
     "modifiedat": "2026-11-02T17:12:47.042424522Z",
     "ancestorid": "v1",
 
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
     "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
     "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2521,6 +2541,8 @@ func TestXRGet(t *testing.T) {
   "modifiedat": "2026-11-02T19:50:02.287531849Z",
   "ancestorid": "v1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2540,6 +2562,8 @@ func TestXRGet(t *testing.T) {
   "createdat": "2026-11-02T19:50:02.202806382Z",
   "modifiedat": "2026-11-02T19:50:02.287531849Z",
   "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -2561,6 +2585,8 @@ func TestXRGet(t *testing.T) {
   "modifiedat": "2026-11-02T19:50:02.287531849Z",
   "ancestorid": "v1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -2580,7 +2606,9 @@ func TestXRGet(t *testing.T) {
     "isdefault": true,
     "createdat": "2026-11-02T20:17:25.419776609Z",
     "modifiedat": "2026-11-02T20:17:25.513830942Z",
-    "ancestorid": "v1"
+    "ancestorid": "v1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
   }
 }
 `, "", 0).
@@ -2601,7 +2629,9 @@ func TestXRGet(t *testing.T) {
   "isdefault": true,
   "createdat": "2026-11-02T20:19:03.770664183Z",
   "modifiedat": "2026-11-02T20:19:03.859613143Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `, "", 0).
 		ExpectCount(clog, "Request: ", 1).
@@ -2616,7 +2646,9 @@ func TestXRGet(t *testing.T) {
   "isdefault": true,
   "createdat": "2026-11-02T20:19:03.770664183Z",
   "modifiedat": "2026-11-02T20:19:03.859613143Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `, "", 0).
 		ExpectCount(clog, "Request: ", 1).
@@ -2631,7 +2663,9 @@ func TestXRGet(t *testing.T) {
   "isdefault": true,
   "createdat": "2026-11-02T20:19:03.770664183Z",
   "modifiedat": "2026-11-02T20:19:03.859613143Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `, "", 0).
 		ExpectCount(clog, "Request: ", 1).
@@ -4890,7 +4924,9 @@ content-type: application/json
     "isdefault": true,
     "createdat": "2026-09-10T19:11:49.712352951Z",
     "modifiedat": "2026-09-10T19:11:49.712352951Z",
-    "ancestorid": "v1"
+    "ancestorid": "v1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
   }
 }
 # dirs/d1/files/f1/versions/index.html.hdr
@@ -4908,7 +4944,9 @@ hi
   "isdefault": true,
   "createdat": "2026-09-10T19:11:49.712352951Z",
   "modifiedat": "2026-09-10T19:11:49.712352951Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 # dirs/d1/files/f1/versions/v1$details.hdr
 content-type: application/json
@@ -4918,6 +4956,8 @@ content-length:2
 content-location:dirs/d1/files/f1/versions/v1
 xregistry-ancestorid:v1
 xregistry-createdat:2026-09-10T19:11:49.712352951Z
+xregistry-detailsurl:http://localhost:8181/dirs/d1/files/f1/versions/v1$details
+xregistry-documenturl:http://localhost:8181/dirs/d1/files/f1/versions/v1
 xregistry-epoch:1
 xregistry-fileid:f1
 xregistry-isdefault:true
@@ -4937,6 +4977,8 @@ xregistry-xid:/dirs/d1/files/f1/versions/v1
   "modifiedat": "2026-09-10T19:11:49.712352951Z",
   "ancestorid": "v1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -4950,6 +4992,8 @@ content-length:2
 content-location:dirs/d1/files/f1/versions/v1
 xregistry-ancestorid:v1
 xregistry-createdat:2026-09-10T19:11:49.712352951Z
+xregistry-detailsurl:http://localhost:8181/dirs/d1/files/f1$details
+xregistry-documenturl:http://localhost:8181/dirs/d1/files/f1
 xregistry-epoch:1
 xregistry-fileid:f1
 xregistry-isdefault:true
@@ -4991,7 +5035,9 @@ content-type: application/json
     "isdefault": false,
     "createdat": "2026-09-10T19:11:49.799020789Z",
     "modifiedat": "2026-09-10T19:11:49.799020789Z",
-    "ancestorid": "v1"
+    "ancestorid": "v1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v1"
   },
   "v2": {
     "fileid": "f2",
@@ -5002,7 +5048,9 @@ content-type: application/json
     "isdefault": true,
     "createdat": "2026-09-10T19:11:49.884833835Z",
     "modifiedat": "2026-09-10T19:11:49.884833835Z",
-    "ancestorid": "v1"
+    "ancestorid": "v1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v2"
   }
 }
 # dirs/d1/files/f2/versions/index.html.hdr
@@ -5020,7 +5068,9 @@ hi
   "isdefault": false,
   "createdat": "2026-09-10T19:11:49.799020789Z",
   "modifiedat": "2026-09-10T19:11:49.799020789Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v1"
 }
 # dirs/d1/files/f2/versions/v1$details.hdr
 content-type: application/json
@@ -5030,6 +5080,8 @@ content-length:2
 content-location:dirs/d1/files/f2/versions/v1
 xregistry-ancestorid:v1
 xregistry-createdat:2026-09-10T19:11:49.799020789Z
+xregistry-detailsurl:http://localhost:8181/dirs/d1/files/f2/versions/v1$details
+xregistry-documenturl:http://localhost:8181/dirs/d1/files/f2/versions/v1
 xregistry-epoch:1
 xregistry-fileid:f2
 xregistry-isdefault:false
@@ -5050,7 +5102,9 @@ hi
   "isdefault": true,
   "createdat": "2026-09-10T19:11:49.884833835Z",
   "modifiedat": "2026-09-10T19:11:49.884833835Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v2"
 }
 # dirs/d1/files/f2/versions/v2$details.hdr
 content-type: application/json
@@ -5060,6 +5114,8 @@ content-length:2
 content-location:dirs/d1/files/f2/versions/v2
 xregistry-ancestorid:v1
 xregistry-createdat:2026-09-10T19:11:49.884833835Z
+xregistry-detailsurl:http://localhost:8181/dirs/d1/files/f2/versions/v2$details
+xregistry-documenturl:http://localhost:8181/dirs/d1/files/f2/versions/v2
 xregistry-epoch:1
 xregistry-fileid:f2
 xregistry-isdefault:true
@@ -5079,6 +5135,8 @@ xregistry-xid:/dirs/d1/files/f2/versions/v2
   "modifiedat": "2026-09-10T19:11:49.884833835Z",
   "ancestorid": "v1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
@@ -5092,6 +5150,8 @@ content-length:2
 content-location:dirs/d1/files/f2/versions/v2
 xregistry-ancestorid:v1
 xregistry-createdat:2026-09-10T19:11:49.884833835Z
+xregistry-detailsurl:http://localhost:8181/dirs/d1/files/f2$details
+xregistry-documenturl:http://localhost:8181/dirs/d1/files/f2
 xregistry-epoch:1
 xregistry-fileid:f2
 xregistry-isdefault:true
@@ -5189,7 +5249,9 @@ content-type: application/json
     "isdefault": true,
     "createdat": "2026-09-10T19:11:49.956542808Z",
     "modifiedat": "2026-09-10T19:11:49.956542808Z",
-    "ancestorid": "v1"
+    "ancestorid": "v1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f3.md/versions/v1"
   }
 }
 # dirs/d1/files/f3.md/versions/index.html.hdr
@@ -5210,7 +5272,9 @@ and some text
   "isdefault": true,
   "createdat": "2026-09-10T19:11:49.956542808Z",
   "modifiedat": "2026-09-10T19:11:49.956542808Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f3.md/versions/v1"
 }
 # dirs/d1/files/f3.md/versions/v1$details.hdr
 content-type: application/json
@@ -5220,6 +5284,8 @@ content-length:27
 content-location:dirs/d1/files/f3.md/versions/v1
 xregistry-ancestorid:v1
 xregistry-createdat:2026-09-10T19:11:49.956542808Z
+xregistry-detailsurl:http://localhost:8181/dirs/d1/files/f3.md/versions/v1$details
+xregistry-documenturl:http://localhost:8181/dirs/d1/files/f3.md/versions/v1
 xregistry-epoch:1
 xregistry-fileid:f3.md
 xregistry-isdefault:true
@@ -5239,6 +5305,8 @@ xregistry-xid:/dirs/d1/files/f3.md/versions/v1
   "modifiedat": "2026-09-10T19:11:49.956542808Z",
   "ancestorid": "v1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f3.md",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f3.md/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f3.md/versions",
@@ -5252,6 +5320,8 @@ content-length:27
 content-location:dirs/d1/files/f3.md/versions/v1
 xregistry-ancestorid:v1
 xregistry-createdat:2026-09-10T19:11:49.956542808Z
+xregistry-detailsurl:http://localhost:8181/dirs/d1/files/f3.md$details
+xregistry-documenturl:http://localhost:8181/dirs/d1/files/f3.md
 xregistry-epoch:1
 xregistry-fileid:f3.md
 xregistry-isdefault:true
@@ -5275,6 +5345,8 @@ xregistry-xid:/dirs/d1/files/f3.md
     "modifiedat": "2026-09-10T19:11:49.712352951Z",
     "ancestorid": "v1",
 
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
     "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
     "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -5291,6 +5363,8 @@ xregistry-xid:/dirs/d1/files/f3.md
     "modifiedat": "2026-09-10T19:11:49.884833835Z",
     "ancestorid": "v1",
 
+    "documenturl": "http://localhost:8181/dirs/d1/files/f2",
+
     "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
 
     "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
@@ -5306,6 +5380,8 @@ xregistry-xid:/dirs/d1/files/f3.md
     "createdat": "2026-09-10T19:11:49.956542808Z",
     "modifiedat": "2026-09-10T19:11:49.956542808Z",
     "ancestorid": "v1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f3.md",
 
     "metaurl": "http://localhost:8181/dirs/d1/files/f3.md/meta",
 
@@ -5591,7 +5667,9 @@ content-type: application/json
 hi
 # dirs/d1/files/f1/versions/v1$details
 {
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 # dirs/d1/files/f2/
 # dirs/d1/files/f2/meta
@@ -5604,14 +5682,18 @@ hi
 hi
 # dirs/d1/files/f2/versions/v1$details
 {
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v1"
 }
 # dirs/d1/files/f2/versions/v2/
 # dirs/d1/files/f2/versions/v2/document
 hi
 # dirs/d1/files/f2/versions/v2$details
 {
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v2"
 }
 # dirs/d1/files/f3.md/
 # dirs/d1/files/f3.md/meta
@@ -5627,7 +5709,9 @@ hi
 and some text
 # dirs/d1/files/f3.md/versions/v1$details
 {
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f3.md/versions/v1"
 }
 # dirs/d1/ones/
 # dirs/d1/ones/o1/
@@ -5759,7 +5843,8 @@ and some text
               "modifiedat": "2026-09-29T19:48:22.398575841Z",
               "ancestorid": "v1",
 
-              "filebase64": "aGk="
+              "filebase64": "aGk=",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             }
           }
         },
@@ -5778,7 +5863,8 @@ and some text
               "modifiedat": "2026-09-29T19:48:22.450740332Z",
               "ancestorid": "v1",
 
-              "filebase64": "aGk="
+              "filebase64": "aGk=",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v1"
             },
             "v2": {
               "xid": "/dirs/d1/files/f2/versions/v2",
@@ -5787,7 +5873,8 @@ and some text
               "modifiedat": "2026-09-29T19:48:22.502983824Z",
               "ancestorid": "v1",
 
-              "filebase64": "aGk="
+              "filebase64": "aGk=",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v2"
             }
           }
         },
@@ -5807,7 +5894,8 @@ and some text
               "modifiedat": "2026-09-29T19:48:22.550208222Z",
               "ancestorid": "v1",
 
-              "filebase64": "CiMgQSBoZWFkZXIKCmFuZCBzb21lIHRleHQK"
+              "filebase64": "CiMgQSBoZWFkZXIKCmFuZCBzb21lIHRleHQK",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f3.md/versions/v1"
             }
           }
         }

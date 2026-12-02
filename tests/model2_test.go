@@ -468,6 +468,11 @@ func TestModelLabels(t *testing.T) {
             "rmbase64": {
               "name": "rmbase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -1102,6 +1107,11 @@ func TestModelLabels(t *testing.T) {
             "rmbase64": {
               "name": "rmbase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -1771,6 +1781,11 @@ func TestModelLabels(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -2196,6 +2211,7 @@ func TestModelUseSpecAttrs(t *testing.T) {
     "deprecated": 10,
     "description": 11,
     "documentation": 13,
+    "documenturl": 11,
     "epoch": "5-epoch",
     "format": 6,
     "formatvalidated": 15,
@@ -2353,6 +2369,10 @@ func TestModelUseSpecAttrs(t *testing.T) {
           },
           "documentation": {
             "name": "documentation",
+            "type": "integer"
+          },
+          "documenturl": {
+            "name": "documenturl",
             "type": "integer"
           },
           "epoch": {
@@ -2687,6 +2707,10 @@ func TestModelUseSpecAttrs(t *testing.T) {
                 "name": "documentation",
                 "type": "integer"
               },
+              "documenturl": {
+                "name": "documenturl",
+                "type": "integer"
+              },
               "epoch": {
                 "name": "epoch",
                 "type": "string"
@@ -2996,6 +3020,10 @@ func TestModelUseSpecAttrs(t *testing.T) {
                     "name": "documentation",
                     "type": "integer"
                   },
+                  "documenturl": {
+                    "name": "documenturl",
+                    "type": "integer"
+                  },
                   "epoch": {
                     "name": "epoch",
                     "type": "string"
@@ -3101,6 +3129,11 @@ func TestModelUseSpecAttrs(t *testing.T) {
                     "type": "integer"
                   }
                 }
+              },
+              "documenturl": {
+                "name": "documenturl",
+                "type": "string",
+                "readonly": true
               }
             },
             "resourceattributes": {
@@ -3338,6 +3371,10 @@ func TestModelUseSpecAttrs(t *testing.T) {
                     "name": "documentation",
                     "type": "integer"
                   },
+                  "documenturl": {
+                    "name": "documenturl",
+                    "type": "integer"
+                  },
                   "epoch": {
                     "name": "epoch",
                     "type": "string"
@@ -3492,6 +3529,7 @@ func TestModelUseSpecAttrs(t *testing.T) {
         "description": 11,
         "dirid": 5,
         "documentation": 13,
+        "documenturl": 11,
         "epoch": "5-epoch",
         "fileid": 6,
         "format": 6,
@@ -3544,6 +3582,7 @@ func TestModelUseSpecAttrs(t *testing.T) {
             "description": 11,
             "dirid": 5,
             "documentation": 13,
+            "documenturl": 11,
             "epoch": "5-epoch",
             "file": 4,
             "filebase64": 10,
@@ -3597,6 +3636,7 @@ func TestModelUseSpecAttrs(t *testing.T) {
               "description": 11,
               "dirid": 5,
               "documentation": 13,
+              "documenturl": 11,
               "epoch": "5-epoch",
               "file": 4,
               "filebase64": 10,
@@ -3657,6 +3697,7 @@ func TestModelUseSpecAttrs(t *testing.T) {
                 "description": 11,
                 "dirid": 5,
                 "documentation": 13,
+                "documenturl": 11,
                 "epoch": "5-epoch",
                 "file": 4,
                 "filebase64": 10,
@@ -4233,6 +4274,11 @@ func TestModelCompatibleWith(t *testing.T) {
             "database64": {
               "name": "database64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -4565,6 +4611,11 @@ func TestModelCompatibleWith(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -4896,6 +4947,11 @@ func TestModelCompatibleWith(t *testing.T) {
             "foobase64": {
               "name": "foobase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -5893,6 +5949,11 @@ func TestModelIncludes(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -6555,6 +6616,11 @@ func TestModelIncludes(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -7034,6 +7100,11 @@ func TestModelIncludes(t *testing.T) {
             "typebase64": {
               "name": "typebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -7786,6 +7857,11 @@ func TestModelIncludes(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -8265,6 +8341,11 @@ func TestModelIncludes(t *testing.T) {
             "typebase64": {
               "name": "typebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -8920,6 +9001,11 @@ func TestModelIncludes(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -9399,6 +9485,11 @@ func TestModelIncludes(t *testing.T) {
             "typebase64": {
               "name": "typebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -10054,6 +10145,11 @@ func TestModelIncludes(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -10533,6 +10629,11 @@ func TestModelIncludes(t *testing.T) {
             "typebase64": {
               "name": "typebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -11276,6 +11377,11 @@ func TestModelMissingFields(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {

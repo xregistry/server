@@ -80,7 +80,9 @@ func TestTimestampRegistry(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:03Z",
   "modifiedat": "2024-01-01T12:00:03Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 
@@ -115,6 +117,8 @@ func TestTimestampRegistry(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:03Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -140,7 +144,9 @@ func TestTimestampRegistry(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:03Z",
               "modifiedat": "2024-01-01T12:00:03Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -188,6 +194,8 @@ func TestTimestampRegistry(t *testing.T) {
   "createdat": "2024-01-01T12:00:03Z",
   "modifiedat": "2024-01-01T12:00:04Z",
   "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -345,7 +353,9 @@ func TestTimestampRegistry(t *testing.T) {
   "isdefault": true,
   "createdat": "1970-01-02T03:04:05Z",
   "modifiedat": "2000-05-04T03:02:01Z",
-  "ancestorid": "v99"
+  "ancestorid": "v99",
+
+  "documenturl": "http://localhost:8181/dirs/d5/files/f5/versions/v99"
 }
 `,
 	})

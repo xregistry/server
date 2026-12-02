@@ -80,6 +80,8 @@ func TestXrefBasic(t *testing.T) {
     "modifiedat": "2024-01-01T12:00:01Z",
     "ancestorid": "v1",
 
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
     "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
     "meta": {
       "fileid": "f1",
@@ -108,6 +110,8 @@ func TestXrefBasic(t *testing.T) {
     "createdat": "2024-01-01T12:00:01Z",
     "modifiedat": "2024-01-01T12:00:01Z",
     "ancestorid": "v1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
     "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
     "meta": {
@@ -143,6 +147,8 @@ func TestXrefBasic(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
@@ -184,7 +190,9 @@ func TestXrefBasic(t *testing.T) {
   "description": "testing xref",
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:02Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 
@@ -201,6 +209,8 @@ func TestXrefBasic(t *testing.T) {
     "createdat": "2024-01-01T12:00:01Z",
     "modifiedat": "2024-01-01T12:00:02Z",
     "ancestorid": "v1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
     "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
     "meta": {
@@ -229,7 +239,9 @@ func TestXrefBasic(t *testing.T) {
         "description": "testing xref",
         "createdat": "2024-01-01T12:00:01Z",
         "modifiedat": "2024-01-01T12:00:02Z",
-        "ancestorid": "v1"
+        "ancestorid": "v1",
+
+        "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
       }
     },
     "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -247,6 +259,8 @@ func TestXrefBasic(t *testing.T) {
     "createdat": "2024-01-01T12:00:01Z",
     "modifiedat": "2024-01-01T12:00:02Z",
     "ancestorid": "v1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
     "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
     "meta": {
@@ -276,7 +290,9 @@ func TestXrefBasic(t *testing.T) {
         "description": "testing xref",
         "createdat": "2024-01-01T12:00:01Z",
         "modifiedat": "2024-01-01T12:00:02Z",
-        "ancestorid": "v1"
+        "ancestorid": "v1",
+
+        "documenturl": "http://localhost:8181/dirs/d1/files/fx/versions/v1"
       }
     },
     "versionsurl": "http://localhost:8181/dirs/d1/files/fx/versions",
@@ -315,6 +331,8 @@ func TestXrefBasic(t *testing.T) {
     "modifiedat": "2024-01-01T12:00:02Z",
     "ancestorid": "v1",
 
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
     "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
     "meta": {
       "fileid": "f1",
@@ -342,7 +360,9 @@ func TestXrefBasic(t *testing.T) {
         "description": "testing xref",
         "createdat": "2024-01-01T12:00:01Z",
         "modifiedat": "2024-01-01T12:00:02Z",
-        "ancestorid": "v1"
+        "ancestorid": "v1",
+
+        "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
       }
     },
     "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -358,6 +378,8 @@ func TestXrefBasic(t *testing.T) {
     "createdat": "2024-01-01T12:00:04Z",
     "modifiedat": "2024-01-01T12:00:04Z",
     "ancestorid": "1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
     "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
     "meta": {
@@ -384,7 +406,9 @@ func TestXrefBasic(t *testing.T) {
         "isdefault": true,
         "createdat": "2024-01-01T12:00:04Z",
         "modifiedat": "2024-01-01T12:00:04Z",
-        "ancestorid": "1"
+        "ancestorid": "1",
+
+        "documenturl": "http://localhost:8181/dirs/d1/files/fx/versions/1"
       }
     },
     "versionsurl": "http://localhost:8181/dirs/d1/files/fx/versions",
@@ -414,6 +438,8 @@ func TestXrefBasic(t *testing.T) {
     "modifiedat": "2024-01-01T12:00:02Z",
     "ancestorid": "v1",
 
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
     "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
     "meta": {
       "fileid": "f1",
@@ -441,7 +467,9 @@ func TestXrefBasic(t *testing.T) {
         "description": "testing xref",
         "createdat": "2024-01-01T12:00:01Z",
         "modifiedat": "2024-01-01T12:00:02Z",
-        "ancestorid": "v1"
+        "ancestorid": "v1",
+
+        "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
       }
     },
     "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -459,6 +487,8 @@ func TestXrefBasic(t *testing.T) {
     "createdat": "2024-01-01T12:00:01Z",
     "modifiedat": "2024-01-01T12:00:02Z",
     "ancestorid": "v1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
     "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
     "meta": {
@@ -488,7 +518,9 @@ func TestXrefBasic(t *testing.T) {
         "description": "testing xref",
         "createdat": "2024-01-01T12:00:01Z",
         "modifiedat": "2024-01-01T12:00:02Z",
-        "ancestorid": "v1"
+        "ancestorid": "v1",
+
+        "documenturl": "http://localhost:8181/dirs/d1/files/fx/versions/v1"
       }
     },
     "versionsurl": "http://localhost:8181/dirs/d1/files/fx/versions",
@@ -517,6 +549,8 @@ func TestXrefBasic(t *testing.T) {
     "modifiedat": "2024-01-01T12:00:02Z",
     "ancestorid": "v1",
 
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
     "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
     "meta": {
       "fileid": "f1",
@@ -544,7 +578,9 @@ func TestXrefBasic(t *testing.T) {
         "description": "testing xref",
         "createdat": "2024-01-01T12:00:01Z",
         "modifiedat": "2024-01-01T12:00:02Z",
-        "ancestorid": "v1"
+        "ancestorid": "v1",
+
+        "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
       }
     },
     "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -562,6 +598,8 @@ func TestXrefBasic(t *testing.T) {
     "createdat": "2024-01-01T12:00:04Z",
     "modifiedat": "2024-01-01T12:00:04Z",
     "ancestorid": "1",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
     "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
     "meta": {
@@ -590,7 +628,9 @@ func TestXrefBasic(t *testing.T) {
         "description": "very cool",
         "createdat": "2024-01-01T12:00:04Z",
         "modifiedat": "2024-01-01T12:00:04Z",
-        "ancestorid": "1"
+        "ancestorid": "1",
+
+        "documenturl": "http://localhost:8181/dirs/d1/files/fx/versions/1"
       }
     },
     "versionsurl": "http://localhost:8181/dirs/d1/files/fx/versions",
@@ -1602,6 +1642,7 @@ func TestXrefDocs(t *testing.T) {
   "ancestorid": "1",
 
   "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
 
@@ -1623,6 +1664,7 @@ func TestXrefDocs(t *testing.T) {
 
   "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
   "filebase64": "aGVsbG8tUHJveHkK",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f3",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f3/meta",
 
@@ -1663,6 +1705,8 @@ func TestXrefDocs(t *testing.T) {
 			"xRegistry-fileid: fx",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/fx",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/fx$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/fx",
 			"xRegistry-xid: /dirs/d1/files/fx",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -1976,6 +2020,8 @@ func TestXrefDocs(t *testing.T) {
 			"xRegistry-fileid: fx",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/fx",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/fx$details",
+			"xRegistry-documenturl: http://localhost:8282/EMPTY-URL",
 			"xRegistry-xid: /dirs/d1/files/fx",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -2001,6 +2047,7 @@ func TestXrefDocs(t *testing.T) {
   "ancestorid": "1",
 
   "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 
@@ -2033,6 +2080,7 @@ func TestXrefDocs(t *testing.T) {
 
   "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
   "filebase64": "aGVsbG8tUHJveHkK",
+  "documenturl": "http://localhost:8181/dirs/d1/files/fx",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/fx/meta",
 

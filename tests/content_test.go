@@ -147,7 +147,8 @@ func TestContentResource(t *testing.T) {
   "modifiedat": "2025-01-01T12:00:02Z",
   "ancestorid": "v3",
 
-  "fileurl": "http://example.com"
+  "fileurl": "http://example.com",
+  "documenturl": "http://example.com"
 }
 `)
 
@@ -262,6 +263,7 @@ func CompareContentMeta(t *testing.T, reg *registry.Registry, test *Test) {
 	}
 
 	headerLabels := map[string]string{}
+	metaSelf := fmt.Sprintf("%v", metaProps["self"])
 
 	for name, value := range res.Header {
 		name = strings.ToLower(name)
@@ -283,6 +285,12 @@ func CompareContentMeta(t *testing.T, reg *registry.Registry, test *Test) {
 
 		if strings.HasPrefix(name, "labels.") {
 			headerLabels[name[7:]] = value[0]
+			continue
+		}
+
+		// Only appears as a header, it points to the $details view itself
+		if name == "detailsurl" {
+			XEqual(t, "detailsurl", value[0], metaSelf)
 			continue
 		}
 

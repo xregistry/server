@@ -917,6 +917,11 @@ func TestHTTPModel(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -1579,6 +1584,11 @@ func TestHTTPModel(t *testing.T) {
             },
             "compatibilityvalidatedreason": {
               "name": "compatibilityvalidatedreason",
+              "type": "string",
+              "readonly": true
+            },
+            "documenturl": {
+              "name": "documenturl",
               "type": "string",
               "readonly": true
             }
@@ -2267,6 +2277,11 @@ func TestHTTPModel(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -4961,6 +4976,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f1",
 			"xRegistry-xid: /dirs/dir1/files/f1",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -4992,6 +5009,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f1",
 			"xRegistry-xid: /dirs/dir1/files/f1",
 			"xRegistry-epoch: 2",
 			"xRegistry-isdefault: true",
@@ -5020,6 +5039,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f1",
 			"xRegistry-xid: /dirs/dir1/files/f1",
 			"xRegistry-epoch: 3",
 			"xRegistry-isdefault: true",
@@ -5049,6 +5070,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f1",
 			"xRegistry-xid: /dirs/dir1/files/f1",
 			"xRegistry-epoch: 4",
 			"xRegistry-isdefault: true",
@@ -5110,6 +5133,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f3",
 			"xRegistry-xid: /dirs/dir1/files/f3",
 			"xRegistry-epoch: 1",
 			"xRegistry-name: my doc",
@@ -5144,6 +5169,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f3",
 			"xRegistry-xid: /dirs/dir1/files/f3",
 			"xRegistry-epoch: 2",
 			"xRegistry-name: my doc",
@@ -5180,6 +5207,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f4",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f4",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f4$details",
+			"xRegistry-documenturl: http://example.com",
 			"xRegistry-xid: /dirs/dir1/files/f4",
 			"xRegistry-epoch: 1",
 			"xRegistry-name: my doc",
@@ -5212,6 +5241,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f3$details",
+			"xRegistry-documenturl: http://example.com",
 			"xRegistry-xid: /dirs/dir1/files/f3",
 			"xRegistry-epoch: 3",
 			"xRegistry-name: my doc",
@@ -5273,6 +5304,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f3",
 			"xRegistry-xid: /dirs/dir1/files/f3",
 			"xRegistry-epoch: 4",
 			"xRegistry-name: my doc",
@@ -5305,6 +5338,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f3",
 			"xRegistry-xid: /dirs/dir1/files/f3",
 			"xRegistry-epoch: 5",
 			"xRegistry-name: my doc",
@@ -5339,6 +5374,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f3",
 			"xRegistry-xid: /dirs/dir1/files/f3",
 			"xRegistry-epoch: 6",
 			"xRegistry-name: my doc",
@@ -5373,6 +5410,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f3",
 			"xRegistry-xid: /dirs/dir1/files/f3",
 			"xRegistry-epoch: 7",
 			"xRegistry-name: my doc",
@@ -5406,6 +5445,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f3",
 			"xRegistry-xid: /dirs/dir1/files/f3",
 			"xRegistry-epoch: 8",
 			"xRegistry-name: my doc",
@@ -5438,6 +5479,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f3",
 			"xRegistry-xid: /dirs/dir1/files/f3",
 			"xRegistry-epoch: 9",
 			"xRegistry-name: my doc",
@@ -5473,6 +5516,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f3",
 			"xRegistry-xid: /dirs/dir1/files/f3",
 			"xRegistry-epoch: 10",
 			"xRegistry-name: my doc",
@@ -5514,6 +5559,8 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-fileid: f3",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/dir1/files/f3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/dir1/files/f3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/dir1/files/f3",
 			"xRegistry-xid: /dirs/dir1/files/f3",
 			"xRegistry-epoch: 11",
 			"xRegistry-name: my doc",
@@ -5793,7 +5840,9 @@ func TestHTTPCases(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 
@@ -6124,6 +6173,8 @@ func TestHTTPCases(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: v1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/v1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/v1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/v1",
 			"xRegistry-xid: /dirs/d1/files/f1/versions/v1",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -6144,6 +6195,8 @@ func TestHTTPCases(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: v1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
 			"xRegistry-xid: /dirs/d1/files/f1",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -6223,6 +6276,8 @@ func TestHTTPCases(t *testing.T) {
   "createdat": "2024-01-01T12:00:00Z",
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -6318,7 +6373,9 @@ func TestHTTPCases(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:00Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 
@@ -6587,7 +6644,9 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f1-proxy/versions/v1", "Hello world! v1", 200, "Hello world! v1")
@@ -6602,7 +6661,8 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
-  "fileurl": "http://localhost:8282/EMPTY-URL"
+  "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f1-proxy/versions/v3$details", `{"fileproxyurl":"http://localhost:8282/EMPTY-Proxy"}`, 201, `{
@@ -6616,7 +6676,8 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v2",
 
-  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy"
+  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v3"
 }
 `)
 
@@ -6630,7 +6691,9 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2-url/versions/v1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f2-url/versions/v1", "Hello world! v1", 200, "Hello world! v1")
@@ -6645,7 +6708,8 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
-  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy"
+  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2-url/versions/v2"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f2-url/versions/v3$details", `{"fileurl":"http://localhost:8282/EMPTY-URL"}`, 201, `{
@@ -6659,7 +6723,8 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v2",
 
-  "fileurl": "http://localhost:8282/EMPTY-URL"
+  "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL"
 }
 `)
 
@@ -6673,7 +6738,9 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f3-resource/versions/v1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f3-resource/versions/v1$details", `{"fileproxyurl":"http://localhost:8282/EMPTY-Proxy"}`, 200, `{
@@ -6687,7 +6754,8 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "v1",
 
-  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy"
+  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f3-resource/versions/v1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f3-resource/versions/v2$details", `{"fileurl":"http://localhost:8282/EMPTY-URL"}`, 201, `{
@@ -6701,7 +6769,8 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
-  "fileurl": "http://localhost:8282/EMPTY-URL"
+  "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f3-resource/versions/v3$details", `{}`, 201, `{
@@ -6713,7 +6782,9 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v2"
+  "ancestorid": "v2",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f3-resource/versions/v3"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f3-resource/versions/v3", "Hello world! v3", 200, "Hello world! v3")
@@ -6739,6 +6810,8 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
 			"xRegistry-fileid: f1-proxy",
 			"xRegistry-versionid: v3",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1-proxy",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1-proxy$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1-proxy",
 			"xRegistry-xid: /dirs/d1/files/f1-proxy",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -6772,6 +6845,8 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
 			"xRegistry-fileid: f1-proxy",
 			"xRegistry-versionid: v3",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1-proxy/versions/v3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1-proxy/versions/v3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1-proxy/versions/v3",
 			"xRegistry-xid: /dirs/d1/files/f1-proxy/versions/v3",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -6800,6 +6875,8 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
 			"xRegistry-fileid: f1-proxy",
 			"xRegistry-versionid: v2",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1-proxy/versions/v2",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1-proxy/versions/v2$details",
+			"xRegistry-documenturl: http://localhost:8282/EMPTY-URL",
 			"xRegistry-xid: /dirs/d1/files/f1-proxy/versions/v2",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: false",
@@ -6830,6 +6907,8 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
 			"xRegistry-fileid: f2-url",
 			"xRegistry-versionid: v3",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f2-url",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f2-url$details",
+			"xRegistry-documenturl: http://localhost:8282/EMPTY-URL",
 			"xRegistry-xid: /dirs/d1/files/f2-url",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -6863,6 +6942,8 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
 			"xRegistry-fileid: f3-resource",
 			"xRegistry-versionid: v3",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f3-resource",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f3-resource$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f3-resource",
 			"xRegistry-xid: /dirs/d1/files/f3-resource",
 			"xRegistry-epoch: 2",
 			"xRegistry-isdefault: true",
@@ -6968,6 +7049,8 @@ func TestHTTPVersions(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "application/json",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1-proxy/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions",
@@ -6997,7 +7080,9 @@ func TestHTTPVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "1",
   "contenttype": "application/json",
+
   "file": "Hello world! v1",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1-proxy/meta",
 
@@ -7019,6 +7104,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid: f1-proxy",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1-proxy/versions/1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1-proxy/versions/1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1-proxy/versions/1",
 			"xRegistry-xid: /dirs/d1/files/f1-proxy/versions/1",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -7053,7 +7140,9 @@ func TestHTTPVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "1",
   "contenttype": "application/json",
+
   "file": "Hello world! v1",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1-proxy/meta",
 
@@ -7090,7 +7179,9 @@ func TestHTTPVersions(t *testing.T) {
     "createdat": "2024-01-01T12:00:01Z",
     "modifiedat": "2024-01-01T12:00:01Z",
     "ancestorid": "1",
-    "contenttype": "application/json"
+    "contenttype": "application/json",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v2"
   }
 }
 `,
@@ -7138,7 +7229,9 @@ func TestHTTPVersions(t *testing.T) {
     "isdefault": true,
     "createdat": "2024-01-01T12:00:00Z",
     "modifiedat": "2024-01-01T12:00:00Z",
-    "ancestorid": "v2"
+    "ancestorid": "v2",
+
+    "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/2"
   }
 }
 `,
@@ -7164,7 +7257,9 @@ func TestHTTPVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "1",
   "contenttype": "application/json",
-  "file": "Hello world! v2"
+
+  "file": "Hello world! v2",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v2"
 }
 `,
 	})
@@ -7181,6 +7276,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid:f1-proxy",
 			"xRegistry-versionid: 2",
 			"xRegistry-self:http://localhost:8181/dirs/d1/files/f1-proxy",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1-proxy$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1-proxy",
 			"xRegistry-xid: /dirs/d1/files/f1-proxy",
 			"xRegistry-epoch:2",
 			"xRegistry-isdefault: true",
@@ -7206,6 +7303,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid:f1-proxy",
 			"xRegistry-versionid: 2",
 			"xRegistry-self:http://localhost:8181/dirs/d1/files/f1-proxy",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1-proxy$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1-proxy",
 			"xRegistry-xid: /dirs/d1/files/f1-proxy",
 			"xRegistry-epoch:2",
 			"xRegistry-isdefault: true",
@@ -7244,6 +7343,7 @@ func TestHTTPVersions(t *testing.T) {
   "ancestorid": "v2",
 
   "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1-proxy/meta",
 
@@ -7274,6 +7374,8 @@ func TestHTTPVersions(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "v2",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1-proxy/meta",
 
@@ -7358,6 +7460,8 @@ func TestHTTPVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "v2",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1-proxy/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions",
@@ -7379,6 +7483,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid: f1-proxy",
 			"xRegistry-versionid: 2",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1-proxy",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1-proxy$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1-proxy",
 			"xRegistry-xid: /dirs/d1/files/f1-proxy",
 			"xRegistry-epoch: 5",
 			"xRegistry-isdefault: true",
@@ -7410,6 +7516,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid:f2",
 			"xRegistry-versionid:v1",
 			"xRegistry-self:http://localhost:8181/dirs/d1/files/f2/versions/v1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f2/versions/v1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f2/versions/v1",
 			"xRegistry-xid: /dirs/d1/files/f2/versions/v1",
 			"xRegistry-epoch:1",
 			"xRegistry-isdefault:true",
@@ -7437,6 +7545,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid:f2",
 			"xRegistry-versionid:v2",
 			"xRegistry-self:http://localhost:8181/dirs/d1/files/f2/versions/v2",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f2/versions/v2$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f2/versions/v2",
 			"xRegistry-xid: /dirs/d1/files/f2/versions/v2",
 			"xRegistry-epoch:1",
 			"xRegistry-isdefault:true",
@@ -7465,6 +7575,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid:f2",
 			"xRegistry-versionid:v3",
 			"xRegistry-self:http://localhost:8181/dirs/d1/files/f2/versions/v3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f2/versions/v3$details",
+			"xRegistry-documenturl: http://localhost:8282/EMPTY-URL",
 			"xRegistry-xid: /dirs/d1/files/f2/versions/v3",
 			"xRegistry-epoch:1",
 			"xRegistry-isdefault:true",
@@ -7510,7 +7622,9 @@ func TestHTTPVersions(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
-  "contenttype": "application/json"
+  "contenttype": "application/json",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/ff1-proxy/versions/v1"
 }
 `,
 	})
@@ -7536,7 +7650,8 @@ func TestHTTPVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
-  "fileurl": "http://localhost:8282/EMPTY-URL"
+  "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL"
 }
 `,
 	})
@@ -7562,7 +7677,8 @@ func TestHTTPVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v2",
 
-  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy"
+  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/ff1-proxy/versions/v3"
 }
 `,
 	})
@@ -7614,7 +7730,9 @@ func TestHTTPVersions(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
-  "contenttype": "application/json"
+  "contenttype": "application/json",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/ff2-url/versions/v1"
 }
 `,
 	})
@@ -7640,7 +7758,8 @@ func TestHTTPVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
-  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy"
+  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/ff2-url/versions/v2"
 }
 `,
 	})
@@ -7666,7 +7785,8 @@ func TestHTTPVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v2",
 
-  "fileurl": "http://localhost:8282/EMPTY-URL"
+  "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL"
 }
 `,
 	})
@@ -7719,7 +7839,8 @@ func TestHTTPVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
-  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy"
+  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/ff3-resource/versions/v1"
 }
 `,
 	})
@@ -7745,7 +7866,8 @@ func TestHTTPVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
-  "fileurl": "http://localhost:8282/EMPTY-URL"
+  "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL"
 }
 `,
 	})
@@ -7770,7 +7892,9 @@ func TestHTTPVersions(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v2",
-  "contenttype": "application/json"
+  "contenttype": "application/json",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/ff3-resource/versions/v3"
 }
 `,
 	})
@@ -7813,6 +7937,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid: ff1-proxy",
 			"xRegistry-versionid: v3",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/ff1-proxy",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/ff1-proxy$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/ff1-proxy",
 			"xRegistry-xid: /dirs/d1/files/ff1-proxy",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -7840,6 +7966,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid: ff1-proxy",
 			"xRegistry-versionid: v3",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/ff1-proxy/versions/v3",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/ff1-proxy/versions/v3$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/ff1-proxy/versions/v3",
 			"xRegistry-xid: /dirs/d1/files/ff1-proxy/versions/v3",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -7862,6 +7990,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid: ff1-proxy",
 			"xRegistry-versionid: v2",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/ff1-proxy/versions/v2",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/ff1-proxy/versions/v2$details",
+			"xRegistry-documenturl: http://localhost:8282/EMPTY-URL",
 			"xRegistry-xid: /dirs/d1/files/ff1-proxy/versions/v2",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: false",
@@ -7885,6 +8015,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid: ff2-url",
 			"xRegistry-versionid: v3",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/ff2-url",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/ff2-url$details",
+			"xRegistry-documenturl: http://localhost:8282/EMPTY-URL",
 			"xRegistry-xid: /dirs/d1/files/ff2-url",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -7911,6 +8043,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid: ff3-resource",
 			"xRegistry-versionid: v3",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/ff3-resource",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/ff3-resource$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/ff3-resource",
 			"xRegistry-xid: /dirs/d1/files/ff3-resource",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -7944,6 +8078,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid:f5",
 			"xRegistry-versionid:v1",
 			"xRegistry-self:http://localhost:8181/dirs/d1/files/f5/versions/v1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f5/versions/v1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f5/versions/v1",
 			"xRegistry-xid: /dirs/d1/files/f5/versions/v1",
 			"xRegistry-epoch:1",
 			"xRegistry-isdefault:true",
@@ -7974,6 +8110,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid:f5",
 			"xRegistry-versionid:1",
 			"xRegistry-self:http://localhost:8181/dirs/d1/files/f5/versions/1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f5/versions/1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f5/versions/1",
 			"xRegistry-xid: /dirs/d1/files/f5/versions/1",
 			"xRegistry-epoch:1",
 			"xRegistry-isdefault:true",
@@ -8005,6 +8143,8 @@ func TestHTTPVersions(t *testing.T) {
   "ancestorid": "v1",
   "contenttype": "my/format2",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f5",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f5/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f5/versions",
@@ -8029,6 +8169,8 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-fileid:f5",
 			"xRegistry-versionid: 1",
 			"xRegistry-self:http://localhost:8181/dirs/d1/files/f5",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f5$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f5",
 			"xRegistry-xid: /dirs/d1/files/f5",
 			"xRegistry-epoch:1",
 			"xRegistry-isdefault: true",
@@ -8065,7 +8207,9 @@ func TestHTTPVersions(t *testing.T) {
   "isdefault": false,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:02Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f5/versions/v1"
 }
 `,
 	})
@@ -8089,6 +8233,8 @@ func TestHTTPVersions(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
   "contenttype": "my/format2",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f5",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f5/meta",
 
@@ -8231,6 +8377,8 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -8256,7 +8404,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -8272,6 +8422,8 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
           "createdat": "2024-01-01T12:00:02Z",
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
+
+          "documenturl": "http://localhost:8181/dirs/d1/files/f2",
 
           "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
           "meta": {
@@ -8298,7 +8450,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
@@ -8356,7 +8510,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v2"
 }
 `)
 	v2Map := res.ToMap()
@@ -8397,6 +8553,8 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:04Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -8422,7 +8580,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": false,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             },
             "v2": {
               "fileid": "f1",
@@ -8433,7 +8593,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:04Z",
               "modifiedat": "2024-01-01T12:00:04Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v2"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -8449,6 +8611,8 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
           "createdat": "2024-01-01T12:00:02Z",
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
+
+          "documenturl": "http://localhost:8181/dirs/d1/files/f2",
 
           "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
           "meta": {
@@ -8475,7 +8639,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
@@ -8551,6 +8717,8 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:04Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -8576,7 +8744,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": false,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             },
             "v2": {
               "fileid": "f1",
@@ -8587,7 +8757,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:04Z",
               "modifiedat": "2024-01-01T12:00:04Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v2"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -8603,6 +8775,8 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
           "createdat": "2024-01-01T12:00:02Z",
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
+
+          "documenturl": "http://localhost:8181/dirs/d1/files/f2",
 
           "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
           "meta": {
@@ -8629,7 +8803,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
@@ -8679,6 +8855,8 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -8704,7 +8882,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -8720,6 +8900,8 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
           "createdat": "2024-01-01T12:00:02Z",
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
+
+          "documenturl": "http://localhost:8181/dirs/d1/files/f2",
 
           "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
           "meta": {
@@ -8746,7 +8928,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
@@ -8817,6 +9001,8 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f2",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
           "meta": {
             "fileid": "f2",
@@ -8842,7 +9028,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f2/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f2/versions",
@@ -9012,6 +9200,8 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -9037,7 +9227,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": false,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             },
             "v2": {
               "fileid": "f1",
@@ -9048,7 +9240,9 @@ func TestHTTPEpochTimesAddRemove(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v2"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -10406,6 +10600,8 @@ func TestHTTPNonStrings(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
 			"xRegistry-xid: /dirs/d1/files/f1",
 			"xRegistry-epoch: 1",
 			"xRegistry-myint: -5",
@@ -10467,6 +10663,8 @@ func TestHTTPNonStrings(t *testing.T) {
     "k4": 6
   },
   "myuint": 5,
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -10597,6 +10795,8 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
 			"xRegistry-xid: /dirs/d1/files/f1",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -10625,6 +10825,8 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 2",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/2",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/2$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/2",
 			"xRegistry-xid: /dirs/d1/files/f1/versions/2",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -10649,6 +10851,8 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"xRegistry-xid: /dirs/d1/files/f1/versions/1",
 			"xRegistry-epoch: 2",
 			"xRegistry-isdefault: true",
@@ -10673,6 +10877,8 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"xRegistry-xid: /dirs/d1/files/f1/versions/1",
 			"xRegistry-epoch: 3",
 			"xRegistry-isdefault: false",
@@ -10841,6 +11047,8 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"xRegistry-xid: /dirs/d1/files/f1/versions/1",
 			"xRegistry-epoch: 4",
 			"xRegistry-isdefault: false",
@@ -10865,6 +11073,8 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 2",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/2",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/2$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/2",
 			"xRegistry-xid: /dirs/d1/files/f1/versions/2",
 			"xRegistry-epoch: 2",
 			"xRegistry-isdefault: true",
@@ -11065,6 +11275,8 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: newone",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/newone",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/newone$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/newone",
 			"xRegistry-xid: /dirs/d1/files/f1/versions/newone",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: false",
@@ -11093,6 +11305,8 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: bogus",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/bogus",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/bogus$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/bogus",
 			"xRegistry-xid: /dirs/d1/files/f1/versions/bogus",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: false",
@@ -12384,6 +12598,8 @@ func TestHTTPDelete(t *testing.T) {
     "modifiedat": "2024-01-01T12:00:01Z",
     "ancestorid": "v6.1",
 
+    "documenturl": "http://localhost:8181/dirs/d1/files/f6",
+
     "metaurl": "http://localhost:8181/dirs/d1/files/f6/meta",
 
     "versionsurl": "http://localhost:8181/dirs/d1/files/f6/versions",
@@ -12440,6 +12656,8 @@ func TestHTTPDelete(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v4",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -12551,7 +12769,9 @@ func TestHTTPDelete(t *testing.T) {
   "isdefault": false,
   "createdat": "2026-07-25T13:47:00.929854657Z",
   "modifiedat": "2026-07-25T13:47:00.929854657Z",
-  "ancestorid": "v9"
+  "ancestorid": "v9",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v4"
 }
 `)
 
@@ -12591,6 +12811,8 @@ func TestHTTPDelete(t *testing.T) {
   "modifiedat": "2026-07-24T18:34:43.077498996Z",
   "ancestorid": "v5",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
     "fileid": "f1",
@@ -12616,7 +12838,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": false,
       "createdat": "2026-07-24T18:34:42.865678259Z",
       "modifiedat": "2026-07-24T18:34:43.002370742Z",
-      "ancestorid": "v10"
+      "ancestorid": "v10",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v10"
     },
     "v3": {
       "fileid": "f1",
@@ -12627,7 +12851,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": false,
       "createdat": "2026-07-24T18:34:42.865678259Z",
       "modifiedat": "2026-07-24T18:34:43.040286175Z",
-      "ancestorid": "v3"
+      "ancestorid": "v3",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v3"
     },
     "v5": {
       "fileid": "f1",
@@ -12638,7 +12864,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": true,
       "createdat": "2026-07-24T18:34:42.865678259Z",
       "modifiedat": "2026-07-24T18:34:43.077498996Z",
-      "ancestorid": "v5"
+      "ancestorid": "v5",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v5"
     },
     "v6": {
       "fileid": "f1",
@@ -12649,7 +12877,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": false,
       "createdat": "2026-07-24T18:34:42.865678259Z",
       "modifiedat": "2026-07-24T18:34:42.865678259Z",
-      "ancestorid": "v5"
+      "ancestorid": "v5",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v6"
     },
     "v9": {
       "fileid": "f1",
@@ -12660,7 +12890,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": false,
       "createdat": "2026-07-24T18:34:42.865678259Z",
       "modifiedat": "2026-07-24T18:34:43.239108882Z",
-      "ancestorid": "v9"
+      "ancestorid": "v9",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v9"
     }
   },
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -12722,6 +12954,8 @@ func TestHTTPDelete(t *testing.T) {
   "modifiedat": "2026-07-24T18:43:28.747734753Z",
   "ancestorid": "v3",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
     "fileid": "f1",
@@ -12747,7 +12981,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": false,
       "createdat": "2026-07-24T18:43:28.574234209Z",
       "modifiedat": "2026-07-24T18:43:28.709492098Z",
-      "ancestorid": "v10"
+      "ancestorid": "v10",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v10"
     },
     "v3": {
       "fileid": "f1",
@@ -12758,7 +12994,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": true,
       "createdat": "2026-07-24T18:43:28.574234209Z",
       "modifiedat": "2026-07-24T18:43:28.747734753Z",
-      "ancestorid": "v3"
+      "ancestorid": "v3",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v3"
     },
     "v6": {
       "fileid": "f1",
@@ -12769,7 +13007,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": false,
       "createdat": "2026-07-24T18:43:28.574234209Z",
       "modifiedat": "2026-07-24T18:43:28.991871197Z",
-      "ancestorid": "v6"
+      "ancestorid": "v6",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v6"
     }
   },
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -12821,6 +13061,8 @@ func TestHTTPDelete(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "v10",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
     "fileid": "f1",
@@ -12846,7 +13088,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": false,
       "createdat": "2024-01-01T12:00:04Z",
       "modifiedat": "2024-01-01T12:00:03Z",
-      "ancestorid": "v1"
+      "ancestorid": "v1",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
     },
     "v10": {
       "fileid": "f1",
@@ -12857,7 +13101,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": true,
       "createdat": "2024-01-01T12:00:01Z",
       "modifiedat": "2024-01-01T12:00:02Z",
-      "ancestorid": "v10"
+      "ancestorid": "v10",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v10"
     },
     "v3": {
       "fileid": "f1",
@@ -12868,7 +13114,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": false,
       "createdat": "2024-01-01T12:00:01Z",
       "modifiedat": "2024-01-01T12:00:05Z",
-      "ancestorid": "v3"
+      "ancestorid": "v3",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v3"
     }
   },
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -12888,6 +13136,8 @@ func TestHTTPDelete(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "v10",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
@@ -12914,7 +13164,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": false,
       "createdat": "2024-01-01T12:00:04Z",
       "modifiedat": "2024-01-01T12:00:05Z",
-      "ancestorid": "v1"
+      "ancestorid": "v1",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
     },
     "v10": {
       "fileid": "f1",
@@ -12925,7 +13177,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": true,
       "createdat": "2024-01-01T12:00:01Z",
       "modifiedat": "2024-01-01T12:00:02Z",
-      "ancestorid": "v10"
+      "ancestorid": "v10",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v10"
     }
   },
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -12943,6 +13197,8 @@ func TestHTTPDelete(t *testing.T) {
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {
@@ -12969,7 +13225,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": true,
       "createdat": "2024-01-01T12:00:01Z",
       "modifiedat": "2024-01-01T12:00:02Z",
-      "ancestorid": "v1"
+      "ancestorid": "v1",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
     },
     "v10": {
       "fileid": "f1",
@@ -12980,7 +13238,9 @@ func TestHTTPDelete(t *testing.T) {
       "isdefault": false,
       "createdat": "2024-01-01T12:00:03Z",
       "modifiedat": "2024-01-01T12:00:05Z",
-      "ancestorid": "v10"
+      "ancestorid": "v10",
+
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v10"
     }
   },
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -13128,6 +13388,8 @@ func TestHTTPRequiredFields(t *testing.T) {
   "ancestorid": "1",
   "req3": "testing3",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -13195,6 +13457,8 @@ func TestHTTPRequiredFields(t *testing.T) {
 			"xRegistry-fileid: f2",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f2",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f2$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f2",
 			"xRegistry-xid: /dirs/d1/files/f2",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -13236,6 +13500,8 @@ func TestHTTPRequiredFields(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:02Z",
   "ancestorid": "1",
   "req3": "testing4",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f2/meta",
 
@@ -13544,6 +13810,8 @@ func TestHTTPResourceAttrs(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
 			"xRegistry-xid: /dirs/d1/files/f1",
 			"xRegistry-epoch: 2",
 			"xRegistry-isdefault: true",
@@ -13572,6 +13840,7 @@ func TestHTTPResourceAttrs(t *testing.T) {
   "ancestorid": "1",
 
   "fileurl": "qwe",
+  "documenturl": "qwe",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -13590,6 +13859,8 @@ func TestHTTPResourceAttrs(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
 			"xRegistry-xid: /dirs/d1/files/f1",
 			"xRegistry-epoch: 4",
 			"xRegistry-isdefault: true",
@@ -13618,6 +13889,7 @@ func TestHTTPResourceAttrs(t *testing.T) {
   "ancestorid": "1",
 
   "fileurl": "qwe",
+  "documenturl": "qwe",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
@@ -13651,6 +13923,8 @@ func TestHTTPResourceAttrs(t *testing.T) {
   "createdat": "2026-10-20T01:53:16.401410797Z",
   "modifiedat": "2026-10-20T01:53:16.538910254Z",
   "ancestorid": "1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 

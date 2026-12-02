@@ -12,7 +12,7 @@ var SPEC_ATTRS = {
   group:    {$COLLECTIONS:1, $extensions:1, $space:1, constraints:1, createdat:1, deprecated:1, description:1, documentation:1, epoch:1, icon:1, id:1, labels:1, modifiedat:1, name:1, self:1, shortself:1, xid:1},
   resource: {$COLLECTIONS:1, $extensions:1, $space:1, id:1, meta:1, metaurl:1, self:1, shortself:1, xid:1},
   meta:     {$extensions:1, $space:1, compatibility:1, createdat:1, defaultversionid:1, defaultversionsticky:1, defaultversionurl:1, deprecated:1, epoch:1, id:1, labels:1, modifiedat:1, readonly:1, self:1, shortself:1, xid:1, xref:1},
-  version:  {$RESOURCE:1, $RESOURCEbase64:1, $RESOURCEproxyurl:1, $RESOURCEurl:1, $extensions:1, $space:1, ancestorid:1, compatibilityvalidated:1, compatibilityvalidatedreason:1, contenttype:1, createdat:1, description:1, documentation:1, epoch:1, format:1, formatvalidated:1, formatvalidatedreason:1, icon:1, id:1, isdefault:1, labels:1, modifiedat:1, name:1, self:1, shortself:1, versionid:1, xid:1}
+  version:  {$RESOURCE:1, $RESOURCEbase64:1, $RESOURCEproxyurl:1, $RESOURCEurl:1, $extensions:1, $space:1, ancestorid:1, compatibilityvalidated:1, compatibilityvalidatedreason:1, contenttype:1, createdat:1, description:1, documentation:1, documenturl:1, epoch:1, format:1, formatvalidated:1, formatvalidatedreason:1, icon:1, id:1, isdefault:1, labels:1, modifiedat:1, name:1, self:1, shortself:1, versionid:1, xid:1}
 };
 
 // String-typed spec attributes that should render in monospace in the UI.
@@ -65,7 +65,7 @@ var SPEC_ATTRS_ORDER = {
   group:    ["id", "self", "shortself", "xid", "epoch", "name", "description", "documentation", "icon", "labels", "createdat", "modifiedat", "deprecated", "constraints"],
   resource: ["id", "self", "shortself", "xid", "meta", "metaurl"],
   meta:     ["id", "self", "shortself", "xid", "xref", "epoch", "labels", "createdat", "modifiedat", "readonly", "compatibility", "deprecated", "defaultversionid", "defaultversionurl", "defaultversionsticky"],
-  version:  ["id", "versionid", "self", "shortself", "xid", "epoch", "name", "isdefault", "description", "documentation", "icon", "labels", "createdat", "modifiedat", "ancestorid", "contenttype", "format", "formatvalidated", "formatvalidatedreason", "compatibilityvalidated", "compatibilityvalidatedreason"]
+  version:  ["id", "versionid", "self", "shortself", "xid", "epoch", "name", "isdefault", "description", "documentation", "icon", "labels", "createdat", "modifiedat", "ancestorid", "contenttype", "format", "formatvalidated", "formatvalidatedreason", "compatibilityvalidated", "compatibilityvalidatedreason", "documenturl"]
 };
 
 // Full canonical attribute order per entity level, INCLUDING the
@@ -87,7 +87,7 @@ var SPEC_ATTRS_ORDER = {
 var SPEC_ATTRS_CANONICAL_ORDER = {
   registry: ["specversion", "registryid", "self", "shortself", "xid", "epoch", "name", "description", "documentation", "icon", "labels", "createdat", "modifiedat", "$extensions", "capabilities", "model", "modelsource", "$space", "$COLLECTIONS"],
   group:    ["id", "self", "shortself", "xid", "epoch", "name", "description", "documentation", "icon", "labels", "createdat", "modifiedat", "deprecated", "constraints", "$extensions", "$space", "$COLLECTIONS"],
-  resource: ["id", "versionid", "self", "shortself", "xid", "epoch", "name", "isdefault", "description", "documentation", "icon", "labels", "createdat", "modifiedat", "ancestorid", "contenttype", "format", "formatvalidated", "formatvalidatedreason", "compatibilityvalidated", "compatibilityvalidatedreason", "$extensions", "$space", "$RESOURCEurl", "$RESOURCEproxyurl", "$RESOURCE", "$RESOURCEbase64", "$space", "meta", "metaurl", "$space", "$COLLECTIONS"],
+  resource: ["id", "versionid", "self", "shortself", "xid", "epoch", "name", "isdefault", "description", "documentation", "icon", "labels", "createdat", "modifiedat", "ancestorid", "contenttype", "format", "formatvalidated", "formatvalidatedreason", "compatibilityvalidated", "compatibilityvalidatedreason", "$extensions", "$space", "$RESOURCEurl", "$RESOURCEproxyurl", "$RESOURCE", "$RESOURCEbase64", "documenturl", "$space", "meta", "metaurl", "$space", "$COLLECTIONS"],
   meta:     ["id", "self", "shortself", "xid", "xref", "epoch", "labels", "createdat", "modifiedat", "readonly", "compatibility", "deprecated", "$extensions", "$space", "defaultversionid", "defaultversionurl", "defaultversionsticky"],
-  version:  ["id", "versionid", "self", "shortself", "xid", "epoch", "name", "isdefault", "description", "documentation", "icon", "labels", "createdat", "modifiedat", "ancestorid", "contenttype", "format", "formatvalidated", "formatvalidatedreason", "compatibilityvalidated", "compatibilityvalidatedreason", "$extensions", "$space", "$RESOURCEurl", "$RESOURCEproxyurl", "$RESOURCE", "$RESOURCEbase64"]
+  version:  ["id", "versionid", "self", "shortself", "xid", "epoch", "name", "isdefault", "description", "documentation", "icon", "labels", "createdat", "modifiedat", "ancestorid", "contenttype", "format", "formatvalidated", "formatvalidatedreason", "compatibilityvalidated", "compatibilityvalidatedreason", "$extensions", "$space", "$RESOURCEurl", "$RESOURCEproxyurl", "$RESOURCE", "$RESOURCEbase64", "documenturl"]
 };

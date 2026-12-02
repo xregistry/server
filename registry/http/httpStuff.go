@@ -659,6 +659,12 @@ func HTTPGETContent(info *registry.RequestInfo) *XRError {
 		return (xErr)
 	}
 
+	selfAny := registry.SpecProps["self"].Internals.GetFn(entity)
+	if self, ok := selfAny.(string); ok {
+		httpWriter.SetHeader("xRegistry-detailsurl",
+			EncodeHeaderValue(self+"$details"))
+	}
+
 	if info.VersionUID == "" {
 		httpWriter.SetHeader("xRegistry-versionscount",
 			fmt.Sprintf("%d", versionsCount))
@@ -2556,6 +2562,13 @@ func ExtractIncomingObject(info *registry.RequestInfo, body []byte) (Object, *XR
 						"name=xRegistry-"+key,
 						"error_detail=header isn't allowed if there's a body")
 				}
+			}
+
+			if key == "detailsurl" {
+				// Blindly ignore xRegistry-detailsurl since it's read-only
+				// and not really defined as an attribute. It's just an http
+				// special case header
+				continue
 			}
 
 			decoded, err := DecodeHeaderValue(value[0])

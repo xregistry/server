@@ -210,6 +210,7 @@ func TestExportBasic(t *testing.T) {
               "modifiedat": "2025-01-01T12:00:02Z",
               "ancestorid": "v1",
               "contenttype": "application/json",
+
               "file": {
                 "hello": "world"
               }
@@ -225,6 +226,7 @@ func TestExportBasic(t *testing.T) {
               "modifiedat": "2025-01-01T12:00:04Z",
               "ancestorid": "v1",
               "contenttype": "application/json",
+
               "file": {
                 "hello": "world"
               }
@@ -314,6 +316,7 @@ func TestExportBasic(t *testing.T) {
               "modifiedat": "2025-01-01T12:00:02Z",
               "ancestorid": "v1",
               "contenttype": "application/json",
+
               "file": {
                 "hello": "world"
               }
@@ -329,6 +332,7 @@ func TestExportBasic(t *testing.T) {
               "modifiedat": "2025-01-01T12:00:04Z",
               "ancestorid": "v1",
               "contenttype": "application/json",
+
               "file": {
                 "hello": "world"
               }
@@ -935,6 +939,11 @@ func TestExportBasic(t *testing.T) {
               "filebase64": {
                 "name": "filebase64",
                 "type": "string"
+              },
+              "documenturl": {
+                "name": "documenturl",
+                "type": "string",
+                "readonly": true
               }
             },
             "resourceattributes": {
@@ -1180,6 +1189,7 @@ func TestExportBasic(t *testing.T) {
             "modifiedat": "2025-01-01T12:00:02Z",
             "ancestorid": "v1",
             "contenttype": "application/json",
+
             "file": {
               "hello": "world"
             }
@@ -1195,6 +1205,7 @@ func TestExportBasic(t *testing.T) {
             "modifiedat": "2025-01-01T12:00:04Z",
             "ancestorid": "v1",
             "contenttype": "application/json",
+
             "file": {
               "hello": "world"
             }
@@ -1264,6 +1275,7 @@ func TestExportBasic(t *testing.T) {
           "modifiedat": "2025-01-01T12:00:02Z",
           "ancestorid": "v1",
           "contenttype": "application/json",
+
           "file": {
             "hello": "world"
           }
@@ -1279,6 +1291,7 @@ func TestExportBasic(t *testing.T) {
           "modifiedat": "2025-01-01T12:00:04Z",
           "ancestorid": "v1",
           "contenttype": "application/json",
+
           "file": {
             "hello": "world"
           }
@@ -1339,6 +1352,7 @@ func TestExportBasic(t *testing.T) {
         "modifiedat": "2025-01-01T12:00:02Z",
         "ancestorid": "v1",
         "contenttype": "application/json",
+
         "file": {
           "hello": "world"
         }
@@ -1354,6 +1368,7 @@ func TestExportBasic(t *testing.T) {
         "modifiedat": "2025-01-01T12:00:04Z",
         "ancestorid": "v1",
         "contenttype": "application/json",
+
         "file": {
           "hello": "world"
         }
@@ -1410,6 +1425,7 @@ func TestExportBasic(t *testing.T) {
       "modifiedat": "2025-01-01T12:00:02Z",
       "ancestorid": "v1",
       "contenttype": "application/json",
+
       "file": {
         "hello": "world"
       }
@@ -1425,6 +1441,7 @@ func TestExportBasic(t *testing.T) {
       "modifiedat": "2025-01-01T12:00:04Z",
       "ancestorid": "v1",
       "contenttype": "application/json",
+
       "file": {
         "hello": "world"
       }
@@ -1485,6 +1502,7 @@ func TestExportBasic(t *testing.T) {
     "modifiedat": "2025-01-01T12:00:02Z",
     "ancestorid": "v1",
     "contenttype": "application/json",
+
     "file": {
       "hello": "world"
     }
@@ -1500,6 +1518,7 @@ func TestExportBasic(t *testing.T) {
     "modifiedat": "2025-01-01T12:00:04Z",
     "ancestorid": "v1",
     "contenttype": "application/json",
+
     "file": {
       "hello": "world"
     }
@@ -1518,6 +1537,7 @@ func TestExportBasic(t *testing.T) {
   "modifiedat": "2025-01-01T12:00:02Z",
   "ancestorid": "v1",
   "contenttype": "application/json",
+
   "file": {
     "hello": "world"
   }
@@ -1571,6 +1591,7 @@ func TestExportBasic(t *testing.T) {
       "modifiedat": "2025-01-01T12:00:01Z",
       "ancestorid": "v1",
       "contenttype": "application/json",
+
       "file": {
         "hello": "world"
       }
@@ -1615,6 +1636,7 @@ func TestExportBasic(t *testing.T) {
       "modifiedat": "2025-01-01T12:00:02Z",
       "ancestorid": "v1",
       "contenttype": "application/json",
+
       "file": {
         "hello": "world"
       }
@@ -1685,6 +1707,7 @@ func TestExportBasic(t *testing.T) {
               "modifiedat": "2025-01-01T12:00:04Z",
               "ancestorid": "v1",
               "contenttype": "application/json",
+
               "file": {
                 "hello": "world"
               }

@@ -70,6 +70,8 @@ func TestResourceCreate(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -1198,6 +1200,8 @@ func TestResourceDeprecated(t *testing.T) {
   "createdat": "2025-01-01T00:00:00Z",
   "modifiedat": "2025-01-01T00:00:00Z",
   "ancestorid": "1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
   "meta": {

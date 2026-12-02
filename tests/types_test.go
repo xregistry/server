@@ -723,6 +723,8 @@ func TestTypesBasic(t *testing.T) {
           "xidtype1": "/dirs/files/meta",
           "xidtype2": "/dirs/files/versions",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -764,7 +766,9 @@ func TestTypesBasic(t *testing.T) {
               "xid2": "/dirs/d1/files/f1/versions",
               "xid3": "/dirs/d1/files/f1/versions/v1",
               "xidtype1": "/dirs/files/meta",
-              "xidtype2": "/dirs/files/versions"
+              "xidtype2": "/dirs/files/versions",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -909,6 +913,8 @@ func TestTypesBasic(t *testing.T) {
   "modifiedat": "YYYY-MM-DDTHH:MM:02Z",
   "ancestorid": "v1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -932,6 +938,8 @@ func TestTypesBasic(t *testing.T) {
   "modifiedat": "YYYY-MM-DDTHH:MM:02Z",
   "ancestorid": "v1",
 
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -953,7 +961,9 @@ func TestTypesBasic(t *testing.T) {
   "isdefault": true,
   "createdat": "YYYY-MM-DDTHH:MM:01Z",
   "modifiedat": "YYYY-MM-DDTHH:MM:02Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 }
@@ -1953,6 +1963,8 @@ func TestTypesBinary(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
 			"xRegistry-xid: /dirs/d1/files/f1",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -1979,6 +1991,8 @@ func TestTypesBinary(t *testing.T) {
 			"xRegistry-fileid: f1",
 			"xRegistry-versionid: 1",
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
 			"xRegistry-xid: /dirs/d1/files/f1",
 			"xRegistry-epoch: 1",
 			"xRegistry-isdefault: true",
@@ -2006,6 +2020,8 @@ func TestTypesBinary(t *testing.T) {
   "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
   "ancestorid": "1",
   "filebin": "AAEC/w==",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 

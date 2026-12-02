@@ -1001,6 +1001,11 @@ func TestConstraintsGroupTypeErrors(t *testing.T) {
                 "ghi"
               ],
               "strict": false
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -4608,6 +4613,8 @@ func TestConstraintsWithXrefs(t *testing.T) {
   "createdat": "2026-08-01T19:51:18.638764802Z",
   "modifiedat": "2026-08-01T19:51:18.638764802Z",
   "ancestorid": "1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 

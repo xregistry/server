@@ -1537,6 +1537,11 @@ func TestModelResourceCreate(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -2016,6 +2021,11 @@ func TestModelResourceCreate(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -2660,6 +2670,11 @@ func TestModelResourceCreate(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -3424,6 +3439,11 @@ func TestModelResourceCreate(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -4163,6 +4183,11 @@ func TestModelResourceCreate(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -4780,6 +4805,11 @@ func TestModelResourceCreate(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -5411,6 +5441,11 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "compatibilityvalidatedreason": {
               "name": "compatibilityvalidatedreason",
+              "type": "string",
+              "readonly": true
+            },
+            "documenturl": {
+              "name": "documenturl",
               "type": "string",
               "readonly": true
             }
@@ -6047,6 +6082,11 @@ func TestModelResourceCreate(t *testing.T) {
               },
               "compatibilityvalidatedreason": {
                 "name": "compatibilityvalidatedreason",
+                "type": "string",
+                "readonly": true
+              },
+              "documenturl": {
+                "name": "documenturl",
                 "type": "string",
                 "readonly": true
               }
@@ -6723,6 +6763,11 @@ func TestModelResourceCreate(t *testing.T) {
               },
               "compatibilityvalidatedreason": {
                 "name": "compatibilityvalidatedreason",
+                "type": "string",
+                "readonly": true
+              },
+              "documenturl": {
+                "name": "documenturl",
                 "type": "string",
                 "readonly": true
               }
@@ -8021,6 +8066,11 @@ func TestModelMultCreate(t *testing.T) {
             "rm1base64": {
               "name": "rm1base64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -8351,6 +8401,11 @@ func TestModelMultCreate(t *testing.T) {
             "rm2base64": {
               "name": "rm2base64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -8860,6 +8915,11 @@ func TestModelMultCreate(t *testing.T) {
             "rm1base64": {
               "name": "rm1base64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -9190,6 +9250,11 @@ func TestModelMultCreate(t *testing.T) {
             "rm2base64": {
               "name": "rm2base64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -9483,7 +9548,9 @@ func TestModelMult2Create(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs1/d1/files/f1/versions/v1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs1/d1/files/f1/versions/v2$details", "{}", 201, `{
@@ -9495,7 +9562,9 @@ func TestModelMult2Create(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs1/d1/files/f1/versions/v2"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs1/d2", "{}", 201, `{
@@ -9519,7 +9588,9 @@ func TestModelMult2Create(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs1/d2/files/f2/versions/v1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs1/d2/files/f2/versions/v1.1$details", "{}", 201, `{
@@ -9531,7 +9602,9 @@ func TestModelMult2Create(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs1/d2/files/f2/versions/v1.1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs2/d2", "{}", 201, `{
@@ -9555,7 +9628,9 @@ func TestModelMult2Create(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs2/d2/files/f2/versions/v1"
 }
 `)
 
@@ -10019,6 +10094,11 @@ func TestModelMult2Create(t *testing.T) {
               "filebase64": {
                 "name": "filebase64",
                 "type": "string"
+              },
+              "documenturl": {
+                "name": "documenturl",
+                "type": "string",
+                "readonly": true
               }
             },
             "resourceattributes": {
@@ -10502,6 +10582,11 @@ func TestModelMult2Create(t *testing.T) {
               "filebase64": {
                 "name": "filebase64",
                 "type": "string"
+              },
+              "documenturl": {
+                "name": "documenturl",
+                "type": "string",
+                "readonly": true
               }
             },
             "resourceattributes": {
@@ -10720,6 +10805,8 @@ func TestModelMult2Create(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:05Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs1/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs1/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -10745,7 +10832,9 @@ func TestModelMult2Create(t *testing.T) {
               "isdefault": false,
               "createdat": "2024-01-01T12:00:04Z",
               "modifiedat": "2024-01-01T12:00:04Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs1/d1/files/f1/versions/v1"
             },
             "v2": {
               "fileid": "f1",
@@ -10756,7 +10845,9 @@ func TestModelMult2Create(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:05Z",
               "modifiedat": "2024-01-01T12:00:05Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs1/d1/files/f1/versions/v2"
             }
           },
           "versionsurl": "http://localhost:8181/dirs1/d1/files/f1/versions",
@@ -10786,6 +10877,8 @@ func TestModelMult2Create(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:08Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs1/d2/files/f2",
+
           "metaurl": "http://localhost:8181/dirs1/d2/files/f2/meta",
           "meta": {
             "fileid": "f2",
@@ -10811,7 +10904,9 @@ func TestModelMult2Create(t *testing.T) {
               "isdefault": false,
               "createdat": "2024-01-01T12:00:07Z",
               "modifiedat": "2024-01-01T12:00:07Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs1/d2/files/f2/versions/v1"
             },
             "v1.1": {
               "fileid": "f2",
@@ -10822,7 +10917,9 @@ func TestModelMult2Create(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:08Z",
               "modifiedat": "2024-01-01T12:00:08Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs1/d2/files/f2/versions/v1.1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs1/d2/files/f2/versions",
@@ -10856,6 +10953,8 @@ func TestModelMult2Create(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:09Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs2/d2/files/f2",
+
           "metaurl": "http://localhost:8181/dirs2/d2/files/f2/meta",
           "meta": {
             "fileid": "f2",
@@ -10881,7 +10980,9 @@ func TestModelMult2Create(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:09Z",
               "modifiedat": "2024-01-01T12:00:09Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs2/d2/files/f2/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs2/d2/files/f2/versions",

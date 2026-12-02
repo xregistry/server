@@ -1117,6 +1117,46 @@ func InitOrderedSpecProps() {
 			},
 		},
 		{
+			Name:     "documenturl",
+			Type:     STRING,
+			ReadOnly: true,
+
+			Internals: &AttrInternals{
+				Types:     StrTypes(ENTITY_VERSION),
+				DontStore: true,
+
+				GetFn: func(e *Entity) any {
+					// Just in case
+					if e.Type != ENTITY_RESOURCE && e.Type != ENTITY_VERSION {
+						return nil
+					}
+
+					// hasDoc = false so exit
+					if e.GetResourceModel().GetHasDocument() == false {
+						return nil
+					}
+
+					info := e.GetRequestInfo()
+					if info == nil {
+						return nil
+					}
+
+					// ?doc view shouldn't include it
+					if info.DoDocView() {
+						return nil
+					}
+
+					singular := e.GetResourceSingular()
+					v := e.Get(singular + "url")
+					if !IsNil(v) {
+						return v
+					}
+
+					return info.BaseURL + e.XID
+				},
+			},
+		},
+		{
 			Name: "$space",
 			Internals: &AttrInternals{
 				Types: "",

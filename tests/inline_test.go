@@ -52,7 +52,9 @@ func TestInlineBasic(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f1/versions/v2$details", `{}`, 201, `{
@@ -64,7 +66,9 @@ func TestInlineBasic(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v2"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d2/files/f2/versions/v1$details", `{}`, 201, `{
@@ -76,7 +80,9 @@ func TestInlineBasic(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d2/files/f2/versions/v1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d2/files/f2/versions/v1.1$details", `{}`, 201, `{
@@ -88,7 +94,9 @@ func TestInlineBasic(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d2/files/f2/versions/v1.1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs2/d2/files/f2/versions/v1$details", `{}`, 201, `{
@@ -100,7 +108,9 @@ func TestInlineBasic(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs2/d2/files/f2/versions/v1"
 }
 `)
 
@@ -167,6 +177,8 @@ func TestInlineBasic(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:04Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
             "fileid": "f1",
@@ -192,7 +204,9 @@ func TestInlineBasic(t *testing.T) {
               "isdefault": false,
               "createdat": "2024-01-01T12:00:03Z",
               "modifiedat": "2024-01-01T12:00:03Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             },
             "v2": {
               "fileid": "f1",
@@ -203,7 +217,9 @@ func TestInlineBasic(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:04Z",
               "modifiedat": "2024-01-01T12:00:04Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v2"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -233,6 +249,8 @@ func TestInlineBasic(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:06Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d2/files/f2",
+
           "metaurl": "http://localhost:8181/dirs/d2/files/f2/meta",
           "meta": {
             "fileid": "f2",
@@ -258,7 +276,9 @@ func TestInlineBasic(t *testing.T) {
               "isdefault": false,
               "createdat": "2024-01-01T12:00:05Z",
               "modifiedat": "2024-01-01T12:00:05Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d2/files/f2/versions/v1"
             },
             "v1.1": {
               "fileid": "f2",
@@ -269,7 +289,9 @@ func TestInlineBasic(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:06Z",
               "modifiedat": "2024-01-01T12:00:06Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d2/files/f2/versions/v1.1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d2/files/f2/versions",
@@ -303,6 +325,8 @@ func TestInlineBasic(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs2/d2/files/f2",
+
           "metaurl": "http://localhost:8181/dirs2/d2/files/f2/meta",
           "meta": {
             "fileid": "f2",
@@ -328,7 +352,9 @@ func TestInlineBasic(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs2/d2/files/f2/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs2/d2/files/f2/versions",
@@ -583,7 +609,9 @@ func TestInlineResource(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f1-proxy/versions/v2$details",
@@ -598,7 +626,8 @@ func TestInlineResource(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
-  "fileurl": "http://localhost:8282/EMPTY-URL"
+  "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f1-proxy/versions/v3$details",
@@ -613,7 +642,8 @@ func TestInlineResource(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v2",
 
-  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy"
+  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v3"
 }
 `)
 
@@ -631,7 +661,9 @@ func TestInlineResource(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v1"
+  "ancestorid": "v1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2-url/versions/v1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f2-url/versions/v2$details",
@@ -646,7 +678,8 @@ func TestInlineResource(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
-  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy"
+  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f2-url/versions/v2"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f2-url/versions/v3$details",
@@ -661,7 +694,8 @@ func TestInlineResource(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v2",
 
-  "fileurl": "http://localhost:8282/EMPTY-URL"
+  "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL"
 }
 `)
 
@@ -681,7 +715,8 @@ func TestInlineResource(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
-  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy"
+  "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f3-resource/versions/v1"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f3-resource/versions/v2$details",
@@ -696,7 +731,8 @@ func TestInlineResource(t *testing.T) {
   "modifiedat": "2024-01-01T12:00:01Z",
   "ancestorid": "v1",
 
-  "fileurl": "http://localhost:8282/EMPTY-URL"
+  "fileurl": "http://localhost:8282/EMPTY-URL",
+  "documenturl": "http://localhost:8282/EMPTY-URL"
 }
 `)
 	XHTTP(t, reg, "PUT", "/dirs/d1/files/f3-resource/versions/v3$details",
@@ -709,7 +745,9 @@ func TestInlineResource(t *testing.T) {
   "isdefault": true,
   "createdat": "2024-01-01T12:00:01Z",
   "modifiedat": "2024-01-01T12:00:01Z",
-  "ancestorid": "v2"
+  "ancestorid": "v2",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f3-resource/versions/v3"
 }
 `)
 
@@ -746,57 +784,69 @@ func TestInlineResource(t *testing.T) {
         "f1-proxy": {
           "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
           "filebase64": "aGVsbG8tUHJveHkK",
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy",
           "meta": {
             "defaultversionid": "v3",
           },
           "versions": {
             "v1": {
-              "filebase64": "SGVsbG8gd29ybGQhIHYx"
+              "filebase64": "SGVsbG8gd29ybGQhIHYx",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v1"
             },
             "v2": {
-              "fileurl": "http://localhost:8282/EMPTY-URL"
+              "fileurl": "http://localhost:8282/EMPTY-URL",
+              "documenturl": "http://localhost:8282/EMPTY-URL"
             },
             "v3": {
               "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
-              "filebase64": "aGVsbG8tUHJveHkK"
+              "filebase64": "aGVsbG8tUHJveHkK",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v3"
             }
           },
           "versionscount": 3
         },
         "f2-url": {
           "fileurl": "http://localhost:8282/EMPTY-URL",
+          "documenturl": "http://localhost:8282/EMPTY-URL",
           "meta": {
             "defaultversionid": "v3",
           },
           "versions": {
             "v1": {
-              "filebase64": "SGVsbG8gd29ybGQhIHYx"
+              "filebase64": "SGVsbG8gd29ybGQhIHYx",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f2-url/versions/v1"
             },
             "v2": {
               "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
-              "filebase64": "aGVsbG8tUHJveHkK"
+              "filebase64": "aGVsbG8tUHJveHkK",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f2-url/versions/v2"
             },
             "v3": {
-              "fileurl": "http://localhost:8282/EMPTY-URL"
+              "fileurl": "http://localhost:8282/EMPTY-URL",
+              "documenturl": "http://localhost:8282/EMPTY-URL"
             }
           },
           "versionscount": 3
         },
         "f3-resource": {
           "filebase64": "SGVsbG8gd29ybGQhIHYz",
+          "documenturl": "http://localhost:8181/dirs/d1/files/f3-resource",
           "meta": {
             "defaultversionid": "v3",
           },
           "versions": {
             "v1": {
               "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
-              "filebase64": "aGVsbG8tUHJveHkK"
+              "filebase64": "aGVsbG8tUHJveHkK",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f3-resource/versions/v1"
             },
             "v2": {
-              "fileurl": "http://localhost:8282/EMPTY-URL"
+              "fileurl": "http://localhost:8282/EMPTY-URL",
+              "documenturl": "http://localhost:8282/EMPTY-URL"
             },
             "v3": {
-              "filebase64": "SGVsbG8gd29ybGQhIHYz"
+              "filebase64": "SGVsbG8gd29ybGQhIHYz",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f3-resource/versions/v3"
             }
           },
           "versionscount": 3
@@ -820,6 +870,7 @@ func TestInlineResource(t *testing.T) {
         "f1-proxy": {
           "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
           "filebase64": "aGVsbG8tUHJveHkK",
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy",
           "meta": {
             "defaultversionid": "v3",
           },
@@ -843,19 +894,23 @@ func TestInlineResource(t *testing.T) {
       "files": {
         "f1-proxy": {
           "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy",
           "meta": {
             "defaultversionid": "v3",
           },
           "versions": {
             "v1": {
-              "filebase64": "SGVsbG8gd29ybGQhIHYx"
+              "filebase64": "SGVsbG8gd29ybGQhIHYx",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v1"
             },
             "v2": {
-              "fileurl": "http://localhost:8282/EMPTY-URL"
+              "fileurl": "http://localhost:8282/EMPTY-URL",
+              "documenturl": "http://localhost:8282/EMPTY-URL"
             },
             "v3": {
               "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
-              "filebase64": "aGVsbG8tUHJveHkK"
+              "filebase64": "aGVsbG8tUHJveHkK",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v3"
             }
           },
           "versionscount": 3
@@ -890,6 +945,7 @@ func TestInlineResource(t *testing.T) {
 			Exp: `{
   "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
   "filebase64": "aGVsbG8tUHJveHkK",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy",
   "meta": {
     "defaultversionid": "v3",
   },
@@ -902,19 +958,23 @@ func TestInlineResource(t *testing.T) {
 			URL:  "/dirs/d1/files/f1-proxy$details?inline=versions.file,meta",
 			Exp: `{
   "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy",
   "meta": {
     "defaultversionid": "v3",
   },
   "versions": {
     "v1": {
-      "filebase64": "SGVsbG8gd29ybGQhIHYx"
+      "filebase64": "SGVsbG8gd29ybGQhIHYx",
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v1"
     },
     "v2": {
-      "fileurl": "http://localhost:8282/EMPTY-URL"
+      "fileurl": "http://localhost:8282/EMPTY-URL",
+      "documenturl": "http://localhost:8282/EMPTY-URL"
     },
     "v3": {
       "fileproxyurl": "http://localhost:8282/EMPTY-Proxy",
-      "filebase64": "aGVsbG8tUHJveHkK"
+      "filebase64": "aGVsbG8tUHJveHkK",
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1-proxy/versions/v3"
     }
   },
   "versionscount": 3
@@ -1070,9 +1130,11 @@ func TestInlineWildcards(t *testing.T) {
           "modifiedat": "2025-01-01T12:00:02Z",
           "ancestorid": "v1",
           "contenttype": "application/json",
+
           "file": {
             "hello": "world"
           },
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
@@ -1101,9 +1163,11 @@ func TestInlineWildcards(t *testing.T) {
               "modifiedat": "2025-01-01T12:00:02Z",
               "ancestorid": "v1",
               "contenttype": "application/json",
+
               "file": {
                 "hello": "world"
-              }
+              },
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -1150,9 +1214,11 @@ func TestInlineWildcards(t *testing.T) {
           "modifiedat": "2025-01-01T12:00:02Z",
           "ancestorid": "v1",
           "contenttype": "application/json",
+
           "file": {
             "hello": "world"
           },
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
@@ -1181,9 +1247,11 @@ func TestInlineWildcards(t *testing.T) {
               "modifiedat": "2025-01-01T12:00:02Z",
               "ancestorid": "v1",
               "contenttype": "application/json",
+
               "file": {
                 "hello": "world"
-              }
+              },
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -1230,9 +1298,11 @@ func TestInlineWildcards(t *testing.T) {
           "modifiedat": "2025-01-01T12:00:02Z",
           "ancestorid": "v1",
           "contenttype": "application/json",
+
           "file": {
             "hello": "world"
           },
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
           "meta": {
@@ -1261,9 +1331,11 @@ func TestInlineWildcards(t *testing.T) {
               "modifiedat": "2025-01-01T12:00:02Z",
               "ancestorid": "v1",
               "contenttype": "application/json",
+
               "file": {
                 "hello": "world"
-              }
+              },
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -1311,6 +1383,8 @@ func TestInlineWildcards(t *testing.T) {
           "ancestorid": "v1",
           "contenttype": "application/json",
 
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
           "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
           "versions": {
@@ -1325,9 +1399,11 @@ func TestInlineWildcards(t *testing.T) {
               "modifiedat": "2025-01-01T12:00:02Z",
               "ancestorid": "v1",
               "contenttype": "application/json",
+
               "file": {
                 "hello": "world"
-              }
+              },
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -1366,6 +1442,8 @@ func TestInlineWildcards(t *testing.T) {
         "ancestorid": "v1",
         "contenttype": "application/json",
 
+        "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
         "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
         "versions": {
@@ -1380,9 +1458,11 @@ func TestInlineWildcards(t *testing.T) {
             "modifiedat": "2025-01-01T12:00:02Z",
             "ancestorid": "v1",
             "contenttype": "application/json",
+
             "file": {
               "hello": "world"
-            }
+            },
+            "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
           }
         },
         "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -1417,9 +1497,11 @@ func TestInlineWildcards(t *testing.T) {
         "modifiedat": "2025-01-01T12:00:02Z",
         "ancestorid": "v1",
         "contenttype": "application/json",
+
         "file": {
           "hello": "world"
         },
+        "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
         "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
         "meta": {
@@ -1448,9 +1530,11 @@ func TestInlineWildcards(t *testing.T) {
             "modifiedat": "2025-01-01T12:00:02Z",
             "ancestorid": "v1",
             "contenttype": "application/json",
+
             "file": {
               "hello": "world"
-            }
+            },
+            "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
           }
         },
         "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -1485,6 +1569,8 @@ func TestInlineWildcards(t *testing.T) {
       "ancestorid": "v1",
       "contenttype": "application/json",
 
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
       "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
       "versions": {
@@ -1499,9 +1585,11 @@ func TestInlineWildcards(t *testing.T) {
           "modifiedat": "2025-01-01T12:00:02Z",
           "ancestorid": "v1",
           "contenttype": "application/json",
+
           "file": {
             "hello": "world"
-          }
+          },
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
         }
       },
       "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
@@ -1534,9 +1622,11 @@ func TestInlineWildcards(t *testing.T) {
       "modifiedat": "2025-01-01T12:00:02Z",
       "ancestorid": "v1",
       "contenttype": "application/json",
+
       "file": {
         "hello": "world"
       },
+      "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
       "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
       "meta": {
@@ -1565,9 +1655,11 @@ func TestInlineWildcards(t *testing.T) {
           "modifiedat": "2025-01-01T12:00:02Z",
           "ancestorid": "v1",
           "contenttype": "application/json",
+
           "file": {
             "hello": "world"
-          }
+          },
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/v1"
         }
       },
       "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",

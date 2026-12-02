@@ -1472,6 +1472,11 @@ func TestModelResourceAttrs(t *testing.T) {
             "filebase64": {
               "name": "filebase64",
               "type": "string"
+            },
+            "documenturl": {
+              "name": "documenturl",
+              "type": "string",
+              "readonly": true
             }
           },
           "resourceattributes": {
@@ -2407,6 +2412,11 @@ func TestModelFullModel(t *testing.T) {
               "vext1": {
                 "name": "vext1",
                 "type": "boolean"
+              },
+              "documenturl": {
+                "name": "documenturl",
+                "type": "string",
+                "readonly": true
               }
             },
             "resourceattributes": {
@@ -3583,6 +3593,8 @@ func TestModelHasDocumentValidation(t *testing.T) {
   "ancestorid": "1",
   "contenttype": "application/json",
 
+  "documenturl": "http://localhost:8181/dirs/d2/files/f2",
+
   "metaurl": "http://localhost:8181/dirs/d2/files/f2/meta",
 
   "versionsurl": "http://localhost:8181/dirs/d2/files/f2/versions",
@@ -3684,7 +3696,8 @@ func TestModelHasDocumentValidation(t *testing.T) {
   "modifiedat": "2026-05-26T18:14:26.813463329Z",
   "ancestorid": "1",
 
-  "fileurl": "http://example.com/somefile.txt"
+  "fileurl": "http://example.com/somefile.txt",
+  "documenturl": "http://example.com/somefile.txt"
 }
 `)
 
@@ -3800,7 +3813,8 @@ func TestModelHasDocumentValidation(t *testing.T) {
   "modifiedat": "2026-05-26T18:14:26.813463329Z",
   "ancestorid": "1",
 
-  "fileproxyurl": "http://example.com/proxy/doc.txt"
+  "fileproxyurl": "http://example.com/proxy/doc.txt",
+  "documenturl": "http://localhost:8181/dirs/d4/files/f4/versions/1"
 }
 `)
 
@@ -3965,6 +3979,8 @@ func TestModelDeleteBlocksOnLiveData(t *testing.T) {
   "createdat": "2026-08-02T18:00:43.555444419Z",
   "modifiedat": "2026-08-02T18:00:43.555444419Z",
   "ancestorid": "1",
+
+  "documenturl": "http://localhost:8181/dirs/d1/files/f1",
 
   "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
 
