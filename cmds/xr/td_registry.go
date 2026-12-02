@@ -393,9 +393,7 @@ func TestResources(td *TD) {
 		return
 	}
 	groupPaths, ok := groupPathsAny.(map[string]string)
-	if !ok {
-		td.FailNow("reg.stuff.groupPaths != map[string]string")
-	}
+	PanicIf(!ok, "reg.stuff.groupPaths(%v) != map[string]string", groupPathsAny)
 
 	if len(groupPaths) == 0 {
 		td.Skip("No Group Types defined - leaving")
