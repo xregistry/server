@@ -454,9 +454,15 @@ func NewRequestInfo(uuid string, xrsConfig *Config, w http.ResponseWriter,
 		Extras:           map[string]any{},
 	}
 
-	// Probably an empty list, but if not, save it so that if we need to
-	// reset() info we'll also reset the list of out-bound headers
+	// Set before saving the headers so that it survives a Reset() (the txid
+	// is the same across retries)
 	hdr := w.Header()
+	if hdr != nil {
+		hdr.Set(HEADER_TXID, uuid)
+	}
+
+	// Save the current headers so that if we need to reset() info we'll
+	// also reset the list of out-bound headers
 	if hdr != nil {
 		copyHdr := map[string][]string{}
 		for k, v := range hdr {

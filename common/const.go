@@ -6,6 +6,11 @@ const SPECVERSION = "1.0-rc4"
 const CORE_SPECURL = "https://github.com/xregistry/spec/blob/main/core/spec.md"
 const HTTP_SPECURL = "https://github.com/xregistry/spec/blob/main/core/http.md"
 
+const XREGISTER_HTTP_HEADER_PREFIX = "xRegistry-"
+
+// HTTP response header carrying the id of the transaction for a request
+const HEADER_TXID = XREGISTER_HTTP_HEADER_PREFIX + "txid"
+
 // Model attribute default values
 const STRICT = true
 const MAXVERSIONS = 0

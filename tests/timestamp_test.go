@@ -253,8 +253,11 @@ func TestTimestampRegistry(t *testing.T) {
 			"createdat": "1970-01-02T03:04:05Z",
 			"modifiedat": "2000-05-04T03:02:01Z"
 		}`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestTimestampRegistry",
@@ -284,8 +287,11 @@ func TestTimestampRegistry(t *testing.T) {
 		ReqBody: `{
 			"createdat": null
 		}`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestTimestampRegistry",
@@ -311,8 +317,11 @@ func TestTimestampRegistry(t *testing.T) {
 			"createdat": "1970-01-02T03:04:05Z",
 			"modifiedat": "2000-05-04T03:02:01Z"
 		}`,
-		Code:       201,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 201,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "dirid": "d4",
   "self": "http://localhost:8181/dirs/d4",
@@ -342,8 +351,11 @@ func TestTimestampRegistry(t *testing.T) {
 			"createdat": "1970-01-02T03:04:05Z",
 			"modifiedat": "2000-05-04T03:02:01Z"
 		}`,
-		Code:       201,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 201,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "fileid": "f5",
   "versionid": "v99",

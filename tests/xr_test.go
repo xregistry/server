@@ -2311,6 +2311,7 @@ header.bar2: foo2`
 2026/05/19 18:01:50 access-control-allow-methods: GET, OPTIONS, PATCH, POST, PUT
 2026/05/19 18:01:50 access-control-allow-origin: *
 2026/05/19 18:01:50 content-type: application/json
+2026/05/19 18:01:50 xRegistry-txid: xxx
 2026/05/19 18:01:50 Response Body:
 {
   "specversion": "`+SPECVERSION+`",
@@ -2343,6 +2344,7 @@ header.bar2: foo2`
 2026/05/19 18:01:50 access-control-allow-methods: GET, OPTIONS, PATCH, POST, PUT
 2026/05/19 18:01:50 access-control-allow-origin: *
 2026/05/19 18:01:50 content-type: application/json
+2026/05/19 18:01:50 xRegistry-txid: xxx
 2026/05/19 18:01:50 Response Body:
 {
   "specversion": "`+SPECVERSION+`",
@@ -4610,7 +4612,7 @@ and some text
 
 	XNoErr(t, DirIterator(tmpDir, fn, true))
 
-	XEqual(t, "", fileOutputs.String(), `# dirs/
+	XEqual(t, "", txidRE.ReplaceAllString(fileOutputs.String(), "${1}xxx"), `# dirs/
 # dirs/d1/
 # dirs/d1/datas/
 # dirs/d1/datas/d1/
@@ -4963,6 +4965,7 @@ xregistry-fileid:f1
 xregistry-isdefault:true
 xregistry-modifiedat:2026-09-10T19:11:49.712352951Z
 xregistry-self:dirs/d1/files/f1/versions/v1
+xregistry-txid:xxx
 xregistry-versionid:v1
 xregistry-xid:/dirs/d1/files/f1/versions/v1
 # dirs/d1/files/f1$details
@@ -5000,6 +5003,7 @@ xregistry-isdefault:true
 xregistry-metaurl:dirs/d1/files/f1/meta
 xregistry-modifiedat:2026-09-10T19:11:49.712352951Z
 xregistry-self:dirs/d1/files/f1
+xregistry-txid:xxx
 xregistry-versionid:v1
 xregistry-versionscount:1
 xregistry-versionsurl:dirs/d1/files/f1/versions
@@ -5087,6 +5091,7 @@ xregistry-fileid:f2
 xregistry-isdefault:false
 xregistry-modifiedat:2026-09-10T19:11:49.799020789Z
 xregistry-self:dirs/d1/files/f2/versions/v1
+xregistry-txid:xxx
 xregistry-versionid:v1
 xregistry-xid:/dirs/d1/files/f2/versions/v1
 # dirs/d1/files/f2/versions/v2/
@@ -5121,6 +5126,7 @@ xregistry-fileid:f2
 xregistry-isdefault:true
 xregistry-modifiedat:2026-09-10T19:11:49.884833835Z
 xregistry-self:dirs/d1/files/f2/versions/v2
+xregistry-txid:xxx
 xregistry-versionid:v2
 xregistry-xid:/dirs/d1/files/f2/versions/v2
 # dirs/d1/files/f2$details
@@ -5158,6 +5164,7 @@ xregistry-isdefault:true
 xregistry-metaurl:dirs/d1/files/f2/meta
 xregistry-modifiedat:2026-09-10T19:11:49.884833835Z
 xregistry-self:dirs/d1/files/f2
+xregistry-txid:xxx
 xregistry-versionid:v2
 xregistry-versionscount:2
 xregistry-versionsurl:dirs/d1/files/f2/versions
@@ -5291,6 +5298,7 @@ xregistry-fileid:f3.md
 xregistry-isdefault:true
 xregistry-modifiedat:2026-09-10T19:11:49.956542808Z
 xregistry-self:dirs/d1/files/f3.md/versions/v1
+xregistry-txid:xxx
 xregistry-versionid:v1
 xregistry-xid:/dirs/d1/files/f3.md/versions/v1
 # dirs/d1/files/f3.md$details
@@ -5328,6 +5336,7 @@ xregistry-isdefault:true
 xregistry-metaurl:dirs/d1/files/f3.md/meta
 xregistry-modifiedat:2026-09-10T19:11:49.956542808Z
 xregistry-self:dirs/d1/files/f3.md
+xregistry-txid:xxx
 xregistry-versionid:v1
 xregistry-versionscount:1
 xregistry-versionsurl:dirs/d1/files/f3.md/versions
@@ -5989,6 +5998,7 @@ func TestXRConfigAlias(t *testing.T) {
 2026/09/11 18:10:25 access-control-allow-methods: GET, OPTIONS, PATCH, POST, PUT
 2026/09/11 18:10:25 access-control-allow-origin: *
 2026/09/11 18:10:25 content-type: application/json
+2026/09/11 18:10:25 xRegistry-txid: xxx
 2026/09/11 18:10:25 Response Body:
 {
   "specversion": "$SPECVERSION",
@@ -6023,6 +6033,7 @@ func TestXRConfigAlias(t *testing.T) {
 2026/09/11 19:23:27 access-control-allow-methods: GET, OPTIONS, PATCH, POST, PUT
 2026/09/11 19:23:27 access-control-allow-origin: *
 2026/09/11 19:23:27 content-type: application/json
+2026/09/11 19:23:27 xRegistry-txid: xxx
 2026/09/11 19:23:27 Response Body:
 {
   "specversion": "$SPECVERSION",

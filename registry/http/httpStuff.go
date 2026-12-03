@@ -626,7 +626,7 @@ func HTTPGETContent(info *registry.RequestInfo) *XRError {
 			for name, value := range val.(map[string]any) {
 				// Should only ever be one of each xRegistry header
 				httpWriter.SetHeader(
-					"xRegistry-"+key+"."+EncodeHeaderName(name),
+					XREGISTER_HTTP_HEADER_PREFIX+key+"."+EncodeHeaderName(name),
 					EncodeHeaderValue(fmt.Sprintf("%v", value)))
 			}
 			return nil
@@ -640,11 +640,11 @@ func HTTPGETContent(info *registry.RequestInfo) *XRError {
 		if attr.Internals != nil && attr.Internals.HttpHeader != "" {
 			headerName = attr.Internals.HttpHeader
 		} else {
-			headerName = "xRegistry-" + key
+			headerName = XREGISTER_HTTP_HEADER_PREFIX + key
 		}
 
 		str := fmt.Sprintf("%v", val)
-		if headerName == "xRegistry-"+key {
+		if headerName == XREGISTER_HTTP_HEADER_PREFIX+key {
 			// Native headers (e.g. Content-Type) keep their own syntax
 			str = EncodeHeaderValue(str)
 		}
@@ -661,14 +661,14 @@ func HTTPGETContent(info *registry.RequestInfo) *XRError {
 
 	selfAny := registry.SpecProps["self"].Internals.GetFn(entity)
 	if self, ok := selfAny.(string); ok {
-		httpWriter.SetHeader("xRegistry-detailsurl",
+		httpWriter.SetHeader(XREGISTER_HTTP_HEADER_PREFIX+"detailsurl",
 			EncodeHeaderValue(self+"$details"))
 	}
 
 	if info.VersionUID == "" {
-		httpWriter.SetHeader("xRegistry-versionscount",
+		httpWriter.SetHeader(XREGISTER_HTTP_HEADER_PREFIX+"versionscount",
 			fmt.Sprintf("%d", versionsCount))
-		httpWriter.SetHeader("xRegistry-versionsurl",
+		httpWriter.SetHeader(XREGISTER_HTTP_HEADER_PREFIX+"versionsurl",
 			info.BaseURL+entity.XID+"/versions")
 	}
 	httpWriter.SetHeader("Content-Location", info.BaseURL+version.XID)
@@ -679,7 +679,7 @@ func HTTPGETContent(info *registry.RequestInfo) *XRError {
 	singular := info.ResourceModel.Singular
 	if url = entity.GetAsString(singular + "url"); url != "" {
 		// Should already be serialzied as a header
-		// httpWriter.SetHeader("xRegistry-"+singular+"url", url)
+		// httpWriter.SetHeader(XREGISTER_HTTP_HEADER_PREFIX + singular+"url", url)
 
 		if httpWriter.StatusCode == 0 {
 			// If we set it during a PUT/POST, don't override the 201
@@ -2451,9 +2451,10 @@ func ExtractIncomingObject(info *registry.RequestInfo, body []byte) (Object, *XR
 		(info.ResourceModel != nil && hasDoc == false))
 
 	if len(info.Parts) < 3 || metaInBody {
+		lowerPrefix := strings.ToLower(XREGISTER_HTTP_HEADER_PREFIX)
 		for k, _ := range info.OriginalRequest.Header {
 			k := strings.ToLower(k)
-			if strings.HasPrefix(k, "xregistry-") {
+			if strings.HasPrefix(k, lowerPrefix) {
 				if hasDoc == false {
 					return nil, NewXRError("extra_xregistry_header",
 						"/"+info.OriginalPath,
@@ -2507,6 +2508,7 @@ func ExtractIncomingObject(info *registry.RequestInfo, body []byte) (Object, *XR
 
 		seenMaps := map[string]bool{}
 		seenMetaMaps := map[string]bool{}
+		lowerPrefix := strings.ToLower(XREGISTER_HTTP_HEADER_PREFIX)
 
 		for name, attr := range registry.SpecialAttrHeaders {
 			// TODO we may need some kind of "delete if missing" flag on
@@ -2528,38 +2530,38 @@ func ExtractIncomingObject(info *registry.RequestInfo, body []byte) (Object, *XR
 		for key, value := range info.OriginalRequest.Header {
 			key := strings.ToLower(key)
 
-			if !strings.HasPrefix(key, "xregistry-") {
+			if !strings.HasPrefix(key, lowerPrefix) {
 				continue
 			}
 
 			key = strings.TrimSpace(key[10:]) // remove xRegistry-
 			if dk, err := url.PathUnescape(key); err != nil {
 				return nil, NewXRError("header_error", "/"+info.OriginalPath,
-					"name=xRegistry-"+key,
+					"name="+XREGISTER_HTTP_HEADER_PREFIX+key,
 					"error_detail="+err.Error())
 			} else {
 				key = dk
 			}
 			if key == "" {
 				return nil, NewXRError("header_error", "/"+info.OriginalPath,
-					"name=xRegistry-",
+					"name="+XREGISTER_HTTP_HEADER_PREFIX,
 					`error_detail=missing an attribute name after the "-"`)
 			}
 
 			if key == resSingular || key == resSingular+"base64" {
 				return nil, NewXRError("extra_xregistry_header",
 					"/"+info.OriginalPath,
-					"name=xRegistry-"+key,
+					"name="+XREGISTER_HTTP_HEADER_PREFIX+key,
 					"error_detail="+
-						fmt.Sprintf("'xRegistry-%s' isn't a valid HTTP "+
-							"header", key))
+						fmt.Sprintf("'%s%s' isn't a valid HTTP "+
+							"header", XREGISTER_HTTP_HEADER_PREFIX, key))
 			}
 
 			if key == resSingular+"url" || key == resSingular+"proxyurl" {
 				if len(body) != 0 {
 					return nil, NewXRError("extra_xregistry_header",
 						"/"+info.OriginalPath,
-						"name=xRegistry-"+key,
+						"name="+XREGISTER_HTTP_HEADER_PREFIX+key,
 						"error_detail=header isn't allowed if there's a body")
 				}
 			}
@@ -2574,7 +2576,7 @@ func ExtractIncomingObject(info *registry.RequestInfo, body []byte) (Object, *XR
 			decoded, err := DecodeHeaderValue(value[0])
 			if err != nil {
 				return nil, NewXRError("header_error", "/"+info.OriginalPath,
-					"name=xRegistry-"+key,
+					"name="+XREGISTER_HTTP_HEADER_PREFIX+key,
 					"error_detail="+err.Error())
 			}
 			val := any(decoded)
@@ -2650,7 +2652,7 @@ func ExtractIncomingObject(info *registry.RequestInfo, body []byte) (Object, *XR
 							if strings.Index(parts[1], ".") >= 0 {
 								return nil, NewXRError("header_error",
 									"/"+info.OriginalPath,
-									"name=xRegistry-"+key,
+									"name=" + XREGISTER_HTTP_HEADER_PREFIX + key,
 									`error_detail="meta" attributes must only be `+
 										`one level deep, "`+parts[1]+`" is invalid"`)
 							}

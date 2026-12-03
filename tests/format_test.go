@@ -231,6 +231,7 @@ func TestFormatSimple(t *testing.T) {
 			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f2/meta",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f2/versions",
 			"xRegistry-versionscount: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `not a number`})
 
@@ -305,6 +306,7 @@ func TestFormatSimple(t *testing.T) {
 			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f2/meta",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f2/versions",
 			"xRegistry-versionscount: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `not a number`})
 
@@ -353,6 +355,7 @@ func TestFormatSimple(t *testing.T) {
 			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f2/meta",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f2/versions",
 			"xRegistry-versionscount: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "1\n2\n3"})
 
@@ -417,6 +420,7 @@ func TestFormatSimple(t *testing.T) {
 			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f3/meta",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f3/versions",
 			"xRegistry-versionscount: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `3`})
 }
@@ -603,6 +607,7 @@ func TestFormatCompatSimple(t *testing.T) {
 			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f1/meta",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
 			"xRegistry-versionscount: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `1`,
 	})
@@ -686,6 +691,7 @@ func TestFormatCompatSimple(t *testing.T) {
 			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f1/meta",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
 			"xRegistry-versionscount: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `2`,
 	})
@@ -761,6 +767,7 @@ func TestFormatCompatSimple(t *testing.T) {
 			"xRegistry-format: NUMBers",
 			"xRegistry-formatvalidated: true",
 			"xRegistry-compatibilityvalidated: true",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `2`,
 	})

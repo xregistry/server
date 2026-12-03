@@ -715,6 +715,7 @@ func TestHTTPDefaultVersionThis(t *testing.T) {
 			"Location: http://localhost:8181/dirs/d1/files/f1",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 	})
 
@@ -738,6 +739,7 @@ func TestHTTPDefaultVersionThis(t *testing.T) {
 			"Location: http://localhost:8181/dirs/d1/files/f1/versions/2",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/2",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 	})
 
@@ -760,6 +762,7 @@ func TestHTTPDefaultVersionThis(t *testing.T) {
 			"xRegistry-ancestorid: 1",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 	})
 
@@ -843,6 +846,7 @@ func TestHTTPDefaultVersionThis(t *testing.T) {
 			"xRegistry-ancestorid: 2",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/3",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 	})
 
@@ -864,6 +868,7 @@ func TestHTTPDefaultVersionThis(t *testing.T) {
 			"xRegistry-ancestorid: 3",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/4",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 	})
 
@@ -1078,6 +1083,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:5",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -1158,6 +1164,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Location:http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"Content-Disposition:inline; filename=\"f1\"",
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "\"hel\nlo",
 	})
@@ -1239,6 +1246,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:18",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "foo": "bar"
@@ -1323,6 +1331,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:26",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `[
   "hello",
@@ -1411,6 +1420,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:3",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `123`,
 	})
@@ -1846,6 +1856,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:0",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f11/versions/1",
 			"Content-Disposition:inline; filename=\"f11\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: ``,
 	})
@@ -1904,6 +1915,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:18",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f12/versions/1",
 			"Content-Disposition:inline; filename=\"f12\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "foo": "bar"
@@ -1964,6 +1976,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:3",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f13/versions/1",
 			"Content-Disposition:inline; filename=\"f13\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `123`,
 	})
@@ -2022,6 +2035,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:14",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f14/versions/1",
 			"Content-Disposition:inline; filename=\"f14\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `[
   123,
@@ -2083,6 +2097,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:4",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f15/versions/1",
 			"Content-Disposition:inline; filename=\"f15\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `true`,
 	})
@@ -2141,6 +2156,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:6",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f16/versions/1",
 			"Content-Disposition:inline; filename=\"f16\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "he\tllo",
 	})
@@ -2200,6 +2216,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:6",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f17/versions/1",
 			"Content-Disposition:inline; filename=\"f17\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "he\tllo",
 	})
@@ -2280,6 +2297,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:6",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f18/versions/1",
 			"Content-Disposition:inline; filename=\"f18\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "he\tllo",
 	})
@@ -2358,6 +2376,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:3",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f18/versions/1",
 			"Content-Disposition:inline; filename=\"f18\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "foo",
 	})
@@ -2437,6 +2456,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Location:http://localhost:8181/dirs/d1/files/f18/versions/1",
 			"Content-Disposition:inline; filename=\"f18\"",
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "foo",
 	})
@@ -2518,6 +2538,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Location:http://localhost:8181/dirs/d1/files/f18/versions/1",
 			"Content-Disposition:inline; filename=\"f18\"",
 			"Content-Type:foo/bar",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "bar",
 	})
@@ -2597,6 +2618,7 @@ func TestHTTPContent(t *testing.T) {
 			"Content-Length:3",
 			"Content-Location:http://localhost:8181/dirs/d1/files/f18/versions/1",
 			"Content-Disposition:inline; filename=\"f18\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "bar",
 	})
@@ -2685,6 +2707,7 @@ func TestHTTPContent2(t *testing.T) {
 			"xRegistry-metaurl:http://localhost:8181/dirs/d1/files/f1/meta",
 			"xRegistry-versionsurl:http://localhost:8181/dirs/d1/files/f1/versions",
 			"xRegistry-versionscount:1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello world`,
 	})
@@ -2713,6 +2736,7 @@ func TestHTTPContent2(t *testing.T) {
 			"xRegistry-versionsurl:http://localhost:8181/dirs/d1/files/f1/versions",
 			"xRegistry-versionscount:1",
 			"Content-Type:my/format",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello world2`,
 	})
@@ -2738,7 +2762,8 @@ func TestHTTPContent2(t *testing.T) {
 			"xRegistry-metaurl:http://localhost:8181/dirs/d1/files/f1/meta",
 			"xRegistry-versionsurl:http://localhost:8181/dirs/d1/files/f1/versions",
 			"xRegistry-versionscount:1",
-			"Content-Type:my/format", //Not blank because we PATCH headers
+			"Content-Type:my/format", //Not blank because we PATCH headers,
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello world3`,
 	})
@@ -3032,6 +3057,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code:       200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{}
 `,
@@ -3050,6 +3076,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "f22": {
@@ -3110,6 +3137,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "f2": {
@@ -3147,6 +3175,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "f2": {
@@ -3218,6 +3247,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "f2": {
@@ -3282,6 +3312,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 400,
 		ResHeaders: []string{
 			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#unknown_attribute",
@@ -3308,6 +3339,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 400,
 		ResHeaders: []string{
 			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#mismatched_id",
@@ -3337,6 +3369,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		ResHeaders: []string{
 			"Content-Type:application/json",
 			"Location:http://localhost:8181/dirs/dir1/files/f4$details",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f4",
@@ -3387,6 +3420,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 			"Content-Location:http://localhost:8181/dirs/dir1/files/f4/versions/1",
 			"Content-Disposition:inline; filename=\"f4\"",
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -3403,6 +3437,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		ResHeaders: []string{
 			"Content-Type:application/json",
 			"Location:http://localhost:8181/dirs/dir1/files/f5$details",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f5",
@@ -3450,6 +3485,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 			"Content-Length:5",
 			"Content-Location:http://localhost:8181/dirs/dir1/files/f6/versions/1",
 			"Content-Disposition:inline; filename=\"f6\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -3479,6 +3515,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 			"Content-Length:5",
 			"Content-Location:http://localhost:8181/dirs/dir1/files/f61/versions/1",
 			"Content-Disposition:inline; filename=\"f61\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -3508,6 +3545,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 			"Content-Length:5",
 			"Content-Location:http://localhost:8181/dirs/dir1/files/f62/versions/1",
 			"Content-Disposition:inline; filename=\"f62\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -3537,6 +3575,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 			"Content-Length:5",
 			"Content-Location:http://localhost:8181/dirs/dir1/files/f63/versions/1",
 			"Content-Disposition:inline; filename=\"f63\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -3567,6 +3606,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 			"Content-Length:5",
 			"Content-Location:http://localhost:8181/dirs/dir1/files/f7/versions/v1",
 			"Content-Disposition:inline; filename=\"f7\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -3652,6 +3692,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code:       400,
 		ResHeaders: []string{
 			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#missing_versions",
@@ -3674,6 +3715,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "v1": {
@@ -3706,6 +3748,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 				Code: 400,
 				ResHeaders: []string{
 					"Content-Type:application/json; charset=utf-8",
+					"xRegistry-txid: xxx",
 				},
 				ResBody: `{
 	  "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#bad_request",
@@ -3728,6 +3771,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 400,
 		ResHeaders: []string{
 			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#too_many_versions",
@@ -3833,6 +3877,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 400,
 		ResHeaders: []string{
 			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#unknown_id",
@@ -3859,6 +3904,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "v1": {
@@ -3890,6 +3936,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "v1": {
@@ -3934,6 +3981,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "v1": {
@@ -3979,6 +4027,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "v1": {
@@ -4039,6 +4088,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 		Code: 200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "v4": {
@@ -4133,6 +4183,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 			"Content-Length:2",
 			"Content-Location:http://localhost:8181/dirs/dir1/files/f13/versions/3",
 			"Content-Disposition:inline; filename=\"f13\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `v3`,
 	})
@@ -4159,6 +4210,7 @@ func TestHTTPResourcesBulk(t *testing.T) {
 			"Content-Length:2",
 			"Content-Location:http://localhost:8181/dirs/dir1/files/f13/versions/4",
 			"Content-Disposition:inline; filename=\"f13\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `v4`,
 	})
@@ -6140,6 +6192,7 @@ func TestHTTPURLs(t *testing.T) {
 			"Content-Location:http://localhost:8181/dirs/d2/files/f1/versions/1",
 			"Content-Disposition:inline; filename=\"f1\"",
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello world`,
 	})
@@ -6174,6 +6227,7 @@ func TestHTTPURLs(t *testing.T) {
 			"Content-Location:http://localhost:8181/dirs/d2/files/f1/versions/1",
 			"Content-Disposition:inline; filename=\"f1\"",
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `Everybody wants to rule the world`,
 	})
@@ -6225,6 +6279,7 @@ func TestHTTPURLs(t *testing.T) {
 			"xRegistry-ancestorid: 1",
 			"Content-Location:http://localhost:8181/dirs/d2/files/f1/versions/2",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `this is a new version`,
 	})
@@ -6507,6 +6562,7 @@ func TestHTTPURLs(t *testing.T) {
 			"xRegistry-modifiedat:2024-01-01T12:00:00Z",
 			"xRegistry-ancestorid: v4",
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -6532,6 +6588,7 @@ func TestHTTPURLs(t *testing.T) {
 			"xRegistry-modifiedat:2024-01-01T12:00:01Z",
 			"xRegistry-ancestorid: v4",
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `test doc`,
 	})
@@ -10013,6 +10070,7 @@ func TestHTTPDefVer(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/v1",
 			"Content-Disposition:inline; filename=\"f1\"",
 			"Location: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `pick me`,
 	})
@@ -10030,6 +10088,7 @@ func TestHTTPDefVer(t *testing.T) {
 		HeaderMasks: []string{},
 		ResHeaders: []string{
 			"Content-Type: application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "f2": {
@@ -11164,6 +11223,7 @@ func TestHTTPTimestampHeaders(t *testing.T) {
 			"Location: http://localhost:8181/dirs/d1/files/f1",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `This is document content`,
 	})
@@ -11195,6 +11255,7 @@ func TestHTTPTimestampHeaders(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `Updated content`,
 	})
@@ -11225,6 +11286,7 @@ func TestHTTPTimestampHeaders(t *testing.T) {
 			"Location: http://localhost:8181/dirs/d1/files/f1/versions/2",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/2",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `Version 2 content`,
 	})
@@ -11255,6 +11317,7 @@ func TestHTTPTimestampHeaders(t *testing.T) {
 			"Location: http://localhost:8181/dirs/d1/files/f1/versions/3",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/3",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `Version 3 content`,
 	})
@@ -11283,6 +11346,7 @@ func TestHTTPTimestampHeaders(t *testing.T) {
 			"xRegistry-ancestorid: 2",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/3",
 			"Content-Disposition:inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `Updated V3 content`,
 	})

@@ -19,6 +19,7 @@ func TestOptions(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:GET, OPTIONS, PATCH, POST, PUT",
 			"Access-Control-Allow-Methods:GET, OPTIONS, PATCH, POST, PUT",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -33,6 +34,7 @@ func TestOptions(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:GET, OPTIONS, PATCH, PUT",
 			"Access-Control-Allow-Methods:GET, OPTIONS, PATCH, PUT",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -47,6 +49,7 @@ func TestOptions(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:GET, OPTIONS",
 			"Access-Control-Allow-Methods:GET, OPTIONS",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -61,6 +64,7 @@ func TestOptions(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:GET, OPTIONS",
 			"Access-Control-Allow-Methods:GET, OPTIONS",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -75,6 +79,7 @@ func TestOptions(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:GET, OPTIONS, PUT",
 			"Access-Control-Allow-Methods:GET, OPTIONS, PUT",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -89,6 +94,7 @@ func TestOptions(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:GET, OPTIONS",
 			"Access-Control-Allow-Methods:GET, OPTIONS",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -138,6 +144,7 @@ func TestOptionsWithGroups(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:DELETE, GET, OPTIONS, PATCH, POST",
 			"Access-Control-Allow-Methods:DELETE, GET, OPTIONS, PATCH, POST",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -152,6 +159,7 @@ func TestOptionsWithGroups(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:DELETE, GET, OPTIONS, PATCH, POST, PUT",
 			"Access-Control-Allow-Methods:DELETE, GET, OPTIONS, PATCH, POST, PUT",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -166,6 +174,7 @@ func TestOptionsWithGroups(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:DELETE, GET, OPTIONS, PATCH, POST",
 			"Access-Control-Allow-Methods:DELETE, GET, OPTIONS, PATCH, POST",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -215,6 +224,7 @@ func TestOptionsWithResources(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:DELETE, GET, OPTIONS, PATCH, POST, PUT",
 			"Access-Control-Allow-Methods:DELETE, GET, OPTIONS, PATCH, POST, PUT",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -229,6 +239,7 @@ func TestOptionsWithResources(t *testing.T) {
 		ResHeaders: []string{
 			"Allow: GET, OPTIONS, PATCH, PUT",
 			"Access-Control-Allow-Methods: GET, OPTIONS, PATCH, PUT",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -243,6 +254,7 @@ func TestOptionsWithResources(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:DELETE, GET, OPTIONS, PATCH, POST",
 			"Access-Control-Allow-Methods:DELETE, GET, OPTIONS, PATCH, POST",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -260,6 +272,7 @@ func TestOptionsWithResources(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:DELETE, GET, OPTIONS, PATCH, PUT",
 			"Access-Control-Allow-Methods:DELETE, GET, OPTIONS, PATCH, PUT",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -336,6 +349,7 @@ func TestOptionsWithCapabilities(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:GET, OPTIONS",
 			"Access-Control-Allow-Methods:GET, OPTIONS",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -350,6 +364,7 @@ func TestOptionsWithCapabilities(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:GET, OPTIONS, PATCH, PUT",
 			"Access-Control-Allow-Methods:GET, OPTIONS, PATCH, PUT",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -405,6 +420,7 @@ func TestOptionsWithCapabilities(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:GET, OPTIONS",
 			"Access-Control-Allow-Methods:GET, OPTIONS",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -419,6 +435,7 @@ func TestOptionsWithCapabilities(t *testing.T) {
 		ResHeaders: []string{
 			"Allow:GET, OPTIONS, PUT",
 			"Access-Control-Allow-Methods:GET, OPTIONS, PUT",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
