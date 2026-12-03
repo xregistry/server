@@ -1,7 +1,9 @@
 package tests
 
 import (
+	"encoding/json"
 	"os"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -5051,9 +5053,12 @@ func TestHTTPLinkHeader(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    "",
 
-		Code:       200,
-		ResHeaders: []string{"Link:<http://localhost:8181>;rel=xregistry-root"},
-		ResBody:    "*",
+		Code: 200,
+		ResHeaders: []string{
+			"Link:<http://localhost:8181>;rel=xregistry-root",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: "*",
 	})
 
 	// Test Link header on error response
@@ -5064,9 +5069,12 @@ func TestHTTPLinkHeader(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    "",
 
-		Code:       404,
-		ResHeaders: []string{"Link:<http://localhost:8181>;rel=xregistry-root"},
-		ResBody:    "*",
+		Code: 404,
+		ResHeaders: []string{
+			"Link:<http://localhost:8181>;rel=xregistry-root",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: "*",
 	})
 
 	regCollectionSegment := reg.GetXRServerConfig().GetAsString("path.regcollection")
@@ -5079,9 +5087,12 @@ func TestHTTPLinkHeader(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    "",
 
-		Code:       200,
-		ResHeaders: []string{"Link:<http://localhost:8181/" + regCollectionSegment + "/TestHTTPLinkHeader>;rel=xregistry-root"},
-		ResBody:    "*",
+		Code: 200,
+		ResHeaders: []string{
+			"Link:<http://localhost:8181/" + regCollectionSegment + "/TestHTTPLinkHeader>;rel=xregistry-root",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: "*",
 	})
 
 	// Test to ensure Link header doesn't appear twice in error cases
@@ -5625,6 +5636,7 @@ func TestHTTPAllow(t *testing.T) {
 		ResHeaders: []string{
 			"content-type: application/json; charset=utf-8",
 			"allow: GET, OPTIONS, PATCH, POST, PUT",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#action_not_supported",
@@ -5649,6 +5661,7 @@ func TestHTTPAllow(t *testing.T) {
 		ResHeaders: []string{
 			"content-type: application/json; charset=utf-8",
 			"allow: GET, OPTIONS, PATCH, POST, PUT",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#action_not_supported",
@@ -5673,6 +5686,7 @@ func TestHTTPAllow(t *testing.T) {
 		ResHeaders: []string{
 			"content-type: application/json; charset=utf-8",
 			"allow: GET, OPTIONS",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#action_not_supported",
@@ -5731,6 +5745,7 @@ func TestHTTPHeaderEncoding(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"content-disposition: inline; filename=\"f1\"",
 			"Content-Length: 5",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -5861,6 +5876,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
 			"xRegistry-xid: /dirs/d1/files/f1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -5886,6 +5902,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
 			"xRegistry-xid: /dirs/d1/files/f1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -5974,6 +5991,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"xRegistry-versionid: 1",
 			"xRegistry-xid: /dirs/d1/files/f1/versions/1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -6046,6 +6064,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/2",
 			"xRegistry-versionid: 2",
 			"xRegistry-xid: /dirs/d1/files/f1/versions/2",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `world`,
 	})
@@ -6071,6 +6090,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-versionscount: 2",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
 			"xRegistry-xid: /dirs/d1/files/f1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `world`,
 	})
@@ -6249,6 +6269,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f2/versions",
 			"xRegistry-xid: /dirs/d1/files/f2",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{"a":1}`,
 	})
@@ -6544,6 +6565,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 		Code:    201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/files/f3$details",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f3",
@@ -6590,6 +6612,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f3/versions",
 			"xRegistry-xid: /dirs/d1/files/f3",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: ``,
 	})
@@ -6691,6 +6714,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 		Code:    201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/files/f4$details",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f4",
@@ -6736,6 +6760,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f4/versions",
 			"xRegistry-xid: /dirs/d1/files/f4",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello-Proxy
 `,
@@ -6796,6 +6821,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 		Code:    201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/files/fx/meta",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "fx",
@@ -6835,6 +6861,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-versionscount: 2",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/fx/versions",
 			"xRegistry-xid: /dirs/d1/files/fx",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `world`,
 	})
@@ -7002,6 +7029,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-self: http://localhost:8181/dirs/d1/files/fx/versions/1",
 			"xRegistry-versionid: 1",
 			"xRegistry-xid: /dirs/d1/files/fx/versions/1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -7133,6 +7161,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 		Code:    201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/files/fy/meta",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "fy",
@@ -7174,6 +7203,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/fy/versions",
 			"xRegistry-xid: /dirs/d1/files/fy",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: ``,
 	})
@@ -7264,6 +7294,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 		Code:    201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/nofiles/n1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "nofileid": "n1",
@@ -7427,6 +7458,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 		Code:    201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/nofiles/nx/meta",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "nofileid": "nx",
@@ -7609,6 +7641,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f5/versions",
 			"xRegistry-xid: /dirs/d1/files/f5",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `x`,
 	})
@@ -7639,6 +7672,7 @@ func TestHTTPDocumentURL(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f7/versions",
 			"xRegistry-xid: /dirs/d1/files/f7",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `x`,
 	})
@@ -7700,4 +7734,46 @@ func TestHTTPDocumentURL(t *testing.T) {
 }
 `,
 	})
+}
+
+func TestHTTPTxIDHeader(t *testing.T) {
+	reg := NewRegistry("TestHTTPTxIDHeader")
+	defer PassDeleteReg(t, reg)
+
+	XHTTP(t, reg, "PUT", "/modelsource", MODEL_DIRS, 200, "*")
+	XHTTP(t, reg, "PUT", "/dirs/d1/files/f1$details", `{}`, 201, "*")
+
+	seen := map[string]bool{}
+	check := func(method, path string, code int, isErr bool) {
+		t.Helper()
+		res := XHTTP(t, reg, method, path, "", code, "*")
+		txid := res.Header.Get(HEADER_TXID)
+		XCheck(t, regexp.MustCompile(`^[0-9a-f]{16}$`).MatchString(txid),
+			"%s %s: bad %s header: %q", method, path, HEADER_TXID, txid)
+		XCheck(t, !seen[txid], "%s %s: txid %q was reused", method, path, txid)
+		seen[txid] = true
+
+		if isErr {
+			// The error's txid must match the header
+			errBody := map[string]any{}
+			XNoErr(t, json.Unmarshal([]byte(res.body), &errBody))
+			XEqual(t, path+" error txid", errBody["txid"], txid)
+		}
+	}
+
+	// Successful GETs at each level
+	check("GET", "/", 200, false)                            // registry
+	check("GET", "/dirs/d1", 200, false)                     // group
+	check("GET", "/dirs/d1/files/f1", 200, false)            // resource
+	check("GET", "/dirs/d1/files/f1/meta", 200, false)       // meta
+	check("GET", "/dirs/d1/files/f1/versions/1", 200, false) // version
+
+	// Errors at each level
+	check("GET", "/?filter=epoch=99", 404, true)               // registry
+	check("GET", "/dirs/nope", 404, true)                      // group
+	check("GET", "/dirs/d1/files/nope", 404, true)             // resource
+	check("GET", "/dirs/d1/files/nope/meta", 404, true)        // meta
+	check("GET", "/dirs/d1/files/f1/metax", 404, true)         // meta
+	check("GET", "/dirs/d1/files/f1/meta/x", 404, true)        // meta
+	check("GET", "/dirs/d1/files/f1/versions/nope", 404, true) // version
 }

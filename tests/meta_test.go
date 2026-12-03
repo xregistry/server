@@ -39,6 +39,7 @@ func TestMetaSimple(t *testing.T) {
 		Code:    201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/files/f1/meta",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f1",
@@ -173,6 +174,7 @@ func TestMetaSimple(t *testing.T) {
 		Code:    201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/files/f12/meta",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f12",
@@ -201,6 +203,7 @@ func TestMetaSimple(t *testing.T) {
 		Code: 201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/files/f2/meta",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f2",
@@ -230,6 +233,7 @@ func TestMetaSimple(t *testing.T) {
 		Code: 201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/files/f21/meta",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f21",
@@ -256,6 +260,7 @@ func TestMetaSimple(t *testing.T) {
 		Code:    200,
 		ResHeaders: []string{
 			"-Location",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f2",
@@ -325,6 +330,7 @@ func TestMetaSimple(t *testing.T) {
 		Code:    200,
 		ResHeaders: []string{
 			"-Location",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f1",
@@ -350,6 +356,7 @@ func TestMetaSimple(t *testing.T) {
 		Code:    200,
 		ResHeaders: []string{
 			"-Location",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f21",
@@ -376,6 +383,7 @@ func TestMetaSimple(t *testing.T) {
 		Code:    200,
 		ResHeaders: []string{
 			"-Location",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f1",
@@ -402,6 +410,7 @@ func TestMetaSimple(t *testing.T) {
 		Code:    200,
 		ResHeaders: []string{
 			"-Location",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f21",
@@ -621,6 +630,7 @@ func TestMetaCombos(t *testing.T) {
 		Code:    201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f1",
@@ -758,6 +768,7 @@ func TestMetaCombos(t *testing.T) {
 		Code:    201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/files/f1/versions/v2.0",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f1",
@@ -1571,6 +1582,7 @@ func TestMetaLabels(t *testing.T) {
 		Code:    201,
 		ResHeaders: []string{
 			"Location: http://localhost:8181/dirs/d1/files/f1/meta",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f1",
@@ -1620,6 +1632,7 @@ func TestMetaLabels(t *testing.T) {
 			"xregistry-metaurl: http://localhost:8181/dirs/d1/files/f1/meta",
 			"xregistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
 			"xregistry-versionscount: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `my doc`,
 	})
@@ -1736,6 +1749,7 @@ func TestMetaXregHeaders(t *testing.T) {
 			"xregistry-metaurl: http://localhost:8181/dirs/d1/files/f1/meta",
 			"xregistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
 			"xregistry-versionscount: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `my doc`,
 	})

@@ -1719,6 +1719,7 @@ func TestXrefDocs(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/d1/files/fx/versions/1",
 			"content-disposition: inline; filename=\"fx\"",
 			"Content-Length: 11",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello world`,
 	})
@@ -2033,6 +2034,7 @@ func TestXrefDocs(t *testing.T) {
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/fx/versions",
 			"xRegistry-versionscount: 1",
 			"Location: http://localhost:8282/EMPTY-URL",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: ``})
 	XHTTP(t, reg, "GET", "/dirs/d1/files/fx$details", ``, 200, `{

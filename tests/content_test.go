@@ -288,6 +288,11 @@ func CompareContentMeta(t *testing.T, reg *registry.Registry, test *Test) {
 			continue
 		}
 
+		// Transaction id of the request, not an attribute of the entity
+		if name == "txid" {
+			continue
+		}
+
 		// Only appears as a header, it points to the $details view itself
 		if name == "detailsurl" {
 			XEqual(t, "detailsurl", value[0], metaSelf)

@@ -27,9 +27,12 @@ func TestHTTPUIhtml(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    "",
 
-		Code:       200,
-		ResHeaders: []string{"Content-Type:text/html; charset=utf-8"},
-		ResBody:    "*",
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:text/html; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: "*",
 	})
 
 	XCheck(t, strings.Contains(res.body, "<html"),
@@ -48,8 +51,11 @@ func TestHTTPModel(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    "",
 
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPModel",
@@ -179,8 +185,11 @@ func TestHTTPModel(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    "",
 
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "attributes": {
     "specversion": {
@@ -300,8 +309,11 @@ func TestHTTPModel(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    `{}`,
 
-		Code:       405,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Code: 405,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#action_not_supported",
   "title": "The specified action (PUT) is not supported for: /model.",
@@ -324,8 +336,11 @@ func TestHTTPModel(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    `{}`,
 
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{}
 `,
 	})
@@ -337,8 +352,11 @@ func TestHTTPModel(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    `{}`,
 
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "attributes": {
     "specversion": {
@@ -471,8 +489,11 @@ func TestHTTPModel(t *testing.T) {
   }
 }`,
 
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "groups": {
     "dirs": {
@@ -497,7 +518,10 @@ func TestHTTPModel(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    "",
 		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "attributes": {
     "specversion": {
@@ -1149,8 +1173,11 @@ func TestHTTPModel(t *testing.T) {
   }
 }`,
 
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "groups": {
     "dirs": {
@@ -1182,7 +1209,10 @@ func TestHTTPModel(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    ``,
 		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "attributes": {
     "specversion": {
@@ -1816,8 +1846,11 @@ func TestHTTPModel(t *testing.T) {
     }
   }
 }`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "attributes": {
     "description": {
@@ -1852,7 +1885,10 @@ func TestHTTPModel(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    ``,
 		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "attributes": {
     "specversion": {
@@ -2623,7 +2659,10 @@ func TestHTTPRegistry(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    "{}",
 		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegistry",
@@ -2643,7 +2682,10 @@ func TestHTTPRegistry(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    "{}",
 		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegistry",
@@ -2664,8 +2706,11 @@ func TestHTTPRegistry(t *testing.T) {
 		ReqBody: `{
   "epoch": 3
 }`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegistry",
@@ -2686,8 +2731,11 @@ func TestHTTPRegistry(t *testing.T) {
 		ReqBody: `{
   "epoch":33
 }`,
-		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Code: 400,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#mismatched_epoch",
   "title": "The specified epoch value (33) for \"/\" does not match its current value (4).",
@@ -2750,8 +2798,11 @@ func TestHTTPRegistry(t *testing.T) {
     "mymapobj_k1": { "mapobj_int": 333 }
   }
 }`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegistry",
@@ -2819,8 +2870,11 @@ func TestHTTPRegistry(t *testing.T) {
     "mapobj_int": 333
   }
 }`,
-		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Code: 400,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#invalid_attribute",
   "title": "The attribute \"mymapobj.mapobj_int\" for \"/\" is not valid: must be a map[string] or object.",
@@ -2862,8 +2916,11 @@ func TestHTTPRegistry(t *testing.T) {
     "asd": null
   }
 }`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegistry",
@@ -3423,8 +3480,11 @@ func TestHTTPRegistry(t *testing.T) {
 			ReqHeaders: []string{},
 			ReqBody:    test.request,
 			Code:       400,
-			ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
-			ResBody:    exp,
+			ResHeaders: []string{
+				"Content-Type:application/json; charset=utf-8",
+				"xRegistry-txid: xxx",
+			},
+			ResBody: exp,
 		})
 	}
 
@@ -3435,7 +3495,10 @@ func TestHTTPRegistry(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    `{ "self": 123 }`,
 		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegistry",
@@ -3455,7 +3518,10 @@ func TestHTTPRegistry(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    `{ "xid": 123 }`,
 		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegistry",
@@ -3476,8 +3542,11 @@ func TestHTTPRegistry(t *testing.T) {
 		ReqBody: `{
   "registryid": 123
 }`,
-		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Code: 400,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#invalid_attribute",
   "title": "The attribute \"registryid\" for \"/\" is not valid: must be a string.",
@@ -3500,8 +3569,11 @@ func TestHTTPRegistry(t *testing.T) {
 		ReqBody: `{
   "registryid": "foo"
 }`,
-		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Code: 400,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#mismatched_id",
   "title": "The specified \"registryid\" value (foo) for \"/\" needs to be \"TestHTTPRegistry\".",
@@ -3524,7 +3596,10 @@ func TestHTTPRegistry(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    `{ "documentation": "docs" }`,
 		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegistry",
@@ -3547,8 +3622,11 @@ func TestHTTPRegistry(t *testing.T) {
   "self": null,
   "xid": null
 }`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegistry",
@@ -3573,8 +3651,11 @@ func TestHTTPRegistry(t *testing.T) {
 	}
   }
 }`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegistry",
@@ -3603,8 +3684,11 @@ func TestHTTPRegistry(t *testing.T) {
     "any1": 2.3
   }
 }`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegistry",
@@ -3727,7 +3811,10 @@ func TestHTTPGroups(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    "",
 		Code:       405,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#action_not_supported",
   "title": "The specified action (PUT) is not supported for: /dirs.",
@@ -3751,6 +3838,7 @@ func TestHTTPGroups(t *testing.T) {
 		Code:       200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{}
 `,
@@ -3783,6 +3871,7 @@ func TestHTTPGroups(t *testing.T) {
 		Code: 200,
 		ResHeaders: []string{
 			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "dir1": {
@@ -4096,8 +4185,11 @@ func TestHTTPGroups(t *testing.T) {
   "mymap": {},
   "myobj": {}
 }`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "dirid": "dir1",
   "self": "http://localhost:8181/dirs/dir1",
@@ -4141,8 +4233,11 @@ func TestHTTPGroups(t *testing.T) {
   "mymap": null,
   "myobj": null
 }`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Code: 200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "dirid": "dir1",
   "self": "http://localhost:8181/dirs/dir1",
@@ -4180,8 +4275,11 @@ func TestHTTPGroups(t *testing.T) {
   },
   "format":"myformat/1"
 }`,
-		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Code: 400,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#mismatched_epoch",
   "title": "The specified epoch value (10) for \"/dirs/dir1\" does not match its current value (4).",
@@ -4203,7 +4301,10 @@ func TestHTTPGroups(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    `{ "dirid":"dir2" }`,
 		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#mismatched_id",
   "title": "The specified \"dirid\" value (dir2) for \"/dirs/dir1\" needs to be \"dir1\".",
@@ -4226,7 +4327,10 @@ func TestHTTPGroups(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    `{}`,
 		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "dirid": "dir1",
   "self": "http://localhost:8181/dirs/dir1",
@@ -4256,8 +4360,11 @@ func TestHTTPGroups(t *testing.T) {
   },
   "format": "myformat/1"
 }`,
-		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Code: 400,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#mismatched_id",
   "title": "The specified \"dirid\" value (dir3) for \"/dirs/dir2\" needs to be \"dir2\".",
@@ -4337,12 +4444,15 @@ func TestHTTPRegGroups(t *testing.T) {
 `)
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "PATCH / - update name",
-		URL:        "/",
-		Method:     "PATCH",
-		ReqBody:    `{"name":"hello"}`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "PATCH / - update name",
+		URL:     "/",
+		Method:  "PATCH",
+		ReqBody: `{"name":"hello"}`,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegGroups",
@@ -4361,12 +4471,15 @@ func TestHTTPRegGroups(t *testing.T) {
 `})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST / - empty",
-		URL:        "/",
-		Method:     "POST",
-		ReqBody:    "",
-		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Name:    "POST / - empty",
+		URL:     "/",
+		Method:  "POST",
+		ReqBody: "",
+		Code:    400,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/http.md#missing_body",
   "title": "For \"/\", the request is missing an HTTP body - try '{}'.",
@@ -4377,23 +4490,29 @@ func TestHTTPRegGroups(t *testing.T) {
 `})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST / - empty",
-		URL:        "/",
-		Method:     "POST",
-		ReqBody:    "{}",
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
-		ResBody:    `{}` + "\n",
+		Name:    "POST / - empty",
+		URL:     "/",
+		Method:  "POST",
+		ReqBody: "{}",
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: `{}` + "\n",
 	})
 
 	// Check epoch didn't change
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "GET /",
-		URL:        "/",
-		Method:     "GET",
-		ReqBody:    ``,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "GET /",
+		URL:     "/",
+		Method:  "GET",
+		ReqBody: ``,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegGroups",
@@ -4412,12 +4531,15 @@ func TestHTTPRegGroups(t *testing.T) {
 `})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST / - one grouptype/no groups",
-		URL:        "/",
-		Method:     "POST",
-		ReqBody:    `{"dirs":{}}`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "POST / - one grouptype/no groups",
+		URL:     "/",
+		Method:  "POST",
+		ReqBody: `{"dirs":{}}`,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "dirs": {}
 }
@@ -4426,12 +4548,15 @@ func TestHTTPRegGroups(t *testing.T) {
 
 	// Check epoch didn't change
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "GET /",
-		URL:        "/",
-		Method:     "GET",
-		ReqBody:    ``,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "GET /",
+		URL:     "/",
+		Method:  "GET",
+		ReqBody: ``,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegGroups",
@@ -4450,12 +4575,15 @@ func TestHTTPRegGroups(t *testing.T) {
 `})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST / - one grouptype/one group",
-		URL:        "/",
-		Method:     "POST",
-		ReqBody:    `{"dirs":{"d1":{}}}`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "POST / - one grouptype/one group",
+		URL:     "/",
+		Method:  "POST",
+		ReqBody: `{"dirs":{"d1":{}}}`,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "dirs": {
     "d1": {
@@ -4476,12 +4604,15 @@ func TestHTTPRegGroups(t *testing.T) {
 
 	// Epoch bumped
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "GET /",
-		URL:        "/",
-		Method:     "GET",
-		ReqBody:    ``,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "GET /",
+		URL:     "/",
+		Method:  "GET",
+		ReqBody: ``,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegGroups",
@@ -4500,12 +4631,15 @@ func TestHTTPRegGroups(t *testing.T) {
 `})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST / - one grouptype/two groups",
-		URL:        "/",
-		Method:     "POST",
-		ReqBody:    `{"dirs":{"d1":{},"d2":{}}}`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "POST / - one grouptype/two groups",
+		URL:     "/",
+		Method:  "POST",
+		ReqBody: `{"dirs":{"d1":{},"d2":{}}}`,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "dirs": {
     "d1": {
@@ -4537,12 +4671,15 @@ func TestHTTPRegGroups(t *testing.T) {
 
 	// Epoch bumped
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "GET /",
-		URL:        "/",
-		Method:     "GET",
-		ReqBody:    ``,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "GET /",
+		URL:     "/",
+		Method:  "GET",
+		ReqBody: ``,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegGroups",
@@ -4607,12 +4744,15 @@ func TestHTTPRegGroups(t *testing.T) {
 
 	// Epoch bumped
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "GET /",
-		URL:        "/",
-		Method:     "GET",
-		ReqBody:    ``,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "GET /",
+		URL:     "/",
+		Method:  "GET",
+		ReqBody: ``,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegGroups",
@@ -4631,12 +4771,15 @@ func TestHTTPRegGroups(t *testing.T) {
 `})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST / - two grouptypes/no groups",
-		URL:        "/",
-		Method:     "POST",
-		ReqBody:    `{"dirs":{}, "foos":{}}`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "POST / - two grouptypes/no groups",
+		URL:     "/",
+		Method:  "POST",
+		ReqBody: `{"dirs":{}, "foos":{}}`,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "dirs": {},
   "foos": {}
@@ -4646,12 +4789,15 @@ func TestHTTPRegGroups(t *testing.T) {
 
 	// Epoch unchanged
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "GET /",
-		URL:        "/",
-		Method:     "GET",
-		ReqBody:    ``,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "GET /",
+		URL:     "/",
+		Method:  "GET",
+		ReqBody: ``,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegGroups",
@@ -4670,12 +4816,15 @@ func TestHTTPRegGroups(t *testing.T) {
 `})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST / - two grouptypes/groups",
-		URL:        "/",
-		Method:     "POST",
-		ReqBody:    `{"dirs":{"d1":{}}, "foos":{"f1":{},"f2":{}}}`,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "POST / - two grouptypes/groups",
+		URL:     "/",
+		Method:  "POST",
+		ReqBody: `{"dirs":{"d1":{}}, "foos":{"f1":{},"f2":{}}}`,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "dirs": {
     "d1": {
@@ -4720,12 +4869,15 @@ func TestHTTPRegGroups(t *testing.T) {
 
 	// Epoch unchanged
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "GET /",
-		URL:        "/",
-		Method:     "GET",
-		ReqBody:    ``,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "GET /",
+		URL:     "/",
+		Method:  "GET",
+		ReqBody: ``,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegGroups",
@@ -4744,12 +4896,15 @@ func TestHTTPRegGroups(t *testing.T) {
 `})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST / - err",
-		URL:        "/",
-		Method:     "POST",
-		ReqBody:    `{"dirs":{"d1":{}}, "foos":{"f1":{},"f2":{"foo":"bar"}}}`,
-		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Name:    "POST / - err",
+		URL:     "/",
+		Method:  "POST",
+		ReqBody: `{"dirs":{"d1":{}}, "foos":{"f1":{},"f2":{"foo":"bar"}}}`,
+		Code:    400,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#unknown_attribute",
   "title": "An unknown attribute (foo) was specified for \"/foos/f2\".",
@@ -4764,12 +4919,15 @@ func TestHTTPRegGroups(t *testing.T) {
 	})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST / - err - bad type",
-		URL:        "/",
-		Method:     "POST",
-		ReqBody:    `{"name": "foo"}`,
-		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Name:    "POST / - err - bad type",
+		URL:     "/",
+		Method:  "POST",
+		ReqBody: `{"name": "foo"}`,
+		Code:    400,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#groups_only",
   "title": "Attribute \"name\" is invalid. Only Group types are allowed to be specified on this request: /.",
@@ -4784,12 +4942,15 @@ func TestHTTPRegGroups(t *testing.T) {
 	})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST / - err - bad group",
-		URL:        "/",
-		Method:     "POST",
-		ReqBody:    `{"name": { "foo":{} } }`,
-		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Name:    "POST / - err - bad group",
+		URL:     "/",
+		Method:  "POST",
+		ReqBody: `{"name": { "foo":{} } }`,
+		Code:    400,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#groups_only",
   "title": "Attribute \"name\" is invalid. Only Group types are allowed to be specified on this request: /.",
@@ -4804,12 +4965,15 @@ func TestHTTPRegGroups(t *testing.T) {
 	})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST / - err - bad group",
-		URL:        "/",
-		Method:     "POST",
-		ReqBody:    `{"dirs": { "d":"b" } }`,
-		Code:       400,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		Name:    "POST / - err - bad group",
+		URL:     "/",
+		Method:  "POST",
+		ReqBody: `{"dirs": { "d":"b" } }`,
+		Code:    400,
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#bad_request",
   "title": "Value of \"d\" must be a \"dir\".",
@@ -4825,12 +4989,15 @@ func TestHTTPRegGroups(t *testing.T) {
 
 	// Make sure nothing changed at the registry level
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "GET /",
-		URL:        "/",
-		Method:     "GET",
-		ReqBody:    ``,
-		Code:       200,
-		ResHeaders: []string{"Content-Type:application/json"},
+		Name:    "GET /",
+		URL:     "/",
+		Method:  "GET",
+		ReqBody: ``,
+		Code:    200,
+		ResHeaders: []string{
+			"Content-Type:application/json",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "specversion": "` + SPECVERSION + `",
   "registryid": "TestHTTPRegGroups",
@@ -4900,7 +5067,10 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 		ReqHeaders: []string{},
 		ReqBody:    "",
 		Code:       405,
-		ResHeaders: []string{"Content-Type:application/json; charset=utf-8"},
+		ResHeaders: []string{
+			"Content-Type:application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#action_not_supported",
   "title": "The specified action (PUT) is not supported for: /dirs/dir1/files.",
@@ -4991,6 +5161,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f1/versions/1",
 			"content-disposition: inline; filename=\"f1\"",
 			"Content-Length: 11",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `My cool doc`,
 	})
@@ -5023,6 +5194,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f1/versions/1",
 			"content-disposition: inline; filename=\"f1\"",
 			"Content-Length: 17",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `My cool doc - new`,
 	})
@@ -5053,6 +5225,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f1/versions/1",
 			"content-disposition: inline; filename=\"f1\"",
 			"Content-Length: 21",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `My cool doc - new one`,
 	})
@@ -5084,6 +5257,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f1/versions/1",
 			"content-disposition: inline; filename=\"f1\"",
 			"Content-Length: 20",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `My cool doc - new x2`,
 	})
@@ -5097,6 +5271,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 		Code:       400,
 		ResHeaders: []string{
 			"Content-Type: application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#mismatched_id",
@@ -5153,6 +5328,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f3/versions/1",
 			"content-disposition: inline; filename=\"f3\"",
 			"Content-Length: 11",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `My cool doc`,
 	})
@@ -5188,6 +5364,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f3/versions/1",
 			"content-disposition: inline; filename=\"f3\"",
 			"Content-Length: 16",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `My cool doc - v2`,
 	})
@@ -5223,6 +5400,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"Location: http://localhost:8181/dirs/dir1/files/f4",
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f4/versions/1",
 			"content-disposition: inline; filename=\"f4\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -5261,6 +5439,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"Location: http://example.com",
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f3/versions/1",
 			"content-disposition: inline; filename=\"f3\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -5322,6 +5501,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f3/versions/1",
 			"content-disposition: inline; filename=\"f3\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -5356,6 +5536,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f3/versions/1",
 			"content-disposition: inline; filename=\"f3\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "another body",
 	})
@@ -5391,6 +5572,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f3/versions/1",
 			"content-disposition: inline; filename=\"f3\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "another body",
 	})
@@ -5427,6 +5609,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f3/versions/1",
 			"content-disposition: inline; filename=\"f3\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "another body",
 	})
@@ -5461,6 +5644,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f3/versions/1",
 			"content-disposition: inline; filename=\"f3\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "another body",
 	})
@@ -5494,6 +5678,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f3/versions/1",
 			"content-disposition: inline; filename=\"f3\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "another body",
 	})
@@ -5535,6 +5720,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f3/versions/1",
 			"content-disposition: inline; filename=\"f3\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "another body",
 	})
@@ -5578,6 +5764,7 @@ func TestHTTPResourcesHeaders(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"Content-Location: http://localhost:8181/dirs/dir1/files/f3/versions/1",
 			"content-disposition: inline; filename=\"f3\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: string(body),
 	})
@@ -6181,6 +6368,7 @@ func TestHTTPCases(t *testing.T) {
 			"xRegistry-createdat: 2024-01-01T12:00:01Z",
 			"xRegistry-modifiedat: 2024-01-01T12:00:01Z",
 			"xRegistry-ancestorid: v1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -6206,6 +6394,7 @@ func TestHTTPCases(t *testing.T) {
 			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f1/meta",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
 			"xRegistry-versionscount: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -6824,6 +7013,7 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
 			"xRegistry-versionscount: 3",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1-proxy/versions/v3",
 			"content-disposition: inline; filename=\"f1-proxy\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "hello-Proxy\n",
 	})
@@ -6854,6 +7044,7 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
 			"xRegistry-modifiedat: 2024-01-01T12:00:01Z",
 			"xRegistry-ancestorid: v2",
 			"xRegistry-fileproxyurl: http://localhost:8282/EMPTY-Proxy",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "hello-Proxy\n",
 	})
@@ -6885,6 +7076,7 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
 			"xRegistry-ancestorid: v1",
 			"xRegistry-fileurl: http://localhost:8282/EMPTY-URL",
 			"Location: http://localhost:8282/EMPTY-URL",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -6920,6 +7112,7 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f2-url/versions",
 			"xRegistry-versionscount: 3",
 			"Location: http://localhost:8282/EMPTY-URL",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -6953,6 +7146,7 @@ func TestHTTPResourcesContentHeaders(t *testing.T) {
 			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f3-resource/meta",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f3-resource/versions",
 			"xRegistry-versionscount: 3",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "Hello world! v3",
 	})
@@ -7036,6 +7230,7 @@ func TestHTTPVersions(t *testing.T) {
 		HeaderMasks: []string{},
 		ResHeaders: []string{
 			"Location:http://localhost:8181/dirs/d1/files/f1-proxy$details",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `{
   "fileid": "f1-proxy",
@@ -7116,6 +7311,7 @@ func TestHTTPVersions(t *testing.T) {
 			"content-disposition: inline; filename=\"f1-proxy\"",
 			"Content-Length: 15",
 			"Content-Type: application/json",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "Hello world! v1",
 	})
@@ -7287,6 +7483,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-metaurl:http://localhost:8181/dirs/d1/files/f1-proxy/meta",
 			"xRegistry-versionsurl:http://localhost:8181/dirs/d1/files/f1-proxy/versions",
 			"xRegistry-versionscount:3",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `more data`,
 	})
@@ -7314,6 +7511,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-metaurl:http://localhost:8181/dirs/d1/files/f1-proxy/meta",
 			"xRegistry-versionsurl:http://localhost:8181/dirs/d1/files/f1-proxy/versions",
 			"xRegistry-versionscount:3",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `more data`,
 	})
@@ -7494,6 +7692,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f1-proxy/meta",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1-proxy/versions",
 			"xRegistry-versionscount: 3",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello
 `,
@@ -7524,6 +7723,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-createdat: 2024-01-01T12:00:01Z",
 			"xRegistry-modifiedat: 2024-01-01T12:00:01Z",
 			"xRegistry-ancestorid: v1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "Hello world - v1",
 	})
@@ -7554,6 +7754,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-modifiedat: 2024-01-01T12:00:01Z",
 			"xRegistry-ancestorid: v1",
 			"xRegistry-fileproxyurl: http://localhost:8282/EMPTY-Proxy",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "hello-Proxy\n",
 	})
@@ -7584,6 +7785,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-modifiedat: 2024-01-01T12:00:01Z",
 			"xRegistry-ancestorid: v2",
 			"xRegistry-fileurl:http://localhost:8282/EMPTY-URL",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -7951,6 +8153,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-versionscount: 3",
 			"Content-Location: http://localhost:8181/dirs/d1/files/ff1-proxy/versions/v3",
 			"content-disposition: inline; filename=\"ff1-proxy\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "hello-Proxy\n",
 	})
@@ -7975,6 +8178,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-modifiedat: 2024-01-01T12:00:01Z",
 			"xRegistry-ancestorid: v2",
 			"xRegistry-fileproxyurl: http://localhost:8282/EMPTY-Proxy",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "hello-Proxy\n",
 	})
@@ -8000,6 +8204,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-ancestorid: v1",
 			"xRegistry-fileurl: http://localhost:8282/EMPTY-URL",
 			"Location: http://localhost:8282/EMPTY-URL",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -8028,6 +8233,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/ff2-url/versions",
 			"xRegistry-versionscount: 3",
 			"Location: http://localhost:8282/EMPTY-URL",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "",
 	})
@@ -8054,6 +8260,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/ff3-resource/meta",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/ff3-resource/versions",
 			"xRegistry-versionscount: 3",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "In resource ff3-resource",
 	})
@@ -8086,6 +8293,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-createdat: 2024-01-01T12:00:01Z",
 			"xRegistry-modifiedat: 2024-01-01T12:00:01Z",
 			"xRegistry-ancestorid: v1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "Hello world - v1",
 	})
@@ -8118,6 +8326,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-createdat: 2024-01-01T12:00:01Z",
 			"xRegistry-modifiedat: 2024-01-01T12:00:01Z",
 			"xRegistry-ancestorid: v1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "Hello world - v2",
 	})
@@ -8180,6 +8389,7 @@ func TestHTTPVersions(t *testing.T) {
 			"xRegistry-metaurl:http://localhost:8181/dirs/d1/files/f5/meta",
 			"xRegistry-versionsurl:http://localhost:8181/dirs/d1/files/f5/versions",
 			"xRegistry-versionscount:2",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "Hello world - v2",
 	})
@@ -10625,6 +10835,7 @@ func TestHTTPNonStrings(t *testing.T) {
 			"Content-Disposition: inline; filename=\"f1\"",
 			"Content-Length:5",
 			"Location:http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-txid: xxx",
 		},
 	})
 
@@ -10806,6 +11017,7 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f1/meta",
 			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
 			"xRegistry-versionscount: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -10833,6 +11045,7 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-createdat: 2024-01-01T12:00:01Z",
 			"xRegistry-modifiedat: 2024-01-01T12:00:01Z",
 			"xRegistry-ancestorid: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -10859,6 +11072,7 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-createdat: 2024-01-01T12:00:01Z",
 			"xRegistry-modifiedat: 2024-01-01T12:00:02Z",
 			"xRegistry-ancestorid: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -10885,6 +11099,7 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-createdat: 2024-01-01T12:00:01Z",
 			"xRegistry-modifiedat: 2024-01-01T12:00:02Z",
 			"xRegistry-ancestorid: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -11055,6 +11270,7 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-createdat: 2024-01-01T12:00:01Z",
 			"xRegistry-modifiedat: 2024-01-01T12:00:02Z",
 			"xRegistry-ancestorid: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -11081,6 +11297,7 @@ func TestHTTPDefault(t *testing.T) {
 			"xRegistry-createdat: 2024-01-01T12:00:01Z",
 			"xRegistry-modifiedat: 2024-01-01T12:00:02Z",
 			"xRegistry-ancestorid: 1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `hello`,
 	})
@@ -11287,6 +11504,7 @@ func TestHTTPDefault(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/newone",
 			"Content-Disposition: inline; filename=\"f1\"",
 			"Location: http://localhost:8181/dirs/d1/files/f1/versions/newone",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `pick me`,
 	})
@@ -11316,6 +11534,7 @@ func TestHTTPDefault(t *testing.T) {
 			"Content-Length: 9",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/bogus",
 			"Content-Disposition: inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `some text`,
 	})
@@ -11343,7 +11562,10 @@ func TestHTTPDefault(t *testing.T) {
 		Method:     "POST",
 		ReqHeaders: []string{`xRegistry-versionid: bogus`},
 		Code:       404,
-		ResHeaders: []string{"Content-Type: application/json; charset=utf-8"},
+		ResHeaders: []string{
+			"Content-Type: application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#not_found",
   "title": "The targeted entity (/badgroup) cannot be found.",
@@ -11362,7 +11584,10 @@ func TestHTTPDefault(t *testing.T) {
 		ReqHeaders: []string{`xRegistry-versionid: bogus`},
 		ReqBody:    "{}",
 		Code:       400,
-		ResHeaders: []string{"Content-Type: application/json; charset=utf-8"},
+		ResHeaders: []string{
+			"Content-Type: application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/http.md#extra_xregistry_header",
   "title": "For \"/dirs/d1/files/f1$details\", xRegistry HTTP header \"xregistry-versionid\" is not allowed on this request: including \"xRegistry\" HTTP headers when \"$details\" is used is not allowed.",
@@ -11383,7 +11608,10 @@ func TestHTTPDefault(t *testing.T) {
 		Method:     "POST",
 		ReqHeaders: []string{`xRegistry-versionid: bogus`},
 		Code:       400,
-		ResHeaders: []string{"Content-Type: application/json; charset=utf-8"},
+		ResHeaders: []string{
+			"Content-Type: application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#unknown_id",
   "title": "While processing \"/dirs/dx/files/f11/meta\", the \"version\" with a \"versionid\" value of \"6\" cannot be found.",
@@ -11404,7 +11632,10 @@ func TestHTTPDefault(t *testing.T) {
 		Method:     "POST",
 		ReqHeaders: []string{`xRegistry-versionid: bogus`},
 		Code:       404,
-		ResHeaders: []string{"Content-Type: application/json; charset=utf-8"},
+		ResHeaders: []string{
+			"Content-Type: application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#not_found",
   "title": "The targeted entity (/dirs/d1/badfiles) cannot be found.",
@@ -11423,7 +11654,10 @@ func TestHTTPDefault(t *testing.T) {
 		ReqHeaders: []string{`xRegistry-versionid: bogus`},
 		ReqBody:    "{}",
 		Code:       400,
-		ResHeaders: []string{"Content-Type: application/json; charset=utf-8"},
+		ResHeaders: []string{
+			"Content-Type: application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/http.md#extra_xregistry_header",
   "title": "For \"/dirs/d1/files/f1$details\", xRegistry HTTP header \"xregistry-versionid\" is not allowed on this request: including \"xRegistry\" HTTP headers when \"$details\" is used is not allowed.",
@@ -11439,12 +11673,15 @@ func TestHTTPDefault(t *testing.T) {
 	})
 
 	XCheckHTTP(t, reg, &HTTPTest{
-		Name:       "POST setdefault bad version",
-		URL:        "/dirs/d1/files/f1$details?setdefaultversionid=6",
-		Method:     "POST",
-		ReqBody:    "{}",
-		Code:       400,
-		ResHeaders: []string{"Content-Type: application/json; charset=utf-8"},
+		Name:    "POST setdefault bad version",
+		URL:     "/dirs/d1/files/f1$details?setdefaultversionid=6",
+		Method:  "POST",
+		ReqBody: "{}",
+		Code:    400,
+		ResHeaders: []string{
+			"Content-Type: application/json; charset=utf-8",
+			"xRegistry-txid: xxx",
+		},
 		ResBody: `{
   "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#unknown_id",
   "title": "While processing \"/dirs/d1/files/f1\", the \"version\" with a \"versionid\" value of \"6\" cannot be found.",
@@ -13475,6 +13712,7 @@ func TestHTTPRequiredFields(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/d1/files/f2/versions/1",
 			"Content-Disposition: inline; filename=\"f2\"",
 			"Location: http://localhost:8181/dirs/d1/files/f2",
+			"xRegistry-txid: xxx",
 		},
 	})
 
@@ -13824,6 +14062,7 @@ func TestHTTPResourceAttrs(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"content-disposition: inline; filename=\"f1\"",
 			"Content-Length: 11",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `My cool doc`})
 
@@ -13873,6 +14112,7 @@ func TestHTTPResourceAttrs(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"content-disposition: inline; filename=\"f1\"",
 			"Content-Length: 11",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: `My cool doc`})
 

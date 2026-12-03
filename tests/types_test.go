@@ -1978,6 +1978,7 @@ func TestTypesBinary(t *testing.T) {
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"Content-Disposition: inline; filename=\"f1\"",
 			"Location: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "hello doc",
 	})
@@ -2005,6 +2006,7 @@ func TestTypesBinary(t *testing.T) {
 			"xRegistry-versionscount: 1",
 			"Content-Location: http://localhost:8181/dirs/d1/files/f1/versions/1",
 			"Content-Disposition: inline; filename=\"f1\"",
+			"xRegistry-txid: xxx",
 		},
 		ResBody: "hello doc",
 	})

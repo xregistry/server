@@ -589,6 +589,15 @@ func XCheckHTTP(t *testing.T, reg *registry.Registry, test *HTTPTest, flags ...s
 			t.FailNow()
 		}
 
+		if name == "xregistry-txid" {
+			if !regexp.MustCompile(`^[0-9a-f]{16}$`).MatchString(resValue) {
+				t.Fatalf("%sBad %s header: %q", test.Name, HEADER_TXID, resValue)
+			}
+			if value == "xxx" {
+				resValue = "xxx"
+			}
+		}
+
 		// Mask timestamps
 		if strings.HasSuffix(name, "at") {
 			value = TSre.ReplaceAllStringFunc(value, testReplaceFunc)
@@ -791,6 +800,8 @@ type CLIResult struct {
 }
 
 // use code of -1 for any non-zero exit code
+var txidRE = regexp.MustCompile(`(?i)(xregistry-txid: ?)[0-9a-f]{16}`)
+
 func XCLI(t *testing.T, line string, in, Eout, Eerr string, code int, flags ...string) *CLIResult {
 	t.Helper()
 
@@ -847,8 +858,12 @@ func XCLI(t *testing.T, line string, in, Eout, Eerr string, code int, flags ...s
 		}
 	}
 
-	XEqual(t, "Stdout:", cliRes.Stdout, Eout, flags...)
-	XEqual(t, "Stderr:", cliRes.Stderr, Eerr, flags...)
+	// The txid is random, so mask its value (like we do for timestamps)
+	gotStdout := txidRE.ReplaceAllString(cliRes.Stdout, "${1}xxx")
+	gotStderr := txidRE.ReplaceAllString(cliRes.Stderr, "${1}xxx")
+
+	XEqual(t, "Stdout:", gotStdout, Eout, flags...)
+	XEqual(t, "Stderr:", gotStderr, Eerr, flags...)
 
 	return cliRes
 }
