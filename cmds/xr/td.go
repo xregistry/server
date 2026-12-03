@@ -583,7 +583,7 @@ func (td *TD) NoErrorStop(errAny any, args ...any) {
 func (td *TD) ObjPropMustEqual(obj map[string]any, prop string, exp any) {
 	pp, err := PropPathFromUI(prop)
 	if err != nil {
-		td.FailNow("Error in test prep: %s(%s)", prop, err)
+		Panicf("Error in test prep: %s(%s)", prop, err)
 	}
 	res, _, err := ObjectGetProp(obj, pp)
 	td.NoError(err, "Error getting prop(%s): %s", pp.UI(), err)
@@ -603,7 +603,7 @@ func (td *TD) ObjPropMustEqual(obj map[string]any, prop string, exp any) {
 func (td *TD) ObjPropMustNotEqual(obj map[string]any, prop string, exp any) {
 	pp, err := PropPathFromUI(prop)
 	if err != nil {
-		td.FailNow("Error in test prep: %s(%s)", prop, err)
+		Panicf("Error in test prep: %s(%s)", prop, err)
 	}
 	res, _, err := ObjectGetProp(obj, pp)
 	td.NoError(err, "Error getting prop(%s): %s", pp.UI(), err)
@@ -626,7 +626,7 @@ func (td *TD) ObjPropMustNotEqual(obj map[string]any, prop string, exp any) {
 func (td *TD) ObjPropMustExist(obj map[string]any, prop string) {
 	pp, err := PropPathFromUI(prop)
 	if err != nil {
-		td.FailNow("Error in test prep: %s(%s)", prop, err)
+		Panicf("Error in test prep: %s(%s)", prop, err)
 	}
 	res, _, err := ObjectGetProp(obj, pp)
 	td.NoError(err, "Error getting prop(%s): %s", pp.UI(), err)
@@ -640,7 +640,7 @@ func (td *TD) ObjPropMustExist(obj map[string]any, prop string) {
 func (td *TD) ObjPropMustNotExist(obj map[string]any, prop string) {
 	pp, err := PropPathFromUI(prop)
 	if err != nil {
-		td.FailNow("Error in test prep: %s(%s)", prop, err)
+		Panicf("Error in test prep: %s(%s)", prop, err)
 	}
 	res, _, err := ObjectGetProp(obj, pp)
 	td.NoError(err, "Error getting prop(%s): %s", pp.UI(), err)
@@ -656,7 +656,7 @@ var RFC3339re = regexp.MustCompile("^" + REG_RFC3339 + "$")
 func (td *TD) ObjPropMustBeTimestamp(obj map[string]any, prop string) {
 	pp, err := PropPathFromUI(prop)
 	if err != nil {
-		td.FailNow("Error in test prep: %s(%s)", prop, err)
+		Panicf("Error in test prep: %s(%s)", prop, err)
 	}
 	res, _, err := ObjectGetProp(obj, pp)
 	td.NoError(err, "Error getting prop(%s): %s", pp.UI(), err)
@@ -671,7 +671,7 @@ func (td *TD) ObjPropMustBeTimestamp(obj map[string]any, prop string) {
 func (td *TD) ObjPropMustBeLargerInt(obj map[string]any, prop string, val int) {
 	pp, err := PropPathFromUI(prop)
 	if err != nil {
-		td.FailNow("Error in test prep: %s(%s)", prop, err)
+		Panicf("Error in test prep: %s(%s)", prop, err)
 	}
 	res, _, err := ObjectGetProp(obj, pp)
 	td.NoError(err, "Error getting prop(%s): %s", pp.UI(), err)
@@ -700,7 +700,7 @@ func (td *TD) ObjPropMustBeLargerInt(obj map[string]any, prop string, val int) {
 func (td *TD) ObjPropMustBeGreaterEqualInt(obj map[string]any, prop string, val int) {
 	pp, err := PropPathFromUI(prop)
 	if err != nil {
-		td.FailNow("Error in test prep: %s(%s)", prop, err)
+		Panicf("Error in test prep: %s(%s)", prop, err)
 	}
 	res, _, err := ObjectGetProp(obj, pp)
 	td.NoError(err, "Error getting prop(%s): %s", pp.UI(), err)
