@@ -2,9 +2,13 @@
 
 The xRegistry executables are available as:
 - **Container images**: [`https://github.com/orgs/xregistry/packages`](https://github.com/orgs/xregistry/packages)
-  - `xrserver` is the xRegistry API server, an external MySQL database will
-    need to be configured.
-  - `xrserver-all` is the xRegistry API server & an embedded MySQL database.
+  - `xrserver` is the xRegistry API server configured to use MySQL.
+    - MySQL will need to be set-up manually. By default, the server looks
+      for MySQL at `localhost:3306`.
+    - Use `--backend=memory`, or environment varable `XR_BACKEND=memory`, to
+      use an in-memory backend. Good for quick demos/scripts.
+  - `xrserver-mysql` is the xRegistry API server & an embedded MySQL database
+    pre-configured.
   - `xr` is the xRegistry CLI tool. `xr` is also in the above images as well.
 - **Standalone executables**: [GitHub 'dev' Release](https://github.com/xregistry/server/releases/tag/dev)
   - `xrserver` is the xRegistry API server, an external MySQL database will
@@ -16,7 +20,7 @@ The xRegistry executables are available as:
 Fastest path:
 
 ```
-$ docker run -ti -p 8080:8080 ghcr.io/xregistry/xrserver-all -vv --samples
+$ docker run -ti -p 8080:8080 ghcr.io/xregistry/xrserver-mysql -vv --samples
 ```
 
 This will start the xRegistry server, along with a MySQL DB, and load some

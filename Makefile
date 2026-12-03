@@ -247,6 +247,11 @@ endif
 	    docker build -f misc/Dockerfile-mysql \
 		--build-arg GIT_COMMIT=$(GIT_COMMIT) -t $(XRSERVER_IMAGE)-mysql \
 		--no-cache .
+	@misc/errOutput -"docker build -f misc/Dockerfile-memory \
+		-t $(XRSERVER_IMAGE)-memory --no-cache ." \
+	    docker build -f misc/Dockerfile-memory \
+		--build-arg GIT_COMMIT=$(GIT_COMMIT) -t $(XRSERVER_IMAGE)-memory \
+		--no-cache .
 	@rm -rf .spec
 	@touch .images
 
@@ -258,6 +263,8 @@ testimages: .testimages
 	@misc/errOutput docker run --network host $(XR_IMAGE)
 	@misc/errOutput docker run --network host \
 		$(XRSERVER_IMAGE) --backend=memory --samples --verify
+	@misc/errOutput docker run --network host \
+		$(XRSERVER_IMAGE)-memory --samples --verify
 	@misc/errOutput docker run --network host \
 		$(XRSERVER_IMAGE) run -v --recreatedb --samples --verify
 	@misc/errOutput docker run --network host \
@@ -271,13 +278,16 @@ push: .push
 	docker tag $(XR_IMAGE) $(XR_IMAGE):$(TAG)
 	docker tag $(XRSERVER_IMAGE) $(XRSERVER_IMAGE):$(TAG)
 	docker tag $(XRSERVER_IMAGE)-mysql $(XRSERVER_IMAGE)-mysql:$(TAG)
+	docker tag $(XRSERVER_IMAGE)-memory $(XRSERVER_IMAGE)-memory:$(TAG)
 	docker push -q $(XR_IMAGE):$(TAG)
 	docker push -q $(XRSERVER_IMAGE):$(TAG)
 	docker push -q $(XRSERVER_IMAGE)-mysql:$(TAG)
+	docker push -q $(XRSERVER_IMAGE)-memory:$(TAG)
 	@echo "Now push 'latest' - not sure we actually need to do this"
 	docker push -q $(XR_IMAGE)
 	docker push -q $(XRSERVER_IMAGE)
 	docker push -q $(XRSERVER_IMAGE)-mysql
+	docker push -q $(XRSERVER_IMAGE)-memory
 	@touch .push
 
 start: mysql cmds waitformysql
@@ -291,7 +301,7 @@ notest run local: mysql cmds waitformysql
 	./xrserver -vv --rootapp=xreg --recreatedb --samples --ui-dir registry/http/ui $(VERIFY)
 
 docker-mysql: images
-	docker run -ti -p 8080:8080 $(XRSERVER_IMAGE)-mysql -vv --recreatedb --samples
+	docker run -ti -p 8080:8080 $(XRSERVER_IMAGE)-mysql -vv --samples
 
 large:
 	# Run the xrserver with a ton of data
