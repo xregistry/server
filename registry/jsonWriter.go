@@ -199,9 +199,10 @@ func (jw *JsonWriter) WriteCollectionHeader(extra string) (string, *XRError) {
 		jw.Printf("%s\n%s\"%surl\": %q,\n", extra, jw.Indent, myPlural,
 			baseURL+filterString)
 		jw.Printf("%s\"%scount\": %d", jw.Indent, myPlural, count)
+		extra = ","
 	}
 
-	return ",", nil
+	return extra, nil
 }
 
 // WriteCollection writes out the "{ ...entities... }" body of a
@@ -718,8 +719,8 @@ func (jw *JsonWriter) WriteEmptyCollection(hasXref bool, extra string, eType int
 			collName, baseURL, path, collName, filterString)
 
 		jw.Printf("%s\"%scount\": 0", jw.Indent, collName)
+		extra = ","
 	}
-	extra = ","
 
 	return extra
 }

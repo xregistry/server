@@ -661,8 +661,7 @@ func HTTPGETContent(info *registry.RequestInfo) *XRError {
 
 	selfAny := registry.SpecProps["self"].Internals.GetFn(entity)
 	if self, ok := selfAny.(string); ok {
-		httpWriter.SetHeader(XREGISTER_HTTP_HEADER_PREFIX+"detailsurl",
-			EncodeHeaderValue(self+"$details"))
+		httpWriter.SetXRHeader("detailsurl", self+"$details")
 	}
 
 	if info.VersionUID == "" {
@@ -967,7 +966,8 @@ func SerializeQuery(info *registry.RequestInfo, resXIDs map[string][]string,
 			bareFunc := func(e *registry.Entity, key string, val any,
 				attr *registry.Attribute) *XRError {
 
-				if IsNil(val) || !attr.ShouldBareHide() {
+				if key[0] == '#' || key[0] == '$' || IsNil(val) ||
+					!attr.ShouldBareHide() {
 					return nil
 				}
 
@@ -975,8 +975,7 @@ func SerializeQuery(info *registry.RequestInfo, resXIDs map[string][]string,
 					return nil
 				}
 
-				httpWriter.SetHeader(XREGISTER_HTTP_HEADER_PREFIX+key,
-					fmt.Sprintf("%v", val))
+				httpWriter.SetXRHeader(key, fmt.Sprintf("%v", val))
 
 				return nil
 			}
@@ -988,7 +987,8 @@ func SerializeQuery(info *registry.RequestInfo, resXIDs map[string][]string,
 
 			for _, coll := range jw.Entity.GetCollections() {
 				key := coll[0] + "url"
-				path := info.BaseURL + jw.Entity.XID[1:] + "/" + coll[0]
+				path := info.BaseURL + strings.TrimSuffix(jw.Entity.XID, "/") +
+					"/" + coll[0]
 
 				if info.DoDocView() {
 					if info.ShouldInline(jw.Entity.Abstract) {
@@ -998,7 +998,7 @@ func SerializeQuery(info *registry.RequestInfo, resXIDs map[string][]string,
 
 				path = JSONPointerEscape(path)
 
-				httpWriter.SetHeader(XREGISTER_HTTP_HEADER_PREFIX+key, path)
+				httpWriter.SetXRHeader(key, path)
 			}
 		}
 
@@ -2892,7 +2892,8 @@ func (hw *HttpWriter) Write(b []byte) (int, error) {
 		methods := hw.GetAllowedMethods()
 		methodsStr := strings.Join(methods, ", ")
 		hw.AddHeader("Access-Control-Allow-Methods", methodsStr)
-		hw.AddHeader("Access-Control-Expose-Headers", "Link")
+		// "*" lets browser clients (e.g. the UI) see all of the response headers
+		hw.AddHeader("Access-Control-Expose-Headers", "*, Link")
 
 		// Reflect whatever headers the browser's preflight asked for
 		// (e.g. Content-Type) so cross-origin PUT/PATCH/POST/DELETE
@@ -2944,6 +2945,11 @@ func (hw *HttpWriter) SetHeader(name, value string) {
 	// stacks[name] = GetStackAsString()
 
 	hw.Info.OriginalResponse.Header()[name] = []string{value}
+}
+
+// SetXRHeader sets the "xRegistry-<key>" header with a properly encoded value
+func (hw *HttpWriter) SetXRHeader(key, value string) {
+	hw.SetHeader(XREGISTER_HTTP_HEADER_PREFIX+key, EncodeHeaderValue(value))
 }
 
 func (hw *HttpWriter) AddHeader(name, value string) {

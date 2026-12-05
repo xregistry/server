@@ -1088,6 +1088,31 @@ body[data-json-wrap="1"] #json-output {
   outline-offset: 1px;
 }
 
+/* "Headers" panel (see buildJsonHeadersPanelHtml() in app.js) — hidden
+   unless body[data-json-headers="1"]. Sticks to the bottom of #main-view
+   (the real scroll container, see #json-output above) with its own
+   scrolling, so it stays visible however tall the JSON above it is. */
+#json-headers { display: none; }
+body[data-json-headers="1"] #json-headers {
+  display: block;
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  max-height: 35%;
+  overflow: auto;
+  background: #fff;
+  border-top: 2px solid #c8d0dc;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.json-hdrs-title { font-weight: bold; color: #444; margin-bottom: 2px; }
+.json-hdrs-status, .json-hdrs-none { font-family: monospace; color: #666; margin-bottom: 4px; word-break: break-all; }
+.json-hdrs-table { border-collapse: collapse; font-family: monospace; }
+.json-hdrs-table td { padding: 1px 12px 1px 0; vertical-align: top; word-break: break-all; }
+.json-hdrs-table td:first-child { color: #900; white-space: nowrap; }
+.json-hdr-xr td:first-child { font-weight: bold; }
+.json-hdr-xr td:last-child { color: #2060a0; }
+
 .json-key { color: #900; }
 .json-str { color: #090; }
 .json-url { color: #2060a0; text-decoration: underline; text-decoration-style: dotted; cursor: pointer; }

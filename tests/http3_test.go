@@ -7777,3 +7777,326 @@ func TestHTTPTxIDHeader(t *testing.T) {
 	check("GET", "/dirs/d1/files/f1/meta/x", 404, true)        // meta
 	check("GET", "/dirs/d1/files/f1/versions/nope", 404, true) // version
 }
+
+func TestHTTPBare(t *testing.T) {
+	reg := NewRegistry("TestHTTPBare")
+	defer PassDeleteReg(t, reg)
+
+	XHTTP(t, reg, "PUT", "/modelsource", `{
+  "attributes": { "*": { "type": "any" } },
+  "groups": {
+    "dirs": {
+      "singular": "dir",
+      "attributes": { "*": { "type": "any" } },
+      "resources": {
+        "files": {
+          "singular": "file",
+          "attributes": { "*": { "type": "any" } }
+        }
+      }
+    }
+  }
+}`, 200, "*")
+	XHTTP(t, reg, "PUT", "/", `{
+  "name": "my reg", "myext": "reg ext"
+}`, 200, "*")
+	XHTTP(t, reg, "PUT", "/dirs/d1", `{
+  "name": "my dir", "myext": 5
+}`, 201, "*")
+	XHTTP(t, reg, "PUT", "/dirs/d1/files/f1$details", `{
+  "name": "my file", "description": "desc", "labels": {"k": "v"},
+  "contenttype": "text/plain", "myext": "héllo", "file": "hi"
+}`, 201, "*")
+	XHTTP(t, reg, "PUT", "/dirs/d1/files/x1/meta",
+		`{"xref":"/dirs/d1/files/f1"}`, 201, "*")
+
+	// Check the xRegistry-* headers (name -> value) of a response. Names
+	// not in "want" must not appear (other than txid), and masked values
+	// (timestamps) are only checked for presence.
+	checkHeaders := func(res *HTTPResult, want map[string]string) {
+		t.Helper()
+		got := map[string]string{}
+		for k, v := range res.Header {
+			k = strings.ToLower(k)
+			if strings.HasPrefix(k, "xregistry-") && k != "xregistry-txid" {
+				got[k[len("xregistry-"):]] = v[0]
+			}
+		}
+		for k, v := range want {
+			if v == "*" {
+				XCheck(t, got[k] != "", "Missing header %q: %v", k, got)
+				delete(got, k)
+				continue
+			}
+			XEqual(t, "header "+k, got[k], v)
+			delete(got, k)
+		}
+		XCheck(t, len(got) == 0, "Unexpected headers: %v", got)
+	}
+
+	// Registry
+	res := XHTTP(t, reg, "GET", "/?bare", "", 200, `{
+  "name": "my reg",
+  "myext": "reg ext"
+}
+`)
+	checkHeaders(res, map[string]string{
+		"specversion": "1.0-rc4", "registryid": "TestHTTPBare",
+		"self": "http://localhost:8181/", "xid": "/", "epoch": "*",
+		"createdat": "*", "modifiedat": "*",
+		"dirsurl": "http://localhost:8181/dirs",
+	})
+
+	// Group collection - no headers
+	res = XHTTP(t, reg, "GET", "/dirs?bare", "", 200, `{
+  "d1": {
+    "name": "my dir",
+    "myext": 5
+  }
+}
+`)
+	checkHeaders(res, map[string]string{})
+
+	// Group
+	res = XHTTP(t, reg, "GET", "/dirs/d1?bare", "", 200, `{
+  "name": "my dir",
+  "myext": 5
+}
+`)
+	checkHeaders(res, map[string]string{
+		"dirid": "d1", "self": "http://localhost:8181/dirs/d1",
+		"xid": "/dirs/d1", "epoch": "*", "createdat": "*", "modifiedat": "*",
+		"filesurl": "http://localhost:8181/dirs/d1/files",
+	})
+
+	// Resource collection and Version collection - no headers
+	file := `{
+    "name": "my file",
+    "description": "desc",
+    "labels": {
+      "k": "v"
+    },
+    "contenttype": "text/plain",
+    "myext": "héllo"
+  }`
+	res = XHTTP(t, reg, "GET", "/dirs/d1/files?bare", "", 200,
+		"{\n  \"f1\": "+file+",\n  \"x1\": "+file+"\n}\n")
+	checkHeaders(res, map[string]string{})
+	res = XHTTP(t, reg, "GET", "/dirs/d1/files/f1/versions?bare", "", 200,
+		"{\n  \"1\": "+file+"\n}\n")
+	checkHeaders(res, map[string]string{})
+
+	// Resource$details
+	res = XHTTP(t, reg, "GET", "/dirs/d1/files/f1$details?bare", "", 200,
+		strings.ReplaceAll(file, "\n  ", "\n")+"\n")
+	checkHeaders(res, map[string]string{
+		"fileid": "f1", "versionid": "1", "isdefault": "true",
+		"ancestorid": "1", "self": "http://localhost:8181/dirs/d1/files/f1$details",
+		"xid": "/dirs/d1/files/f1", "epoch": "*", "createdat": "*",
+		"modifiedat":  "*",
+		"metaurl":     "http://localhost:8181/dirs/d1/files/f1/meta",
+		"versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
+		"documenturl": "http://localhost:8181/dirs/d1/files/f1",
+	})
+
+	// Version$details
+	res = XHTTP(t, reg, "GET", "/dirs/d1/files/f1/versions/1$details?bare",
+		"", 200, strings.ReplaceAll(file, "\n  ", "\n")+"\n")
+	checkHeaders(res, map[string]string{
+		"fileid": "f1", "versionid": "1", "isdefault": "true",
+		"ancestorid": "1",
+		"self":       "http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+		"xid":        "/dirs/d1/files/f1/versions/1", "epoch": "*",
+		"createdat": "*", "modifiedat": "*",
+		"documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/1",
+	})
+
+	// Meta - nothing client-owned, so empty body
+	res = XHTTP(t, reg, "GET", "/dirs/d1/files/f1/meta?bare", "", 200, "{\n}\n")
+	checkHeaders(res, map[string]string{
+		"fileid": "f1", "self": "http://localhost:8181/dirs/d1/files/f1/meta",
+		"xid": "/dirs/d1/files/f1/meta", "epoch": "*", "createdat": "*",
+		"modifiedat": "*", "readonly": "false", "defaultversionid": "1",
+		"defaultversionsticky": "false",
+		"defaultversionurl":    "http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+	})
+
+	// Meta of an xref'd Resource - xref is pruned, but it's a header
+	res = XHTTP(t, reg, "GET", "/dirs/d1/files/x1/meta?bare", "", 200, "{\n}\n")
+	checkHeaders(res, map[string]string{
+		"fileid": "x1", "self": "http://localhost:8181/dirs/d1/files/x1/meta",
+		"xid": "/dirs/d1/files/x1/meta", "epoch": "*", "createdat": "*",
+		"modifiedat": "*", "readonly": "false", "defaultversionid": "1",
+		"defaultversionsticky": "false", "xref": "/dirs/d1/files/f1",
+		"defaultversionurl": "http://localhost:8181/dirs/d1/files/x1/versions/1$details",
+	})
+
+	// Resource with a doc - body is the doc, headers are the normal ones
+	res = XHTTP(t, reg, "GET", "/dirs/d1/files/f1?bare", "", 200, "hi")
+	XEqual(t, "name", res.Header.Get("xRegistry-name"), "my file")
+	XEqual(t, "epoch", res.Header.Get("xRegistry-epoch"), "1")
+
+	// Inline - collections appear (but no url/count) and are pruned, but
+	// only the top-most entity has headers
+	res = XHTTP(t, reg, "GET", "/dirs/d1?bare&inline=files.meta", "", 200, `{
+  "name": "my dir",
+  "myext": 5,
+
+  "files": {
+    "f1": {
+      "name": "my file",
+      "description": "desc",
+      "labels": {
+        "k": "v"
+      },
+      "contenttype": "text/plain",
+      "myext": "héllo",
+      "meta": {
+      }
+    },
+    "x1": {
+      "name": "my file",
+      "description": "desc",
+      "labels": {
+        "k": "v"
+      },
+      "contenttype": "text/plain",
+      "myext": "héllo",
+      "meta": {
+      }
+    }
+  }
+}
+`)
+	checkHeaders(res, map[string]string{
+		"dirid": "d1", "self": "http://localhost:8181/dirs/d1",
+		"xid": "/dirs/d1", "epoch": "*", "createdat": "*", "modifiedat": "*",
+		"filesurl": "http://localhost:8181/dirs/d1/files",
+	})
+
+	// Without inline of the collection, it's omitted, and the url header
+	// is still present for the root
+	res = XHTTP(t, reg, "GET", "/?bare&inline=dirs", "", 200, "*")
+	XEqual(t, "dirsurl", res.Header.Get("xRegistry-dirsurl"),
+		"http://localhost:8181/dirs")
+	XCheck(t, !strings.Contains(res.body, "dirsurl") &&
+		!strings.Contains(res.body, "dirscount"), "url/count in: %s", res.body)
+
+	// ?doc reduces the set of attributes - and hence headers - and turns
+	// some URLs into relative ones (only when what they point to is inlined)
+	res = XHTTP(t, reg, "GET", "/?doc&bare", "", 200, `{
+  "name": "my reg",
+  "myext": "reg ext"
+}
+`)
+	checkHeaders(res, map[string]string{
+		"specversion": "1.0-rc4", "registryid": "TestHTTPBare",
+		"self": "#", "xid": "/", "epoch": "*", "createdat": "*",
+		"modifiedat": "*", "dirsurl": "http://localhost:8181/dirs",
+	})
+
+	res = XHTTP(t, reg, "GET", "/dirs/d1?doc&bare&inline=files", "", 200, `{
+  "name": "my dir",
+  "myext": 5,
+
+  "files": {
+    "f1": {
+    },
+    "x1": {
+    }
+  }
+}
+`)
+	checkHeaders(res, map[string]string{
+		"dirid": "d1", "self": "#", "xid": "/dirs/d1", "epoch": "*",
+		"createdat": "*", "modifiedat": "*", "filesurl": "#/files",
+	})
+
+	// Default Version attributes are not on the Resource (nor are headers)
+	res = XHTTP(t, reg, "GET", "/dirs/d1/files/f1?doc&bare", "", 200, "{\n}\n")
+	checkHeaders(res, map[string]string{
+		"fileid": "f1", "self": "#", "xid": "/dirs/d1/files/f1",
+		"metaurl":     "http://localhost:8181/dirs/d1/files/f1/meta",
+		"versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
+	})
+
+	res = XHTTP(t, reg, "GET",
+		"/dirs/d1/files/f1?doc&bare&inline=meta,versions", "", 200, `{
+  "meta": {
+  },
+  "versions": {
+    "1": {
+      "name": "my file",
+      "description": "desc",
+      "labels": {
+        "k": "v"
+      },
+      "contenttype": "text/plain",
+      "myext": "héllo"
+    }
+  }
+}
+`)
+	checkHeaders(res, map[string]string{
+		"fileid": "f1", "self": "#", "xid": "/dirs/d1/files/f1",
+		"metaurl": "#/meta", "versionsurl": "#/versions",
+	})
+
+	// No documenturl, but versionid etc. are there
+	res = XHTTP(t, reg, "GET", "/dirs/d1/files/f1/versions/1?doc&bare", "",
+		200, strings.ReplaceAll(file, "\n  ", "\n")+"\n")
+	checkHeaders(res, map[string]string{
+		"fileid": "f1", "versionid": "1", "isdefault": "true",
+		"ancestorid": "1", "self": "#",
+		"xid": "/dirs/d1/files/f1/versions/1", "epoch": "*",
+		"createdat": "*", "modifiedat": "*",
+	})
+
+	// defaultversionurl is absolute since the Version isn't in the response
+	res = XHTTP(t, reg, "GET", "/dirs/d1/files/f1/meta?doc&bare", "", 200,
+		"{\n}\n")
+	checkHeaders(res, map[string]string{
+		"fileid": "f1", "self": "#", "xid": "/dirs/d1/files/f1/meta",
+		"epoch": "*", "createdat": "*", "modifiedat": "*",
+		"readonly": "false", "defaultversionid": "1",
+		"defaultversionsticky": "false",
+		"defaultversionurl":    "http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+	})
+}
+
+func TestHTTPBooleanFlags(t *testing.T) {
+	reg := NewRegistry("TestHTTPBooleanFlags")
+	defer PassDeleteReg(t, reg)
+
+	XHTTP(t, reg, "PUT", "/modelsource", MODEL_DIRS, 200, "*")
+	XHTTP(t, reg, "PUT", "/dirs/d1", `{}`, 201, "*")
+
+	hasID := func(res *HTTPResult) bool {
+		return strings.Contains(res.body, `"dirid"`)
+	}
+
+	// On: bare, "=", true, 1 (any case), last one wins
+	for _, q := range []string{"?bare", "?bare=", "?bare=true", "?bare=1",
+		"?bare=TRUE", "?bare=false&bare=1", "?bare&bare"} {
+		res := XHTTP(t, reg, "GET", "/dirs/d1"+q, "", 200, "*")
+		XCheck(t, !hasID(res), "%s should be on: %s", q, res.body)
+	}
+
+	// Off: same as not specified
+	for _, q := range []string{"", "?bare=false", "?bare=0", "?bare=False",
+		"?bare=1&bare=0"} {
+		res := XHTTP(t, reg, "GET", "/dirs/d1"+q, "", 200, "*")
+		XCheck(t, hasID(res), "%s should be off: %s", q, res.body)
+	}
+
+	// Errors - all boolean flags
+	for _, f := range []string{"bare", "binary", "collections", "doc"} {
+		for _, v := range []string{"yes", "2", "no", "x"} {
+			XHTTP(t, reg, "GET", "/dirs/d1?"+f+"="+v, "", 400, "*")
+		}
+		XHTTP(t, reg, "GET", "/dirs/d1?"+f+"=true&"+f+"=x", "", 400, "*")
+	}
+
+	// Non-boolean flags still accept values
+	XHTTP(t, reg, "GET", "/dirs?inline=files&sort=dirid", "", 200, "*")
+}

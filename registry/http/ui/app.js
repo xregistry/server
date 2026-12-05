@@ -269,6 +269,7 @@ var _state = {
   sort:        '',
   docView:     false,
   binary:      false,
+  bare:        false,
   collections: false,
   useExport:   false,   // use /export endpoint instead of registry root (depth 0 only)
 
@@ -488,6 +489,16 @@ function optJsonWrap() { return !!_opts.jsonWrap; }
 // about it directly.
 function applyJsonWrapMode() {
   document.body.setAttribute('data-json-wrap', optJsonWrap() ? '1' : '0');
+}
+// "Headers" toggle for the JSON view — off by default. When on, a panel
+// below #json-output lists the HTTP status and response headers of the
+// request that produced the JSON on screen (see buildJsonHeadersPanelHtml()).
+// Global/persisted like the Wrap option above, and reflected onto <body>
+// (body[data-json-headers]) so the panel — always present in the markup —
+// is just shown/hidden by style.css without any re-render.
+function optJsonHeaders() { return !!_opts.jsonHeaders; }
+function applyJsonHeadersMode() {
+  document.body.setAttribute('data-json-headers', optJsonHeaders() ? '1' : '0');
 }
 function optHomeGroup()   {
   // migrate legacy homeView key
@@ -954,6 +965,7 @@ function doInit() {
   _state.homeLayouts = optHomeLayouts();
   applyJsonColorMode();
   applyJsonWrapMode();
+  applyJsonHeadersMode();
   loadStateFromURL();
 
   // view-toggle-btn / editing-indicator now use inline onclick handlers
@@ -1417,6 +1429,7 @@ function loadStateFromURL() {
   _state.sort        = isCollection(_state.path) ? jsonOpts.sort : '';
   _state.docView     = jsonOpts.docView;
   _state.binary      = jsonOpts.binary;
+  _state.bare        = jsonOpts.bare;
   _state.collections = jsonOpts.collections;
   _state.useExport   = p.get('export')      === '1';
   // Pagination — 'limit' only (see _state.limit's own comment). Use the
@@ -1546,6 +1559,7 @@ function buildURL(st) {
     if (st.inlines && st.inlines.length)   p.set('inline',      st.inlines.join(','));
     if (st.docView)                        p.set('doc',         '1');
     if (st.binary)                         p.set('binary',      '1');
+    if (st.bare)                           p.set('bare',        '1');
     if (st.collections && collectionsEligible(st.path))  p.set('collections', '1');
     if (st.useExport && st.path && st.path.length === 0) p.set('export', '1');
   }
@@ -1805,7 +1819,7 @@ function pushStateReal(patch) {
     }
 
     // Likewise restore whatever JSON-view option flags (inline/sort/
-    // docView/binary/collections) were actually last applied AT this
+    // docView/binary/bare/collections) were actually last applied AT this
     // destination depth this session, from the same per-depth snapshot
     // pageHref() already reads (crumbOpts/rootOpts — see their declaration
     // and pushStateReal()'s own snapshot logic further below). Without
@@ -1830,6 +1844,7 @@ function pushStateReal(patch) {
     patch = Object.assign({
       inlines: defaultJsonOpts.inlines, filters: defaultFilters, sort: defaultJsonOpts.sort,
       docView: defaultJsonOpts.docView, binary: defaultJsonOpts.binary,
+      bare: defaultJsonOpts.bare,
       collections: defaultJsonOpts.collections,
       useExport: false, section: 'data', dataView: savedView, apiURL: defaultApiURL,
       // A real navigation (not a tab-click/version-select, which sync the URL
@@ -1871,7 +1886,7 @@ function pushStateReal(patch) {
   }
 
   // Snapshot this depth's current JSON-view option flags (inline/sort/
-  // docView/binary/collections) as the exact query string buildURL() would
+  // docView/binary/bare/collections) as the exact query string buildURL() would
   // produce for this page right now — i.e. the same string a browser
   // refresh/bookmark would already need in order to restore this page
   // correctly. Runs unconditionally on every navigation/in-page option
@@ -1994,7 +2009,7 @@ function encodePath(parts) { return parts.map(encodeURIComponent).join('/'); }
 function decodePath(str)   { return str ? str.split('/').map(decodeURIComponent).filter(Boolean) : []; }
 function csvList(s)        { return s ? s.split(',').filter(Boolean) : []; }
 
-// Parses the JSON-view option flags (inline/sort/docView/binary/collections)
+// Parses the JSON-view option flags (inline/sort/docView/binary/bare/collections)
 // out of a query string. Shared by loadStateFromURL() (the browser address
 // bar on a real page load/refresh) and pageHref() (restoring an ancestor's
 // own last-applied options from its cached per-depth snapshot — see
@@ -2010,6 +2025,7 @@ function parseJSONOptionsFromQuery(qs) {
     sort:        p.get('sort') || '',
     docView:     p.get('doc')         === '1',
     binary:      p.get('binary')      === '1',
+    bare:        p.get('bare')        === '1',
     collections: p.get('collections') === '1'
   };
 }
@@ -2130,6 +2146,7 @@ function buildAPIURL() {
   if (_state.sort)        q.push('sort=' + encodeURIComponent(_state.sort));
   if (_state.docView)     q.push('doc');
   if (_state.binary)      q.push('binary');
+  if (_state.bare)        q.push('bare');
   if (_state.collections && collectionsEligible(_state.path)) q.push('collections');
 
   // Pagination: 'limit' is the ONLY pagination-related value the client
@@ -2886,8 +2903,7 @@ function renderJSONViewForCurrentTab(data) {
     if (_metaData && _metaLoadedFor === (data && data.self)) { renderJSONView(_metaData); return; }
     var metaUrl = data && data.metaurl;
     if (metaUrl) {
-      fetch(metaUrl)
-        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      fetchJSON(metaUrl)
         .then(function(d) {
           if (_lastData !== data) return; // navigated away before this resolved — discard
           _metaData = d;
@@ -3069,7 +3085,7 @@ function guardedOnclick(expr) {
 // CURRENT page's differently-scoped filter forward and showing both.
 function pageHref(path, apiURL, extra) {
   var st = Object.assign({}, _state, {path: path, apiURL: apiURL || '', section: 'data'}, extra || {});
-  // JSON-view option flags (inline/sort/docView/binary/collections) are
+  // JSON-view option flags (inline/sort/docView/binary/bare/collections) are
   // local to whichever depth they were actually applied at — unlike
   // filters, they aren't designed to propagate across the hierarchy, so
   // Object.assign() above would otherwise leak the CURRENT (possibly much
@@ -3090,6 +3106,7 @@ function pageHref(path, apiURL, extra) {
   st.sort        = jsonOpts.sort;
   st.docView     = jsonOpts.docView;
   st.binary      = jsonOpts.binary;
+  st.bare        = jsonOpts.bare;
   st.collections = jsonOpts.collections;
   // Sort is only valid on collection-shaped paths — the server explicitly
   // rejects `sort=` on a non-collection endpoint (spec `sort_noncollection`).
@@ -8073,7 +8090,7 @@ function ensureCapCached(baseURL, cb) {
   fetch(serverFetchBase(baseURL) + '/capabilities')
     .then(function(r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
+      return r.json().then(function(c) { return recordRespInfo(c, r); });
     })
     .then(function(c) {
       _capCache[key] = c;
@@ -13079,9 +13096,13 @@ function loadDocumentPreview() {
   function showError(msg, url) {
     box.innerHTML = '<div class="eg-doc-error-msg">' + esc(msg) + '</div>' + openTabBtn(url);
   }
+  function showHeaders(r) {
+    var hb = el('json-headers-body');
+    if (hb) hb.innerHTML = buildJsonHeadersBodyHtml(respInfoOf(r));
+  }
   function fetchAndRender(url) {
     fetch(url)
-      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(function(r) { showHeaders(r); if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
       .then(function(buf) {
         if (!isBinaryContent(buf)) { showText(decodeUTF8Bytes(buf), url); return; }
         if (canEditDoc) { showBinaryEditable(bytesToBase64(new Uint8Array(buf)), url); return; }
@@ -13873,6 +13894,43 @@ function toggleJsonWrap(on) {
   applyJsonWrapMode();
 }
 
+// "Headers" toggle switch — sits just left of the "Wrap" toggle; same
+// look/behavior (see buildJsonWrapToggleHtml()).
+function buildJsonHeadersToggleHtml() {
+  return '<label class="json-wrap-toggle" title="Show the HTTP response headers">'
+    + '<input type="checkbox" onchange="toggleJsonHeaders(this.checked)"' + (optJsonHeaders() ? ' checked' : '') + '>'
+    + '<span class="json-wrap-slider"></span>'
+    + '<span class="json-wrap-label">Headers</span>'
+    + '</label>';
+}
+
+function toggleJsonHeaders(on) {
+  _opts.jsonHeaders = !!on;
+  saveOpts();
+  applyJsonHeadersMode();
+}
+
+// Contents of the headers panel for one response (info comes from
+// respInfoOf(); null when the JSON on screen didn't come straight from an
+// HTTP response, e.g. it was just saved/edited, or a document embedded in
+// the entity JSON). xRegistry-* headers are emphasized since they're the
+// ones that matter most when using ?bare.
+function buildJsonHeadersBodyHtml(info) {
+  if (!info) return '<div class="json-hdrs-none">No HTTP response available for this content.</div>';
+  var h = '<div class="json-hdrs-status">GET ' + esc(info.url) + ' &mdash; <b>' + info.status + ' '
+    + esc(info.statusText || '') + '</b></div><table class="json-hdrs-table">';
+  info.headers.forEach(function(kv) {
+    var isXR = /^xregistry-/i.test(kv[0]);
+    h += '<tr' + (isXR ? ' class="json-hdr-xr"' : '') + '><td>' + esc(kv[0]) + '</td><td>' + esc(kv[1]) + '</td></tr>';
+  });
+  return h + '</table>';
+}
+
+function buildJsonHeadersPanelHtml(info) {
+  return '<div id="json-headers"><div class="json-hdrs-title">Response headers</div>'
+    + '<div id="json-headers-body">' + buildJsonHeadersBodyHtml(info) + '</div></div>';
+}
+
 function renderJSONView(data) {
   renderJSONLeftPanel();
   if (_state.editMode && computeEnableEdit()) {
@@ -13909,11 +13967,13 @@ function renderJSONView(data) {
         + esc(serverURL) + '</span>' +
       '<span class="json-exp-btn-group">' +
         (showDocToggle ? buildJsonDocToggleHtml('details') : '') +
+        buildJsonHeadersToggleHtml() +
         buildJsonWrapToggleHtml() +
         buildJsonExpandAllBtnHtml(false) +
       '</span>' +
     '</div>' +
-    '<div id="json-output" tabindex="0">' + jsonHtml + '</div>';
+    '<div id="json-output" tabindex="0">' + jsonHtml + '</div>' +
+    buildJsonHeadersPanelHtml(_respInfo.get(data));
 }
 
 // JSON view's "Document" mode — instead of the $details metadata JSON,
@@ -13935,11 +13995,13 @@ function renderJSONViewDocumentMode(entityData) {
         + esc(serverURL) + '</span>' +
       '<span class="json-exp-btn-group">' +
         buildJsonDocToggleHtml('doc') +
+        buildJsonHeadersToggleHtml() +
         buildJsonWrapToggleHtml() +
         buildJsonExpandAllBtnHtml(true) +
       '</span>' +
     '</div>' +
-    '<div id="json-output" tabindex="0"><div class="eg-loading">Loading document\u2026</div></div>';
+    '<div id="json-output" tabindex="0"><div class="eg-loading">Loading document\u2026</div></div>' +
+    buildJsonHeadersPanelHtml(null);
 
   var model = _modelCache[normalizeURL(_state.serverURL || DEFAULT_SERVER_ORIGIN)] || null;
   var depthJ = _state.path.length;
@@ -14573,9 +14635,11 @@ function renderJSONLeftPanel(filtersOnly) {
     if (!filtersOnly) {
     // Options — only show individual options whose flag is enabled
     var optHtml = '';
-    if (hasF('doc'))         optHtml += lpCheck('lp-doc', 'doc view',    _state.docView);
+    // Keep alphabetical by label
+    if (hasF('bare'))        optHtml += lpCheck('lp-bare', 'bare',       _state.bare);
     if (hasF('binary'))      optHtml += lpCheck('lp-bin', 'binary',      _state.binary);
     if (hasF('collections') && collectionsEligible(_state.path)) optHtml += lpCheck('lp-col', 'collections', _state.collections);
+    if (hasF('doc'))         optHtml += lpCheck('lp-doc', 'doc view',    _state.docView);
     if (optHtml) {
       hasOpts = true;
       html += '<div class="lp-section"><div class="lp-title">Options</div>'
@@ -14901,9 +14965,10 @@ function computeApplyDirty(filtersOnly) {
     return true;
   }
   if (!filtersOnly) {
-    var docEl = el('lp-doc'), binEl = el('lp-bin'), colEl = el('lp-col');
+    var docEl = el('lp-doc'), binEl = el('lp-bin'), bareEl = el('lp-bare'), colEl = el('lp-col');
     if (docEl && !!docEl.checked !== !!_state.docView)     return true;
     if (binEl && !!binEl.checked !== !!_state.binary)      return true;
+    if (bareEl && !!bareEl.checked !== !!_state.bare)      return true;
     if (colEl && !!colEl.checked !== !!_state.collections) return true;
     if (capHasFlag('inline')) {
       var checkedInlines = qsa('.lp-inline-cb')
@@ -16305,13 +16370,13 @@ function applyJSONOptions() {
 }
 
 function applyJSONOptionsReal() {
-  var doc = el('lp-doc'), bin = el('lp-bin'), col = el('lp-col');
+  var doc = el('lp-doc'), bin = el('lp-bin'), bare = el('lp-bare'), col = el('lp-col');
   var cbs = qsa('.lp-inline-cb');
   var inlines = [];
   cbs.forEach(function(cb) { if (cb.checked) inlines.push(cb.value); });
   // Filters are handled by the shared applyFilters() helper (bakes the new
   // filter into a fresh apiURL) — see plan.md "Filter support in Grid/List
-  // views". Sort/inline/docView/binary/collections stay JSON-view-only,
+  // views". Sort/inline/docView/binary/bare/collections stay JSON-view-only,
   // always freshly appended by buildAPIURL(), unchanged from before.
   var filterPatch = applyFilters();
   // Same draft-resync as applyGridFilters() — see its comment: without
@@ -16333,6 +16398,7 @@ function applyJSONOptionsReal() {
     sort:        newSortJ,
     docView:     doc ? doc.checked : false,
     binary:      bin ? bin.checked : false,
+    bare:        bare ? bare.checked : false,
     collections: col ? col.checked : false,
     inlines:     inlines
   }, filterPatch));
@@ -19456,6 +19522,27 @@ function renderXRegRegistriesTable(registries) {
 
 // ---- Utilities -----------------------------------------------------------
 
+// HTTP response info (status + headers) for the JSON the UI is showing —
+// keyed by the parsed-JSON object itself (a WeakMap, so entries vanish with
+// the data) rather than by URL or a single "last response" global. The
+// UI fires many unrelated background fetches (capabilities, model, version
+// lists...) so "the last response" is often not the one whose JSON is on
+// screen; keying by the data object means renderJSONView(data) can always
+// find the headers of the exact response that produced `data`. See
+// buildJsonHeadersPanelHtml().
+var _respInfo = new WeakMap();
+
+function respInfoOf(resp) {
+  var hdrs = [];
+  resp.headers.forEach(function(v, k) { hdrs.push([k, v]); });
+  return {url: resp.url, status: resp.status, statusText: resp.statusText, headers: hdrs};
+}
+
+function recordRespInfo(data, resp) {
+  if (data && typeof data === 'object') _respInfo.set(data, respInfoOf(resp));
+  return data;
+}
+
 function fetchJSON(url) {
   return fetch(url, {headers: {'Accept': 'application/json'}})
     .then(function(resp) {
@@ -19464,7 +19551,7 @@ function fetchJSON(url) {
           throw new Error('HTTP ' + resp.status + ' — ' + t.slice(0, 300));
         });
       }
-      return resp.json();
+      return resp.json().then(function(data) { return recordRespInfo(data, resp); });
     });
 }
 
@@ -19485,6 +19572,7 @@ function fetchJSONWithLinks(url) {
       }
       var pageLinks = parseLinkHeader(resp.headers.get('Link'));
       return resp.json().then(function(data) {
+        recordRespInfo(data, resp);
         return {data: data, pageLinks: pageLinks};
       });
     });

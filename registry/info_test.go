@@ -70,8 +70,10 @@ func TestInfoIgnore(t *testing.T) {
 			OriginalRequest: &http.Request{},
 		}
 		info.OriginalRequest.URL, _ = url.Parse(test.URL)
-		info.ParseFlags()
-		xErr := info.ParseRequestURL()
+		xErr := info.ParseFlags()
+		if xErr == nil {
+			xErr = info.ParseRequestURL()
+		}
 
 		// Allow "*" to mean ANY error, but not "no error"
 		if xErr != nil || test.err != "" {

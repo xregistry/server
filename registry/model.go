@@ -4279,6 +4279,10 @@ func (iv *IfValue) Clone() *IfValue {
 }
 
 func (attr *Attribute) ShouldBareHide() bool {
+	if attr == nil {
+		return false
+	}
+
 	sp := SpecProps[attr.Name]
 	if sp != nil || attr.Internals != nil {
 		if attr.Internals != nil && attr.Internals.BareHide {
