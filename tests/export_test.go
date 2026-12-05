@@ -112,6 +112,7 @@ func TestExportBasic(t *testing.T) {
       ]
     },
     "flags": [
+      "bare",
       "binary",
       "collections",
       "doc",
@@ -455,6 +456,7 @@ func TestExportBasic(t *testing.T) {
       ]
     },
     "flags": [
+      "bare",
       "binary",
       "collections",
       "doc",
