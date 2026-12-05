@@ -976,7 +976,8 @@ func SerializeQuery(info *registry.RequestInfo, resXIDs map[string][]string,
 			bareFunc := func(e *registry.Entity, key string, val any,
 				attr *registry.Attribute) *XRError {
 
-				if IsNil(val) || !attr.ShouldBareHide() {
+				if key[0] == '#' || key[0] == '$' || IsNil(val) ||
+					!attr.ShouldBareHide() {
 					return nil
 				}
 
@@ -984,8 +985,7 @@ func SerializeQuery(info *registry.RequestInfo, resXIDs map[string][]string,
 					return nil
 				}
 
-				httpWriter.SetHeader(XREGISTER_HTTP_HEADER_PREFIX+key,
-					fmt.Sprintf("%v", val))
+				httpWriter.SetXRHeader(key, fmt.Sprintf("%v", val))
 
 				return nil
 			}
@@ -997,7 +997,8 @@ func SerializeQuery(info *registry.RequestInfo, resXIDs map[string][]string,
 
 			for _, coll := range jw.Entity.GetCollections() {
 				key := coll[0] + "url"
-				path := info.BaseURL + jw.Entity.XID[1:] + "/" + coll[0]
+				path := info.BaseURL + strings.TrimSuffix(jw.Entity.XID, "/") +
+					"/" + coll[0]
 
 				if info.DoDocView() {
 					if info.ShouldInline(jw.Entity.Abstract) {
@@ -1007,7 +1008,7 @@ func SerializeQuery(info *registry.RequestInfo, resXIDs map[string][]string,
 
 				path = JSONPointerEscape(path)
 
-				httpWriter.SetHeader(XREGISTER_HTTP_HEADER_PREFIX+key, path)
+				httpWriter.SetXRHeader(key, path)
 			}
 		}
 
