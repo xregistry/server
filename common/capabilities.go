@@ -86,8 +86,8 @@ var SupportedAvailable = map[string]*AvailableObject{
 var SupportedCompatibilities = map[string][]string{}
 
 var SupportedFlags = ArrayToLower([]string{
-	"binary", "collections", "doc", "epoch", "filter", "ignore", "inline",
-	"limit", "offset", "setdefaultversionid", "sort", "specversion"})
+	"bare", "binary", "collections", "doc", "epoch", "filter", "ignore",
+	"inline", "limit", "offset", "setdefaultversionid", "sort", "specversion"})
 
 var SupportedFormats = []string{}
 

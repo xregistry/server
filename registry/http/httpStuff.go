@@ -905,6 +905,7 @@ func SerializeQuery(info *registry.RequestInfo, resXIDs map[string][]string,
 	var jw *registry.JsonWriter
 	hasData := false
 	keys := SortedKeys(resXIDs)
+
 	for i, key := range keys {
 		XIDs, ok := resXIDs[key]
 		PanicIf(!ok, "can't find %q", key)
@@ -959,6 +960,45 @@ func SerializeQuery(info *registry.RequestInfo, resXIDs map[string][]string,
 				}
 
 				return NewXRError("not_found", info.GetParts(0))
+			}
+		}
+
+		if what != "Coll" && info.HasFlag("bare") {
+			bareFunc := func(e *registry.Entity, key string, val any,
+				attr *registry.Attribute) *XRError {
+
+				if IsNil(val) || !attr.ShouldBareHide() {
+					return nil
+				}
+
+				if !registry.IsScalar(attr.Type) {
+					return nil
+				}
+
+				httpWriter.SetHeader(XREGISTER_HTTP_HEADER_PREFIX+key,
+					fmt.Sprintf("%v", val))
+
+				return nil
+			}
+
+			xErr := jw.Entity.SerializeProps(bareFunc)
+			if xErr != nil {
+				return xErr
+			}
+
+			for _, coll := range jw.Entity.GetCollections() {
+				key := coll[0] + "url"
+				path := info.BaseURL + jw.Entity.XID[1:] + "/" + coll[0]
+
+				if info.DoDocView() {
+					if info.ShouldInline(jw.Entity.Abstract) {
+						path = "#/" + coll[0]
+					}
+				}
+
+				path = JSONPointerEscape(path)
+
+				httpWriter.SetHeader(XREGISTER_HTTP_HEADER_PREFIX+key, path)
 			}
 		}
 

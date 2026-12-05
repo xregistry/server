@@ -195,9 +195,11 @@ func (jw *JsonWriter) WriteCollectionHeader(extra string) (string, *XRError) {
 			myAbstract, mask, maskOK)
 	}
 
-	jw.Printf("%s\n%s\"%surl\": %q,\n", extra, jw.Indent, myPlural,
-		baseURL+filterString)
-	jw.Printf("%s\"%scount\": %d", jw.Indent, myPlural, count)
+	if !jw.info.HasFlag("bare") {
+		jw.Printf("%s\n%s\"%surl\": %q,\n", extra, jw.Indent, myPlural,
+			baseURL+filterString)
+		jw.Printf("%s\"%scount\": %d", jw.Indent, myPlural, count)
+	}
 
 	return ",", nil
 }
@@ -287,6 +289,7 @@ func (jw *JsonWriter) WriteEntity() *XRError {
 	myType := jw.Entity.Type
 	myAbstract := jw.Entity.Abstract
 	addSpace := false // Add space before next attribute?
+	isFirst := true   // First attribute in entity? to skip leading blank line
 
 	if log.IsFuncVerbose() {
 		log.Printf("tx: %s eType: %d", jw.info.UUID, myType)
@@ -300,11 +303,11 @@ func (jw *JsonWriter) WriteEntity() *XRError {
 	jw.doIndent()
 
 	jsonIt := func(e *Entity, key string, val any, attr *Attribute) *XRError {
-		info := e.GetRequestInfo()
-
-		log.VPrintf("WriteEntity", "tx: %s jsonIt: %q", info.UUID, key)
+		log.VPrintf("WriteEntity", "tx: %s jsonIt: %q", jw.info.UUID, key)
 		if key == "$space" {
-			addSpace = true
+			if !isFirst {
+				addSpace = true
+			}
 			return nil
 		}
 
@@ -335,9 +338,15 @@ func (jw *JsonWriter) WriteEntity() *XRError {
 		if e.Type == ENTITY_RESOURCE || e.Type == ENTITY_VERSION {
 			rm := e.GetResourceModel()
 			if rm.GetHasDocument() && key == rm.Singular {
+				isFirst = false
 				return SerializeResourceContents(jw, jw.Entity, &extra,
 					&addSpace)
 			}
+		}
+
+		// Skip spec r/o props when ?bare is used
+		if jw.info.HasFlag("bare") && attr.ShouldBareHide() {
+			return nil
 		}
 
 		if addSpace {
@@ -346,6 +355,7 @@ func (jw *JsonWriter) WriteEntity() *XRError {
 			addSpace = false
 		}
 
+		isFirst = false
 		buf := []byte(nil)
 
 		// not thrilled but gotta do it when you're picky
@@ -393,6 +403,7 @@ func (jw *JsonWriter) WriteEntity() *XRError {
 		if buf == nil {
 			buf, _ = json.MarshalIndent(val, jw.Indent, "  ")
 		}
+
 		jw.Printf("%s\n%s%q: %s", extra, jw.Indent, key, string(buf))
 		extra = ","
 		return nil
@@ -701,10 +712,13 @@ func (jw *JsonWriter) WriteEmptyCollection(hasXref bool, extra string, eType int
 	} else {
 		extra += "\n"
 	}
-	jw.Printf("%s%s\"%surl\": \"%s%s%s%s\",\n", extra, jw.Indent,
-		collName, baseURL, path, collName, filterString)
 
-	jw.Printf("%s\"%scount\": 0", jw.Indent, collName)
+	if !jw.info.HasFlag("bare") {
+		jw.Printf("%s%s\"%surl\": \"%s%s%s%s\",\n", extra, jw.Indent,
+			collName, baseURL, path, collName, filterString)
+
+		jw.Printf("%s\"%scount\": 0", jw.Indent, collName)
+	}
 	extra = ","
 
 	return extra
