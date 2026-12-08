@@ -794,8 +794,9 @@ func InitOrderedSpecProps() {
 			Default:  false,
 
 			Internals: &AttrInternals{
-				Types:   StrTypes(ENTITY_META),
-				UILabel: "Read Only",
+				Types:    StrTypes(ENTITY_META),
+				UILabel:  "Read Only",
+				BareHide: true,
 			},
 		},
 		{
@@ -844,8 +845,9 @@ func InitOrderedSpecProps() {
 			},
 
 			Internals: &AttrInternals{
-				Types:   StrTypes(ENTITY_GROUP, ENTITY_META),
-				UILabel: "Deprecated",
+				Types:    StrTypes(ENTITY_GROUP, ENTITY_META),
+				UILabel:  "Deprecated",
+				BareHide: true,
 
 				UpdateFn: func(e *Entity) *XRError {
 					dep, ok := e.NewObject["deprecated"]
@@ -896,8 +898,9 @@ func InitOrderedSpecProps() {
 			},
 
 			Internals: &AttrInternals{
-				Types:   StrTypes(ENTITY_GROUP),
-				UILabel: "Constraints",
+				Types:    StrTypes(ENTITY_GROUP),
+				UILabel:  "Constraints",
+				BareHide: true,
 
 				CheckFn: func(e *Entity) *XRError {
 					g := e.Self.(*Group)
