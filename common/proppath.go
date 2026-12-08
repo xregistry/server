@@ -550,7 +550,7 @@ func (pp *PropPath) Prop(prop string) *PropPath {
 			// PropErr() (*PropPath, error) and call then instead.
 			// The define a Prop() func that call this and uses Must(err).
 			// Basically turngin Prop() into MustProp().
-			panic("should have gone thru PropPathFromUI")
+			panic(fmt.Sprintf("should have gone thru PropPathFromUI: %q", prop))
 			// return nil, fmt.Errorf("Unexpected \"*\" in %q", prop)
 		}
 		isWild = true

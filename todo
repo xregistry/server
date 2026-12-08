@@ -137,6 +137,8 @@ TODOs:
 - try to remove the e.SaveSystemProps() call in tx.writeCache, and put it in e.Save()
 - think about whether changing the hasDoc from true to false should generate
   an error if there's a Resource with ANY resource content, even a URL
+** Make model.validate throw an error when attribute aspect are used at the
+   wrong level. E.g. registry.attr.matchversions isn't allowed
 
 - more todo
   - modernize loader.go - use HTTP instead of APIs

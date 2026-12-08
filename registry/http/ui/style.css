@@ -1089,15 +1089,26 @@ body[data-json-wrap="1"] #json-output {
 }
 
 /* "Headers" panel (see buildJsonHeadersPanelHtml() in app.js) — hidden
-   unless body[data-json-headers="1"]. Sticks to the bottom of #main-view
-   (the real scroll container, see #json-output above) with its own
-   scrolling, so it stays visible however tall the JSON above it is. */
+   unless body[data-json-headers="1"]. */
 #json-headers { display: none; }
+/* The JSON view is split into two siblings inside #main-view: the main
+   part (#json-main-scroll, which owns the scrollbars) and this panel, so
+   the panel's own scrollbar isn't nested in the main one and it never
+   overlaps the main content. */
+#main-view:has(> #json-main-scroll) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#json-main-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
 body[data-json-headers="1"] #json-headers {
   display: block;
-  position: sticky;
-  bottom: 0;
-  z-index: 4;
+  flex: 0 0 auto;
   max-height: 35%;
   overflow: auto;
   background: #fff;

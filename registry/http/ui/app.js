@@ -13962,6 +13962,7 @@ function renderJSONView(data) {
   var jsonHtml = addTwisties(syntaxHighlight(prettyText));
   var serverURL = _state.serverURL || DEFAULT_SERVER_ORIGIN;
   el('main-view').innerHTML =
+    '<div id="json-main-scroll">' +
     '<div class="json-exp-wrap">' +
       '<span class="json-exp-server-url" title="' + esc(serverURL) + '">Server: '
         + esc(serverURL) + '</span>' +
@@ -13973,6 +13974,7 @@ function renderJSONView(data) {
       '</span>' +
     '</div>' +
     '<div id="json-output" tabindex="0">' + jsonHtml + '</div>' +
+    '</div>' +
     buildJsonHeadersPanelHtml(_respInfo.get(data));
 }
 
@@ -13990,6 +13992,7 @@ function renderJSONView(data) {
 function renderJSONViewDocumentMode(entityData) {
   var serverURL = _state.serverURL || DEFAULT_SERVER_ORIGIN;
   el('main-view').innerHTML =
+    '<div id="json-main-scroll">' +
     '<div class="json-exp-wrap">' +
       '<span class="json-exp-server-url" title="' + esc(serverURL) + '">Server: '
         + esc(serverURL) + '</span>' +
@@ -14001,7 +14004,8 @@ function renderJSONViewDocumentMode(entityData) {
       '</span>' +
     '</div>' +
     '<div id="json-output" tabindex="0"><div class="eg-loading">Loading document\u2026</div></div>' +
-    buildJsonHeadersPanelHtml(null);
+    '</div>' +
+    buildJsonHeadersPanelHtml(_respInfo.get(entityData));
 
   var model = _modelCache[normalizeURL(_state.serverURL || DEFAULT_SERVER_ORIGIN)] || null;
   var depthJ = _state.path.length;
@@ -14049,9 +14053,13 @@ function renderJSONViewDocumentMode(entityData) {
     try { showJSONTree(JSON.parse(text)); }
     catch (e) { showText(text, url); }
   }
+  function showHeaders(r) {
+    var hb = el('json-headers-body');
+    if (hb) hb.innerHTML = buildJsonHeadersBodyHtml(respInfoOf(r));
+  }
   function fetchAndRender(url) {
     fetch(url)
-      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(function(r) { showHeaders(r); if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
       .then(function(buf) { isBinaryContent(buf) ? showBinary(url) : renderTextOrJSON(decodeUTF8Bytes(buf), url); })
       .catch(function(e) { showError('Could not load document: ' + ((e && e.message) || String(e)), url); });
   }
