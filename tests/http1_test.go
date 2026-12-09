@@ -928,7 +928,7 @@ func TestHTTPModel(t *testing.T) {
             },
             "fileurl": {
               "name": "fileurl",
-              "type": "url"
+              "type": "uri"
             },
             "fileproxyurl": {
               "name": "fileproxyurl",
@@ -1048,7 +1048,7 @@ func TestHTTPModel(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -1723,7 +1723,7 @@ func TestHTTPModel(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -2300,7 +2300,7 @@ func TestHTTPModel(t *testing.T) {
             },
             "fileurl": {
               "name": "fileurl",
-              "type": "url"
+              "type": "uri"
             },
             "fileproxyurl": {
               "name": "fileproxyurl",
@@ -2420,7 +2420,7 @@ func TestHTTPModel(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",

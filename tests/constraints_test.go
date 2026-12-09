@@ -1108,7 +1108,7 @@ func TestConstraintsGroupTypeErrors(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",

@@ -1524,7 +1524,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "fileurl": {
               "name": "fileurl",
-              "type": "url"
+              "type": "uri"
             },
             "fileproxyurl": {
               "name": "fileproxyurl",
@@ -1644,7 +1644,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -2008,7 +2008,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "fileurl": {
               "name": "fileurl",
-              "type": "url"
+              "type": "uri"
             },
             "fileproxyurl": {
               "name": "fileproxyurl",
@@ -2128,7 +2128,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -2657,7 +2657,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "fileurl": {
               "name": "fileurl",
-              "type": "url"
+              "type": "uri"
             },
             "fileproxyurl": {
               "name": "fileproxyurl",
@@ -2777,7 +2777,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -3426,7 +3426,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "fileurl": {
               "name": "fileurl",
-              "type": "url"
+              "type": "uri"
             },
             "fileproxyurl": {
               "name": "fileproxyurl",
@@ -3546,7 +3546,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -4170,7 +4170,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "fileurl": {
               "name": "fileurl",
-              "type": "url"
+              "type": "uri"
             },
             "fileproxyurl": {
               "name": "fileproxyurl",
@@ -4290,7 +4290,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -4792,7 +4792,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "fileurl": {
               "name": "fileurl",
-              "type": "url"
+              "type": "uri"
             },
             "fileproxyurl": {
               "name": "fileproxyurl",
@@ -4912,7 +4912,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -5550,7 +5550,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -6191,7 +6191,7 @@ func TestModelResourceCreate(t *testing.T) {
               },
               "xref": {
                 "name": "xref",
-                "type": "url"
+                "type": "xid"
               },
               "epoch": {
                 "name": "epoch",
@@ -6872,7 +6872,7 @@ func TestModelResourceCreate(t *testing.T) {
               },
               "xref": {
                 "name": "xref",
-                "type": "url"
+                "type": "xid"
               },
               "epoch": {
                 "name": "epoch",
@@ -8053,7 +8053,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "rm1url": {
               "name": "rm1url",
-              "type": "url"
+              "type": "uri"
             },
             "rm1proxyurl": {
               "name": "rm1proxyurl",
@@ -8173,7 +8173,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -8388,7 +8388,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "rm2url": {
               "name": "rm2url",
-              "type": "url"
+              "type": "uri"
             },
             "rm2proxyurl": {
               "name": "rm2proxyurl",
@@ -8508,7 +8508,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -8902,7 +8902,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "rm1url": {
               "name": "rm1url",
-              "type": "url"
+              "type": "uri"
             },
             "rm1proxyurl": {
               "name": "rm1proxyurl",
@@ -9022,7 +9022,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -9237,7 +9237,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "rm2url": {
               "name": "rm2url",
-              "type": "url"
+              "type": "uri"
             },
             "rm2proxyurl": {
               "name": "rm2proxyurl",
@@ -9357,7 +9357,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "xref": {
               "name": "xref",
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "name": "epoch",
@@ -10081,7 +10081,7 @@ func TestModelMult2Create(t *testing.T) {
               },
               "fileurl": {
                 "name": "fileurl",
-                "type": "url"
+                "type": "uri"
               },
               "fileproxyurl": {
                 "name": "fileproxyurl",
@@ -10201,7 +10201,7 @@ func TestModelMult2Create(t *testing.T) {
               },
               "xref": {
                 "name": "xref",
-                "type": "url"
+                "type": "xid"
               },
               "epoch": {
                 "name": "epoch",
@@ -10569,7 +10569,7 @@ func TestModelMult2Create(t *testing.T) {
               },
               "fileurl": {
                 "name": "fileurl",
-                "type": "url"
+                "type": "uri"
               },
               "fileproxyurl": {
                 "name": "fileproxyurl",
@@ -10689,7 +10689,7 @@ func TestModelMult2Create(t *testing.T) {
               },
               "xref": {
                 "name": "xref",
-                "type": "url"
+                "type": "xid"
               },
               "epoch": {
                 "name": "epoch",

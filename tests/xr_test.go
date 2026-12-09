@@ -185,7 +185,7 @@ GROUP: dirs / dir
     ├ filebase64                     string       -     -    y
     ├ fileid                         string       y     -    -
     ├ fileproxyurl                   url          -     -    y
-    ├ fileurl                        url          -     -    y
+    ├ fileurl                        uri          -     -    y
     ├ format                         string       -     -    y
     ├ formatvalidated                boolean      -     y    y
     ├ formatvalidatedreason          string       -     y    y
@@ -232,7 +232,7 @@ GROUP: dirs / dir
     ├ self                   url          y     y    -
     ├ shortself              url          -     y    -
     ├ xid                    xid          y     y    -
-    └ xref                   url          -     -    y
+    └ xref                   xid          -     -    y
 `, "", 0)
 
 	XCLI(t, "create /dirs/d1/files/f1/versions/v1 -vd hello_world", "",
@@ -1552,7 +1552,7 @@ files2 / file2   true      0
       },
       "file2url": {
         "name": "file2url",
-        "type": "url"
+        "type": "uri"
       },
       "format": {
         "name": "format",
@@ -1808,7 +1808,7 @@ files2 / file2   true      0
       },
       "xref": {
         "name": "xref",
-        "type": "url"
+        "type": "xid"
       }
     }
   }

@@ -305,7 +305,7 @@
               "required": true
             },
             "xref": {
-              "type": "url"
+              "type": "xid"
             },
             "epoch": {
               "type": "uinteger",
