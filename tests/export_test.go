@@ -926,7 +926,7 @@ func TestExportBasic(t *testing.T) {
               },
               "fileurl": {
                 "name": "fileurl",
-                "type": "url"
+                "type": "uri"
               },
               "fileproxyurl": {
                 "name": "fileproxyurl",
@@ -1046,7 +1046,7 @@ func TestExportBasic(t *testing.T) {
               },
               "xref": {
                 "name": "xref",
-                "type": "url"
+                "type": "xid"
               },
               "epoch": {
                 "name": "epoch",

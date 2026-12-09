@@ -445,7 +445,7 @@ func InitOrderedSpecProps() {
 		},
 		{
 			Name: "xref",
-			Type: URL,
+			Type: XID,
 
 			Internals: &AttrInternals{
 				Types: StrTypes(ENTITY_META),
@@ -1033,7 +1033,7 @@ func InitOrderedSpecProps() {
 		// name. Otherwise you'll be updating this shared entry.
 		{
 			Name: "$RESOURCEurl",
-			Type: URL,
+			Type: URI,
 			Internals: &AttrInternals{
 				Types: StrTypes(ENTITY_VERSION),
 
