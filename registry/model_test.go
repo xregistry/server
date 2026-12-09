@@ -460,6 +460,8 @@ func TestModelVerifyRegAttr(t *testing.T) {
 
 		{"type - string", Model{
 			Attributes: Attributes{"x": {Name: "x", Type: STRING}}}, ``},
+		{"type - stringtemplate", Model{
+			Attributes: Attributes{"x": {Name: "x", Type: STRINGTEMPLATE}}}, ``},
 		{"type - timestamp", Model{
 			Attributes: Attributes{"x": {Name: "x", Type: TIMESTAMP}}}, ``},
 		{"type - uinteger", Model{
@@ -956,6 +958,8 @@ func TestModelVerifyEnum(t *testing.T) {
 			"x": {Name: "x", Type: URIABSOLUTE, Enum: []any{"..."}}}}, ""},
 		{"empty enum - int", Model{Attributes: Attributes{
 			"x": {Name: "x", Type: URIRELATIVE, Enum: []any{"..."}}}}, ""},
+		{"empty enum - int", Model{Attributes: Attributes{
+			"x": {Name: "x", Type: STRINGTEMPLATE, Enum: []any{"..."}}}}, ""},
 		{"empty enum - int", Model{Attributes: Attributes{
 			"x": {Name: "x", Type: URITEMPLATE, Enum: []any{"..."}}}}, ""},
 		{"empty enum - int", Model{Attributes: Attributes{

@@ -2575,6 +2575,8 @@ func TestHTTPRegistry(t *testing.T) {
 	XCheckErr(t, err, "")
 	_, err = reg.Model.AddAttr("mystr", STRING)
 	XCheckErr(t, err, "")
+	_, err = reg.Model.AddAttr("mystrtemplate", STRINGTEMPLATE)
+	XCheckErr(t, err, "")
 	_, err = reg.Model.AddAttr("mytime", TIMESTAMP)
 	XCheckErr(t, err, "")
 	_, err = reg.Model.AddAttr("myuint", UINTEGER)
@@ -2764,6 +2766,7 @@ func TestHTTPRegistry(t *testing.T) {
   "mydec": 2.4,
   "myint": -666,
   "mystr": "hello",
+  "mystrtemplate": "hellotemplate",
   "mytime": "2024-01-01T12:01:02Z",
   "myuint": 123,
   "myuri": "http://foo.com",
@@ -2847,6 +2850,7 @@ func TestHTTPRegistry(t *testing.T) {
     "mystr2": "str2"
   },
   "mystr": "hello",
+  "mystrtemplate": "hellotemplate",
   "mytime": "2024-01-01T12:01:02Z",
   "myuint": 123,
   "myuri": "http://foo.com",
@@ -3100,6 +3104,19 @@ func TestHTTPRegistry(t *testing.T) {
   "args": {
     "error_detail": "must be a string",
     "name": "mystr"
+  },
+  "txid": "xxx",
+  "source": ":registry:entity:2513"
+}
+`},
+		{request: `{"mystrtemplate": true }`,
+			response: `{
+  "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#invalid_attribute",
+  "title": "The attribute \"mystrtemplate\" for \"/\" is not valid: must be a stringtemplate.",
+  "subject": "/",
+  "args": {
+    "error_detail": "must be a stringtemplate",
+    "name": "mystrtemplate"
   },
   "txid": "xxx",
   "source": ":registry:entity:2513"

@@ -118,12 +118,14 @@ endif
 
 mtest: .mtest
 .mtest: .cmds */*test.go
-	@make mysql waitformysql
+	@make mysql waitformysql  # needed for XRServerBackendOptions tests
 	@echo
 	@echo "# Testing with in-memory backend"
 	@go clean -testcache
 	@echo XR_BACKEND=memory go test -failfast $(TESTDIRS)
-	@$(TIMEIT) XR_BACKEND=memory $(GO_TEST) $(TESTDIRS) $(SED)
+	@$(TIMEIT) for s in $(TESTDIRS); do \
+		if ! XR_BACKEND=memory $(GO_TEST) $$s; then exit 1; fi; done $(SED)
+	@# go test -failfast $(TESTDIRS)
 ifndef TEST
 	@touch .mtest
 endif
