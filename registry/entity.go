@@ -2373,7 +2373,7 @@ func (e *Entity) ValidateScalar(val any, attr *Attribute, path *PropPath) (*XREr
 					"error_detail="+"is not valid base64: "+err.Error()),
 				false, nil
 		}
-	case STRING:
+	case STRING, STRINGTEMPLATE:
 		if !isStr {
 			return NewXRError("invalid_attribute", e.XID,
 				"name="+path.UI(),

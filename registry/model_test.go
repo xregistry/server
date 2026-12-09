@@ -460,6 +460,14 @@ func TestModelVerifyRegAttr(t *testing.T) {
 
 		{"type - string", Model{
 			Attributes: Attributes{"x": {Name: "x", Type: STRING}}}, ``},
+		{"type - stringtemplate", Model{
+			Attributes: Attributes{"x": {
+				Name:     "x",
+				Type:     "stringtemplate",
+				Required: true,
+				Default:  "text/plain; charset={encoding}",
+				Enum:     []any{"text/plain; charset={encoding}"},
+			}}}, ``},
 		{"type - timestamp", Model{
 			Attributes: Attributes{"x": {Name: "x", Type: TIMESTAMP}}}, ``},
 		{"type - uinteger", Model{

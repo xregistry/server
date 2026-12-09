@@ -1796,7 +1796,8 @@ func KindIsScalar(k reflect.Kind) bool {
 func IsScalar(daType string) bool {
 	return daType == BINARY || daType == BOOLEAN || daType == DECIMAL ||
 		daType == INTEGER ||
-		daType == STRING || daType == TIMESTAMP || daType == UINTEGER ||
+		daType == STRING || daType == STRINGTEMPLATE || daType == TIMESTAMP ||
+		daType == UINTEGER ||
 		daType == URI || daType == URIABSOLUTE || daType == URIRELATIVE ||
 		daType == URITEMPLATE ||
 		daType == URL || daType == URLABSOLUTE || daType == URLRELATIVE ||
@@ -1806,7 +1807,8 @@ func IsScalar(daType string) bool {
 // Is some string variant
 // (binary values are base64-encoded strings)
 func IsString(daType string) bool {
-	return daType == BINARY || daType == STRING || daType == TIMESTAMP ||
+	return daType == BINARY || daType == STRING || daType == STRINGTEMPLATE ||
+		daType == TIMESTAMP ||
 		daType == URI || daType == URIABSOLUTE || daType == URIRELATIVE ||
 		daType == URITEMPLATE ||
 		daType == URL || daType == URLABSOLUTE || daType == URLRELATIVE ||
@@ -4095,9 +4097,10 @@ var DefinedTypes = map[string]bool{
 	MAP:    true,
 	OBJECT: true,
 	XID:    true, XIDTYPE: true,
-	STRING:    true,
-	TIMESTAMP: true,
-	URI:       true, URIABSOLUTE: true, URIRELATIVE: true, URITEMPLATE: true,
+	STRING:         true,
+	STRINGTEMPLATE: true,
+	TIMESTAMP:      true,
+	URI:            true, URIABSOLUTE: true, URIRELATIVE: true, URITEMPLATE: true,
 	URL: true, URLABSOLUTE: true, URLRELATIVE: true}
 
 // attr.Type must be a scalar
