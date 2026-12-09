@@ -3,6 +3,7 @@ package tests
 import (
 	"io"
 	"net/http"
+	"net/http/httptest"
 	"regexp"
 	"strings"
 	"testing"
@@ -2559,6 +2560,34 @@ func TestHTTPModel(t *testing.T) {
   "dirscount": 0
 }
 `)
+}
+
+func TestHTTPRegistryStringTemplate(t *testing.T) {
+	reg := NewRegistry("TestHTTPRegistryStringTemplate")
+	defer PassDeleteReg(t, reg)
+
+	_, err := reg.Model.AddAttr("labeltemplate", STRINGTEMPLATE)
+	XCheckErr(t, err, "")
+
+	server := httptest.NewServer(MainServer)
+	defer server.Close()
+
+	const template = "text/plain; charset={encoding}"
+	XHTTP(t, reg, "PUT", server.URL, `{"labeltemplate":"`+template+`"}`, 200, "*")
+	res := XHTTP(t, reg, "GET", server.URL, "", 200, "*")
+	if got := res.ToMap()["labeltemplate"]; got != template {
+		t.Fatalf("stored template = %q, want %q", got, template)
+	}
+
+	res = XHTTP(t, reg, "PUT", server.URL, `{"labeltemplate":123}`, 400, "*")
+	problem := res.ToMap()
+	if got := problem["type"]; got != "https://github.com/xregistry/spec/blob/main/core/spec.md#invalid_attribute" {
+		t.Fatalf("error type = %v, want invalid_attribute", got)
+	}
+	args, ok := problem["args"].(map[string]any)
+	if !ok || args["name"] != "labeltemplate" {
+		t.Fatalf("error args = %v, want labeltemplate as the invalid attribute", problem["args"])
+	}
 }
 
 func TestHTTPRegistry(t *testing.T) {
