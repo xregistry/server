@@ -1475,7 +1475,7 @@ func TestModelResourceAttrs(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -2415,7 +2415,7 @@ func TestModelFullModel(t *testing.T) {
               },
               "documenturl": {
                 "name": "documenturl",
-                "type": "string",
+                "type": "url",
                 "readonly": true
               }
             },

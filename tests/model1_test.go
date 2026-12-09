@@ -1540,7 +1540,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -2024,7 +2024,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -2673,7 +2673,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -3442,7 +3442,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -4186,7 +4186,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -4808,7 +4808,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -5446,7 +5446,7 @@ func TestModelResourceCreate(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -6087,7 +6087,7 @@ func TestModelResourceCreate(t *testing.T) {
               },
               "documenturl": {
                 "name": "documenturl",
-                "type": "string",
+                "type": "url",
                 "readonly": true
               }
             },
@@ -6768,7 +6768,7 @@ func TestModelResourceCreate(t *testing.T) {
               },
               "documenturl": {
                 "name": "documenturl",
-                "type": "string",
+                "type": "url",
                 "readonly": true
               }
             },
@@ -8069,7 +8069,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -8404,7 +8404,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -8918,7 +8918,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -9253,7 +9253,7 @@ func TestModelMultCreate(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },
@@ -10097,7 +10097,7 @@ func TestModelMult2Create(t *testing.T) {
               },
               "documenturl": {
                 "name": "documenturl",
-                "type": "string",
+                "type": "url",
                 "readonly": true
               }
             },
@@ -10585,7 +10585,7 @@ func TestModelMult2Create(t *testing.T) {
               },
               "documenturl": {
                 "name": "documenturl",
-                "type": "string",
+                "type": "url",
                 "readonly": true
               }
             },
