@@ -3589,7 +3589,7 @@ func TestFormatXrefModelRevalidationCompatCascade(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "string",
+              "type": "url",
               "readonly": true
             }
           },

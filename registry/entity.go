@@ -1119,7 +1119,7 @@ func InitOrderedSpecProps() {
 		},
 		{
 			Name:     "documenturl",
-			Type:     STRING,
+			Type:     URL,
 			ReadOnly: true,
 
 			Internals: &AttrInternals{
