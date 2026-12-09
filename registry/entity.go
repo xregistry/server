@@ -2379,6 +2379,12 @@ func (e *Entity) ValidateScalar(val any, attr *Attribute, path *PropPath) (*XREr
 				"name="+path.UI(),
 				"error_detail="+"must be a string"), false, nil
 		}
+	case STRINGTEMPLATE:
+		if !isStr {
+			return NewXRError("invalid_attribute", e.XID,
+				"name="+path.UI(),
+				"error_detail="+"must be a stringtemplate"), false, nil
+		}
 	case URI:
 		if !isStr {
 			return NewXRError("invalid_attribute", e.XID,

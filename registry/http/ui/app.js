@@ -9266,7 +9266,7 @@ function egCopyFallback(text, label) {
 // drilling into rootData itself via keyPath.
 function renderValueTree(val, depth, model, entityPath, keyPath, rootData) {
   var attrType = keyPath ? getExplicitAttrTypeAtPath(model, entityPath, keyPath, rootData) : null;
-  var forceMono = attrType !== null && attrType !== 'string';
+  var forceMono = attrType !== null && attrType !== 'string' && attrType !== 'stringtemplate';
   function leaf(raw, display) {
     var cls = forceMono ? ' class="eg-mono"' : '';
     return '<span' + cls + '>' + display + '</span>';
@@ -11395,7 +11395,7 @@ function buildPropsRowsHtml(keys, entityData, model, path, specLevel, singular, 
               + '</span>';
     } else {
       var isMono = isMonoSpecAttr(k, specLevel, singular, path)
-        || (attrType !== null && attrType !== 'string');
+        || (attrType !== null && attrType !== 'string' && attrType !== 'stringtemplate');
       // "..." Add-xReg menu button (see renderUrlLinkValue()): only for
       // the Registry root's own "self" (depthB === 0, i.e. path === [])
       // or an extension attribute explicitly typed as a URI/URL — every
@@ -13587,7 +13587,7 @@ function renderMetaTable(d, model, editable) {
               + 'onclick="' + esc(guardedOnclick(dvClick)) + '">' + esc(dvid) + '</a>';
     } else {
       var isMono = isMonoSpecAttr(k, specLevel, singular, metaPath)
-        || (attrType !== null && attrType !== 'string');
+        || (attrType !== null && attrType !== 'string' && attrType !== 'stringtemplate');
       // Add-xReg menu: Meta never carries the Registry root's own "self"
       // (that only lives on the entity's own Property table — see
       // buildPropsRowsHtml()), so only an extension attribute explicitly
@@ -13752,7 +13752,7 @@ function renderMetaContent(d, model) {
       // meta entity: use same logic as renderAttrRow with explicit-type-only monospace check
       var attrTypeMeta = getExplicitAttrType(model, metaPath, k, d);
       var isMono = isMonoSpecAttr(k, metaSpecLevel, _metaSing)
-        || (attrTypeMeta !== null && attrTypeMeta !== 'string');
+        || (attrTypeMeta !== null && attrTypeMeta !== 'string' && attrTypeMeta !== 'stringtemplate');
       // Add-xReg menu: extension attrs typed as a URI/URL only (Meta never
       // carries the Registry root's own "self" — see buildPropsRowsHtml()).
       var showAddMenuMeta = !isSpecAttr(k, metaSpecLevel, _metaSing, null) && isUrlAttrType(attrTypeMeta);
@@ -17800,7 +17800,7 @@ function renderAttrForm(div, attr) {
   var typeReq = document.createElement('span') ; typeReq.textContent = ' *' ; typeReq.style.cssText = 'color:#c00;font-weight:bold;' ;
   typeLbl.appendChild(typeReq) ;
   var typeSel = document.createElement('select') ; typeSel.id = 'ef_type' ; typeSel.className = 'editorInput' ;
-  ['binary','boolean','decimal','integer','string','timestamp',
+  ['binary','boolean','decimal','integer','string','stringtemplate','timestamp',
    'uinteger','uri','uriabsolute','urirelative','uritemplate','url','urlabsolute','urlrelative','xid','xidtype',
    'any','array','map','object'
   ].forEach(function(opt) {
@@ -17954,7 +17954,7 @@ function renderItemForm(div, item) {
   var typeRow = document.createElement('div') ; typeRow.className = 'editorField' ;
   var typeLbl = document.createElement('label') ; typeLbl.textContent = 'Type:' ;
   var typeSel = document.createElement('select') ; typeSel.id = 'ef_item_type' ; typeSel.className = 'editorInput' ;
-  ['binary','boolean','decimal','integer','string','timestamp',
+  ['binary','boolean','decimal','integer','string','stringtemplate','timestamp',
    'uinteger','uri','uriabsolute','urirelative','uritemplate','url','urlabsolute','urlrelative','xid','xidtype',
    'any','array','map','object'
   ].forEach(function(opt) {
@@ -18463,7 +18463,7 @@ function collectEnum(containerId) {
 // array/any) is "complex" and the backend model validator rejects those
 // fields on it — for map/array attrs, "enum"/"strict" must instead live
 // under "item" (see renderAttrForm()/renderItemForm() below).
-var SCALAR_ATTR_TYPES = ['binary','boolean','decimal','integer','string','timestamp','uinteger',
+var SCALAR_ATTR_TYPES = ['binary','boolean','decimal','integer','string','stringtemplate','timestamp','uinteger',
   'uri','uriabsolute','urirelative','uritemplate','url','urlabsolute','urlrelative','xid','xidtype'] ;
 function isScalarType(t) { return SCALAR_ATTR_TYPES.indexOf(t||'string') !== -1 ; }
 
