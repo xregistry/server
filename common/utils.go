@@ -3,6 +3,8 @@ package common
 import (
 	"bytes"
 	"crypto/md5"
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -19,6 +21,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 	"unicode"
 
@@ -592,19 +595,15 @@ func IncludeTraverse(includeArgs IncludeArgs, data map[string]any) error {
 
 						data := []byte(nil)
 						if IsURL(fn) {
-							res, err := http.Get(fn)
-							if err != nil {
-								return err
+							res, xErr := HttpGet(fn)
+							if res.Code == 0 {
+								return errors.New(xErr.Args["error_detail"])
 							}
-							if res.StatusCode != 200 {
+							if res.Code != 200 {
 								return fmt.Errorf("Error getting %q: %s",
 									fn, res.Status)
 							}
-							data, err = io.ReadAll(res.Body)
-							res.Body.Close()
-							if err != nil {
-								return err
-							}
+							data = res.Body
 						} else {
 							if includeArgs.LocalFiles {
 								if data, err = os.ReadFile(fn); err != nil {
@@ -902,8 +901,7 @@ func FindModelFile(name string) (string, error) {
 		}
 
 		if IsURL(path) {
-			res, err := http.Get(path)
-			if err == nil && res.StatusCode/100 == 2 {
+			if res, _ := HttpGet(path); res.Code/100 == 2 { //xrlint:ignore
 				return path, nil
 			}
 		} else {
@@ -1034,19 +1032,14 @@ func MakeShort(buf []byte) string {
 }
 
 func DownloadURL(urlPath string) ([]byte, error) {
-	res, err := http.Get(urlPath)
-	if err == nil {
-		var data []byte
-		data, err = io.ReadAll(res.Body)
-		res.Body.Close()
-
-		if err == nil {
-			if res.StatusCode/100 != 2 {
-				err = fmt.Errorf("%s:\n%s", res.Status, string(data))
-			} else {
-				return data, nil
-			}
-		}
+	res, xErr := HttpGet(urlPath)
+	var err error
+	if res.Code == 0 {
+		err = errors.New(xErr.Args["error_detail"])
+	} else if res.Code/100 != 2 {
+		err = fmt.Errorf("%s:\n%s", res.Status, string(res.Body))
+	} else {
+		return res.Body, nil
 	}
 
 	return nil, fmt.Errorf("Error retrieving %q: %s", urlPath, err)
@@ -1722,8 +1715,62 @@ func HttpGet(url string) (*HttpResponse, *XRError) {
 	})
 }
 
+var httpTLSMu sync.RWMutex
+var httpTLSConfig *tls.Config // nil means use Go's defaults
+
+// SetHttpTLS controls how HttpDo verifies server certificates. The CA cert in
+// caCertFile (PEM, optional) is trusted in addition to the system's roots.
+// If insecure is true then server certs aren't verified at all.
+func SetHttpTLS(caCertFile string, insecure bool) error {
+	if caCertFile == "" && !insecure {
+		httpTLSMu.Lock()
+		httpTLSConfig = nil
+		httpTLSMu.Unlock()
+		return nil
+	}
+
+	cfg := &tls.Config{InsecureSkipVerify: insecure}
+
+	if caCertFile != "" {
+		data, err := os.ReadFile(caCertFile)
+		if err != nil {
+			return fmt.Errorf("Error reading CA cert file %q: %s",
+				caCertFile, err)
+		}
+		pool, err := x509.SystemCertPool()
+		if err != nil || pool == nil {
+			pool = x509.NewCertPool()
+		}
+		if !pool.AppendCertsFromPEM(data) {
+			return fmt.Errorf("No valid PEM certificates found in %q",
+				caCertFile)
+		}
+		cfg.RootCAs = pool
+	}
+
+	httpTLSMu.Lock()
+	httpTLSConfig = cfg
+	httpTLSMu.Unlock()
+	return nil
+}
+
+func newHttpClient() *http.Client {
+	httpTLSMu.RLock()
+	cfg := httpTLSConfig
+	httpTLSMu.RUnlock()
+
+	if cfg == nil {
+		return &http.Client{}
+	}
+
+	tr := http.DefaultTransport.(*http.Transport).Clone()
+	tr.TLSClientConfig = cfg.Clone()
+	return &http.Client{Transport: tr}
+}
+
 func HttpDo(req *HttpRequest) (*HttpResponse, *XRError) {
-	client := &http.Client{}
+	client := newHttpClient()
+	defer client.CloseIdleConnections()
 	httpRes := &HttpResponse{}
 	bodyReader := bytes.NewReader(req.Body)
 

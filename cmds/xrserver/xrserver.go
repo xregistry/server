@@ -105,6 +105,9 @@ func setupCmds() *cobra.Command {
 	serverCmd.Flags().IntP("port", "p", registry.DefPort,
 		fmt.Sprintf("HTTP Listen port (%d*)", registry.DefPort))
 	serverCmd.Flag("port").DefValue = "0"
+	serverCmd.Flags().StringP("tls-cert", "", "",
+		"TLS cert file (enables HTTPS, requires --tls-key)")
+	serverCmd.Flags().StringP("tls-key", "", "", "TLS private key file")
 	serverCmd.Flags().StringP("rootapp", "", "ui", "Root application (ui,xreg)")
 
 	serverCmd.Flags().BoolP("verify", "", false, "Verify loading and exit")
@@ -155,6 +158,9 @@ func setupCmds() *cobra.Command {
 	runCmd.Flags().IntP("port", "p", registry.DefPort,
 		fmt.Sprintf("HTTP Listen port (%d*)", registry.DefPort))
 	runCmd.Flag("port").DefValue = "0"
+	runCmd.Flags().StringP("tls-cert", "", "",
+		"TLS cert file (enables HTTPS, requires --tls-key)")
+	runCmd.Flags().StringP("tls-key", "", "", "TLS private key file")
 	runCmd.Flags().BoolVarP(&RecreateDB, "recreatedb", "", RecreateDB,
 		"Recreate the DB")
 	runCmd.Flags().BoolVarP(&RecreateReg, "recreatereg", "", RecreateReg,
@@ -236,6 +242,8 @@ func runFunc(cmd *cobra.Command, args []string) {
 	XRSConfig.SetFromCmd("defaultreg", cmd, "registry")
 	XRSConfig.SetFromCmd("http.addr", cmd, "addr")
 	XRSConfig.SetFromCmdInt("http.port", cmd, "port")
+	XRSConfig.SetFromCmd("http.tlscert", cmd, "tls-cert")
+	XRSConfig.SetFromCmd("http.tlskey", cmd, "tls-key")
 	XRSConfig.SetFromCmd("rootapp", cmd, "rootapp")
 	XRSConfig.SetFromCmd("ui.dir", cmd, "ui-dir")
 
@@ -259,6 +267,11 @@ func runFunc(cmd *cobra.Command, args []string) {
 
 	if len(args) > 0 {
 		Stop("Too many arguments on the command line")
+	}
+
+	if (XRSConfig.GetAsString("http.tlscert") == "") !=
+		(XRSConfig.GetAsString("http.tlskey") == "") {
+		Stop("Both --tls-cert and --tls-key must be specified")
 	}
 
 	uiDir := XRSConfig.GetAsString("ui.dir")

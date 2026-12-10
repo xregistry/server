@@ -8,8 +8,10 @@ import (
 	"os/exec"
 	"strings"
 	"testing"
+	"time"
 
 	. "github.com/xregistry/server/common"
+	xrhttp "github.com/xregistry/server/registry/http"
 )
 
 var RepoBase = "https://raw.githubusercontent.com/xregistry/spec/main"
@@ -3758,10 +3760,12 @@ Flags:
       --warns             Show WARNs in console
 
 Global Flags:
+      --cacert string      CA cert file (PEM) to trust for HTTPS
       --config string      Config file ($HOME/.xr)
       --cset stringArray   Override configFile property: --cset NAME[:VALUE]
       --errjson            Print errors as json
   -?, --help               Help for xr
+      --insecure           Don't verify the server's TLS certificate
   -s, --server string      xRegistry server URL
   -v, --verbose            Be chatty
       --version            Print command version string
@@ -6013,4 +6017,81 @@ func TestXRConfigAlias(t *testing.T) {
 2026/09/11 19:23:27 --------------------
 `, 0, MASK_LOGS)
 
+}
+
+func TestXRCACert(t *testing.T) {
+	reg := NewRegistry("TestXRCACert")
+	defer PassDeleteReg(t, reg)
+
+	certFile, keyFile, _ := writeTestCert(t, t.TempDir())
+
+	const port = 8484
+	XCheck(t, !IsPortInUse(port), "Port %d is already in use", port)
+	cfg := XRServerConfig.Clone()
+	cfg.Set("http.port", port)
+	cfg.Set("http.tlscert", certFile)
+	cfg.Set("http.tlskey", keyFile)
+	cfg.Set("DefaultRegistrySID", reg.SID)
+	server := xrhttp.NewServer(cfg).Start()
+	defer server.Close()
+	for i := 0; i < 100 && !IsPortInUse(port); i++ {
+		time.Sleep(20 * time.Millisecond)
+	}
+
+	tmphome := t.TempDir()
+	XNoErr(t, os.Setenv("HOME", tmphome))
+	os.Unsetenv("XR_CACERT")
+	os.Unsetenv("XR_INSECURE")
+	defer os.Unsetenv("XR_SERVER")
+	defer os.Unsetenv("XR_CACERT")
+	defer os.Unsetenv("XR_INSECURE")
+
+	url := fmt.Sprintf("https://localhost:%d/", port)
+	XCLIServer(url)
+	ok := `{
+  "specversion": "` + SPECVERSION + `",
+  "registryid": "TestXRCACert",
+  "self": "` + url + `",
+  "xid": "/",
+  "epoch": 1,
+  "createdat": "YYYY-MM-DDTHH:MM:01Z",
+  "modifiedat": "YYYY-MM-DDTHH:MM:01Z"
+}
+`
+	bad := "*unknown authority*"
+
+	// Untrusted cert
+	XCLI(t, "get", "", "", bad, 1)
+
+	// Cmd line flag
+	XCLI(t, "get --cacert "+certFile, "", ok, "", 0)
+
+	// Missing cert file
+	XCLI(t, "get --cacert /nonexist", "", "", "*Error reading CA cert*", 1)
+
+	// Env var
+	os.Setenv("XR_CACERT", certFile)
+	XCLI(t, "get", "", ok, "", 0)
+	os.Unsetenv("XR_CACERT")
+
+	// Config file
+	XNoErr(t, os.WriteFile(tmphome+"/.xr", []byte("cacert: "+certFile+"\n"),
+		0600))
+	XCLI(t, "get", "", ok, "", 0)
+
+	// Server alias overrides the top-level (bad) value
+	XNoErr(t, os.WriteFile(tmphome+"/.xr", []byte(
+		"cacert: /nonexist\nserver.alias.tls: "+url+
+			"\nserver.alias.tls.cacert: "+certFile+"\n"), 0600))
+	XCLI(t, "get -s tls", "", ok, "", 0)
+
+	// Insecure: flag, env and alias
+	XNoErr(t, os.Remove(tmphome+"/.xr"))
+	XCLI(t, "get --insecure", "", ok, "*verification is disabled*", 0)
+	os.Setenv("XR_INSECURE", "true")
+	XCLI(t, "get", "", ok, "*verification is disabled*", 0)
+	os.Unsetenv("XR_INSECURE")
+	XNoErr(t, os.WriteFile(tmphome+"/.xr", []byte(
+		"server.alias.tls: "+url+"\nserver.alias.tls.insecure: true\n"), 0600))
+	XCLI(t, "get -s tls", "", ok, "*verification is disabled*", 0)
 }

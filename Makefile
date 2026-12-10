@@ -297,6 +297,12 @@ start: mysql cmds waitformysql
 	@echo "# Starting xrserver"
 	./xrserver -vv --rootapp=xreg --ui-dir registry/http/ui $(VERIFY)
 
+# Same as "start" but serves HTTPS with a temporary self-signed cert
+starthttps: mysql cmds waitformysql
+	@echo
+	@echo "# Starting xrserver (HTTPS)"
+	misc/runhttps -vv --rootapp=xreg --ui-dir registry/http/ui $(VERIFY)
+
 notest run local: mysql cmds waitformysql
 	@echo
 	@echo "# Starting xrserver from scratch"

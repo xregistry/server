@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"net/http"
 	"os"
 	"reflect"
 	"strings"
@@ -57,21 +56,13 @@ func ReadFile(fileName string) ([]byte, *XRError) {
 
 		}
 	} else if strings.HasPrefix(fileName, "http") {
-		res, err := http.Get(fileName)
-		if err != nil {
-			return nil, NewXRError("talking_to_server", fileName,
-				"error_detail="+err.Error())
+		res, xErr := HttpGet(fileName)
+		if res.Code == 0 {
+			return nil, xErr
 		}
+		buf = res.Body
 
-		buf, err = io.ReadAll(res.Body)
-		res.Body.Close()
-
-		if err != nil {
-			return nil, NewXRError("parsing_response", fileName,
-				"error_detail="+err.Error()+".")
-		}
-
-		if res.StatusCode/100 != 2 {
+		if res.Code/100 != 2 {
 			return nil, NewXRError("talking_to_server", fileName,
 				"error_detail="+fmt.Sprintf("%s : %s", res.Status, string(buf)))
 		}

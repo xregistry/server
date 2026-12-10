@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"regexp"
+	"strconv"
 	"strings"
 
 	log "github.com/duglin/dlog"
@@ -341,11 +342,22 @@ func main() {
 			// Clean
 			server = strings.TrimSpace(server)
 
+			// TLS settings: cmdline->env->server alias->configFile
+			caCert := XRConfig.GetAsString("cacert")
+			insecure := XRConfig.GetAsBool("insecure")
+
 			// Look to see if 'server' is an alias
 			ok, _ := regexp.MatchString("^[a-zA-Z0-9]+$", server)
 			if ok {
 				data := XRConfig.GetAsString("server.alias." + server)
 				if data != "" {
+					aliasPrefix := "server.alias." + server + "."
+					if XRConfig.GetAsString(aliasPrefix+"cacert") != "" {
+						caCert = XRConfig.GetAsString(aliasPrefix + "cacert")
+					}
+					if XRConfig.GetAsString(aliasPrefix+"insecure") != "" {
+						insecure = XRConfig.GetAsBool(aliasPrefix + "insecure")
+					}
 					prefix := "server.alias." + server + ".header."
 					data := strings.TrimSpace(data)
 					if len(data) == 0 {
@@ -383,6 +395,24 @@ func main() {
 			}
 
 			XRConfig.Set("server.url", server)
+
+			if tmp := os.Getenv("XR_CACERT"); tmp != "" {
+				caCert = tmp
+			}
+			if tmp := os.Getenv("XR_INSECURE"); tmp != "" {
+				insecure, _ = strconv.ParseBool(tmp)
+			}
+			if cmd.Flags().Changed("cacert") {
+				caCert, _ = cmd.Flags().GetString("cacert")
+			}
+			if cmd.Flags().Changed("insecure") {
+				insecure, _ = cmd.Flags().GetBool("insecure")
+			}
+			if insecure {
+				fmt.Fprintf(os.Stderr, "Warning: TLS certificate "+
+					"verification is disabled\n")
+			}
+			Error(SetHttpTLS(caCert, insecure))
 		},
 	}
 
@@ -404,6 +434,10 @@ func main() {
 		"Override configFile property: --cset NAME[:VALUE]")
 	xrCmd.PersistentFlags().StringP("server", "s", "",
 		"xRegistry server URL")
+	xrCmd.PersistentFlags().StringP("cacert", "", "",
+		"CA cert file (PEM) to trust for HTTPS")
+	xrCmd.PersistentFlags().BoolP("insecure", "", false,
+		"Don't verify the server's TLS certificate")
 	xrCmd.PersistentFlags().BoolVarP(&ErrJson, "errjson", "", false,
 		"Print errors as json")
 	xrCmd.PersistentFlags().BoolP("help", "?", false, "Help for xr")

@@ -625,3 +625,19 @@ func TestSplitCommandLine(t *testing.T) {
 		XEqual(t, "", res, exp)
 	}
 }
+
+func TestSetHttpTLSBadCert(t *testing.T) {
+	defer SetHttpTLS("", false)
+
+	if err := SetHttpTLS("/nonexistent", false); err == nil {
+		t.Fatalf("Missing file should fail")
+	}
+
+	bad := t.TempDir() + "/bad.pem"
+	if err := os.WriteFile(bad, []byte("not a cert"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := SetHttpTLS(bad, false); err == nil {
+		t.Fatalf("Non-PEM file should fail")
+	}
+}
