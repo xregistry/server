@@ -179,7 +179,7 @@ GROUP: dirs / dir
     ├ createdat                      timestamp    y     -    y
     ├ description                    string       -     -    y
     ├ documentation                  url          -     -    y
-    ├ documenturl                    url          -     y    y
+    ├ documenturl                    uri          -     y    y
     ├ epoch                          uinteger     y     y    y
     ├ file                           any          -     -    y
     ├ filebase64                     string       -     -    y
@@ -1523,7 +1523,7 @@ files2 / file2   true      0
       },
       "documenturl": {
         "name": "documenturl",
-        "type": "url",
+        "type": "uri",
         "readonly": true
       },
       "epoch": {
