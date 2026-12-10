@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# Wrapper around ./xrserver that serves HTTPS using a throw-away self-signed
+# cert for localhost. The cert/key live in a temp dir that's erased on exit.
+#
+# Usage: misc/runhttps [xrserver args...]
+#   e.g. misc/runhttps -p 8443
+#   then: xr get -s https://localhost:8443 --cacert <cert path printed at
+#   start-up>   (or just use: xr --insecure ...)
+
+set -e
+
+DIR=$(mktemp -d "${TMPDIR:-/tmp}/xrhttps.XXXXXX")
+trap 'rm -rf "$DIR"' EXIT
+
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
+    -keyout "$DIR/key.pem" -out "$DIR/cert.pem" -subj "/CN=localhost" \
+    -addext "subjectAltName=DNS:localhost,IP:127.0.0.1,IP:::1" \
+    >/dev/null 2>&1
+
+echo "TLS cert: $DIR/cert.pem" >&2
+
+# Not 'exec' so that the trap can clean up when the server stops.
+# Forward signals so ^C / kill reach the server, then clean up.
+./xrserver "$@" --tls-cert "$DIR/cert.pem" --tls-key "$DIR/key.pem" &
+PID=$!
+trap 'kill -TERM $PID 2>/dev/null' INT TERM
+set +e
+wait $PID
+RC=$?
+# A signal interrupts the first wait - wait again for the real exit
+if kill -0 $PID 2>/dev/null; then
+    wait $PID
+    RC=$?
+fi
+exit $RC
