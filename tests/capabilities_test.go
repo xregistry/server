@@ -97,6 +97,7 @@ func TestCapabilitySimple(t *testing.T) {
     ]
   },
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",
@@ -226,6 +227,7 @@ func TestCapabilitySimple(t *testing.T) {
       ]
     },
     "flags": [
+      "bare",
       "binary",
       "collections",
       "doc",
@@ -496,6 +498,7 @@ func TestCapabilityPath(t *testing.T) {
     ]
   },
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",
@@ -780,8 +783,8 @@ func TestCapabilityPath(t *testing.T) {
     ]
   },
   "flags": [
-    "binary", "collections", "doc", "epoch", "filter", "inline", "ignore",
-    "setdefaultversionid", "sort", "specversion"
+    "bare", "binary", "collections", "doc", "epoch", "filter", "inline",
+    "ignore", "setdefaultversionid", "sort", "specversion"
   ],
   "formats": [
     "avro*",
@@ -871,6 +874,7 @@ func TestCapabilityPath(t *testing.T) {
     ]
   },
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",
@@ -988,6 +992,7 @@ func TestCapabilityPath(t *testing.T) {
     ]
   },
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",
@@ -1381,8 +1386,8 @@ func TestCapabilityAttr(t *testing.T) {
     ]
   },
   "flags": [
-    "binary", "collections", "doc", "epoch", "filter", "inline", "ignore",
-    "setdefaultversionid", "sort", "specversion", "limit", "offset"
+    "bare", "binary", "collections", "doc", "epoch", "filter", "inline",
+    "ignore", "setdefaultversionid", "sort", "specversion", "limit", "offset"
   ],
   "formats": [
     "avro*",
@@ -1483,6 +1488,7 @@ func TestCapabilityAttr(t *testing.T) {
       ]
     },
     "flags": [
+      "bare",
       "binary",
       "collections",
       "doc",
@@ -1601,6 +1607,7 @@ func TestCapabilityAttr(t *testing.T) {
     ]
   },
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",
@@ -1732,8 +1739,8 @@ func TestCapabilityAttr(t *testing.T) {
 
 }
 
-// "binary", "collections", "doc", "epoch", "filter", "inline", "ignore",
-// "setdefaultversionid", "sort", "specversion"})
+// "bare", "binary", "collections", "doc", "epoch", "filter", "inline",
+// "ignore", "setdefaultversionid", "sort", "specversion"})
 
 func TestCapabilityFlagsOff(t *testing.T) {
 	reg := NewRegistry("TestCapabilityFlags")
@@ -2030,6 +2037,7 @@ func TestCapabilityOffered(t *testing.T) {
   "flags": {
     "type": "array",
     "enum": [
+      "bare",
       "binary",
       "collections",
       "doc",
@@ -3024,6 +3032,7 @@ func TestCapabilityPatchRootSemantics(t *testing.T) {
     ]
   },
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",
@@ -3930,6 +3939,7 @@ func TestCapabilityNullHandling(t *testing.T) {
       ]
     },
     "flags": [
+      "bare",
       "binary",
       "collections",
       "doc",
@@ -4052,6 +4062,7 @@ func TestCapabilityNullHandling(t *testing.T) {
     ]
   },
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",
@@ -4255,6 +4266,7 @@ func TestCapabilityNullHandling(t *testing.T) {
     ]
   },
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",
@@ -4572,6 +4584,7 @@ func TestCapabilityWildcard(t *testing.T) {
   },
   "compatibilities": {},
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",
@@ -4609,6 +4622,7 @@ func TestCapabilityWildcard(t *testing.T) {
   },
   "compatibilities": {},
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",
@@ -4907,6 +4921,7 @@ func TestCapabilityWildcard(t *testing.T) {
     ]
   },
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",
@@ -4968,6 +4983,7 @@ func TestCapabilityWildcard(t *testing.T) {
       ]
     },
     "flags": [
+      "bare",
       "binary",
       "collections",
       "doc",
@@ -5023,6 +5039,7 @@ func TestCapabilityWildcard(t *testing.T) {
   },
   "compatibilities": {},
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",

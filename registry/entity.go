@@ -208,6 +208,7 @@ func InitOrderedSpecProps() {
 				Types:        "", // Yes even ENTITY_RESOURCE
 				XrefRequired: true,
 				UIMonospace:  true,
+				BareHide:     true,
 
 				CheckFn: func(e *Entity) *XRError {
 					singular := e.Singular
@@ -291,6 +292,7 @@ func InitOrderedSpecProps() {
 				Types:       StrTypes(ENTITY_VERSION),
 				UIMonospace: true,
 				UILabel:     "Version ID",
+				BareHide:    true,
 
 				CheckFn: func(e *Entity) *XRError {
 					oldID := any(e.UID)
@@ -448,7 +450,8 @@ func InitOrderedSpecProps() {
 			Type: XID,
 
 			Internals: &AttrInternals{
-				Types: StrTypes(ENTITY_META),
+				Types:    StrTypes(ENTITY_META),
+				BareHide: true,
 			},
 		},
 		{
@@ -596,8 +599,9 @@ func InitOrderedSpecProps() {
 			Required: true,
 
 			Internals: &AttrInternals{
-				Types:   StrTypes(ENTITY_REGISTRY, ENTITY_GROUP, ENTITY_META, ENTITY_VERSION),
-				UILabel: "Created",
+				Types:    StrTypes(ENTITY_REGISTRY, ENTITY_GROUP, ENTITY_META, ENTITY_VERSION),
+				UILabel:  "Created",
+				BareHide: true,
 
 				UpdateFn: func(e *Entity) *XRError {
 					if e.Type == ENTITY_META && e.GetAsString("xref") != "" {
@@ -634,8 +638,9 @@ func InitOrderedSpecProps() {
 			Required: true,
 
 			Internals: &AttrInternals{
-				Types:   StrTypes(ENTITY_REGISTRY, ENTITY_GROUP, ENTITY_META, ENTITY_VERSION),
-				UILabel: "Modified",
+				Types:    StrTypes(ENTITY_REGISTRY, ENTITY_GROUP, ENTITY_META, ENTITY_VERSION),
+				UILabel:  "Modified",
+				BareHide: true,
 
 				UpdateFn: func(e *Entity) *XRError {
 					if e.Type == ENTITY_META && e.GetAsString("xref") != "" {
@@ -789,8 +794,9 @@ func InitOrderedSpecProps() {
 			Default:  false,
 
 			Internals: &AttrInternals{
-				Types:   StrTypes(ENTITY_META),
-				UILabel: "Read Only",
+				Types:    StrTypes(ENTITY_META),
+				UILabel:  "Read Only",
+				BareHide: true,
 			},
 		},
 		{
@@ -839,8 +845,9 @@ func InitOrderedSpecProps() {
 			},
 
 			Internals: &AttrInternals{
-				Types:   StrTypes(ENTITY_GROUP, ENTITY_META),
-				UILabel: "Deprecated",
+				Types:    StrTypes(ENTITY_GROUP, ENTITY_META),
+				UILabel:  "Deprecated",
+				BareHide: true,
 
 				UpdateFn: func(e *Entity) *XRError {
 					dep, ok := e.NewObject["deprecated"]
@@ -891,7 +898,8 @@ func InitOrderedSpecProps() {
 			},
 
 			Internals: &AttrInternals{
-				Types: StrTypes(ENTITY_GROUP),
+				Types:    StrTypes(ENTITY_GROUP),
+				BareHide: true,
 
 				CheckFn: func(e *Entity) *XRError {
 					g := e.Self.(*Group)
@@ -923,6 +931,7 @@ func InitOrderedSpecProps() {
 				Types:       StrTypes(ENTITY_VERSION),
 				UIMonospace: true,
 				UILabel:     "Ancestor Version ID",
+				BareHide:    true,
 
 				UpdateFn: func(e *Entity) *XRError {
 					_, ok := e.NewObject["ancestorid"]
@@ -1230,6 +1239,7 @@ func InitOrderedSpecProps() {
 				Types:       StrTypes(ENTITY_META),
 				UIMonospace: true,
 				UILabel:     "Default Version ID",
+				BareHide:    true,
 
 				UpdateFn: func(e *Entity) *XRError {
 					// Make sure it has a value, if not copy from existing
@@ -1351,8 +1361,9 @@ func InitOrderedSpecProps() {
 			Default:  false,
 
 			Internals: &AttrInternals{
-				Types:   StrTypes(ENTITY_META),
-				UILabel: "Default Version Sticky",
+				Types:    StrTypes(ENTITY_META),
+				UILabel:  "Default Version Sticky",
+				BareHide: true,
 
 				CheckFn: func(e *Entity) *XRError {
 					if e.GetResourceModel().GetMaxVersions() == 1 {

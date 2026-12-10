@@ -85,10 +85,8 @@ func TestMain(m *testing.M) {
 	}
 	os.Setenv("HOME", tmpHome)
 
-	if tmp := os.Getenv("RX_VERBOSE"); tmp != "" {
-		if tmpInt, err := strconv.Atoi(tmp); err == nil {
-			log.AddVerbose(tmpInt)
-		}
+	if tmp := os.Getenv("XR_VERBOSE"); tmp != "" {
+		log.AddVerbose(tmp)
 	}
 
 	XRServerConfig = registry.NewXRServerConfig("")
@@ -113,7 +111,6 @@ func TestMain(m *testing.M) {
 		panic("Port 8181 is already in use - kill it")
 	}
 
-	// Start xRegistry HTTP server
 	XRServerConfig.Set("rootapp", "xreg")
 	XRServerConfig.Set("http.addr", "")
 	XRServerConfig.Set("http.port", 8181)
@@ -572,7 +569,7 @@ func XCheckHTTP(t *testing.T, reg *registry.Registry, test *HTTPTest, flags ...s
 		}
 
 		// Make sure headers that start with '-' are NOT in the response
-		if name[0] == '-' {
+		if len(name) > 0 && name[0] == '-' {
 			if _, ok := resHeaders[name[1:]]; ok {
 				t.Errorf("%sHeader '%s: %s' should not be "+
 					"present\n\nGot headers:%s",
@@ -596,6 +593,11 @@ func XCheckHTTP(t *testing.T, reg *registry.Registry, test *HTTPTest, flags ...s
 			if value == "xxx" {
 				resValue = "xxx"
 			}
+		}
+
+		if name == "xregistry-shortself" {
+			value = "xxx"
+			resValue = "xxx"
 		}
 
 		// Mask timestamps
@@ -959,4 +961,152 @@ func WaitForURL(url string) error {
 				"Err: %s", url, string(res.Body))
 		}
 	}
+}
+
+func LoadFullRegistry(t *testing.T, reg *registry.Registry) {
+	importJSON := `{
+  "capabilities": {
+    "shortself": true
+  },
+  "modelsource": {
+    "description": "Full registry",
+    "documentation": "http://example.com",
+    "labels": { "reglabel1": "val1", "regllabel2": "val2" },
+    "attributes": {
+      "strext": {
+        "type": "string",
+        "description": "string ext",
+        "ifvalues": {
+          "more": {
+            "siblingattributes": {
+              "strextmore": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "intext": {
+        "name": "intext",
+        "type": "integer",
+        "enum": [ 1,2,3 ],
+        "strict": true,
+        "required": true,
+        "default": 2
+      },
+      "roext": {
+        "type": "boolean",
+        "readonly": true,
+        "required": true,
+        "default": true
+      },
+      "*": {
+        "type": "string"
+      }
+    },
+    "groups": {
+      "dirs": {
+        "singular": "dir",
+        "description": "directories",
+        "documentation": "http://example.com/dirs",
+        "icon": "http://soaphub.org/svggen/folder/%20",
+        "labels": { "groupdirlabel": "hi" },
+        "modelversion": "v1.0",
+        "modelcompatiblewith": "http://example.com/model",
+        "attributes": {
+          "dirext": {
+            "type": "string"
+          },
+          "*": {
+            "type": "string"
+          }
+        },
+        "constraints": {
+          "files.name": {
+            "default": "myName"
+          }
+        },
+  
+        "resources": {
+          "files": {
+            "singular": "file",
+            "description": "a file",
+            "documentation": "http://example.com/docs/files",
+            "icon": "http://soaphub.org/svggen/files/%20",
+            "labels": { "filelabel1": "val" },
+            "modelversion": "v2.0",
+            "modelcompatiblewith": "http://example.com/resources/files",
+            "maxversions": 5,
+            "setversionid": false,
+            "hasdocument": true,
+            "versionmode": "createdat",
+            "singleversionroot": true,
+            "validateformat": true,
+            "validatecompatibility": true,
+            "strictvalidation": false,
+            "typemap": {
+              "text/*": "string"
+            },
+            "attributes": {
+              "matcher": {
+                "type": "integer",
+                "matchversions": true
+              },
+              "*": {
+                "type": "string"
+              }
+            },
+            "metaattributes": {
+              "*": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "name": "regname",
+  "description": "regdesc",
+  "documentation": "urn://regdocs",
+  "icon": "urn://regicon",
+  "labels": { "reglabel": "foo" },
+  "regext": "hello",
+  "dirs": {
+    "d1": {
+      "name": "myName",
+      "description": "ddesc",
+      "documentation": "urn://ddocs",
+      "icon": "urn://dicon",
+      "labels": { "dirlabel": "dfoo" },
+      "dirext": "dirhello",
+      "deprecated": {},
+      "constraints": {
+        "files.name" : {
+          "equals": "name"
+        }
+      },
+      "files": {
+        "f1": {
+          "description": "fdesc",
+          "documentation": "urn://fdocs",
+          "icon": "urn://ficon",
+          "labels": { "filelabel": "ffoo" },
+          "fileext": "filehello",
+          "meta": {
+            "labels": { "metalabel": "mfoo" },
+            "deprecated": {},
+            "compatibility": "backward",
+            "metaext": "metahello"
+          },
+          "format": "unknown",
+          "file": "Hello world\n"
+        }
+      }
+    }
+  }
+}
+`
+
+	XHTTP(t, reg, "PATCH", "/", importJSON, 200, "*")
 }

@@ -86,8 +86,12 @@ var SupportedAvailable = map[string]*AvailableObject{
 var SupportedCompatibilities = map[string][]string{}
 
 var SupportedFlags = ArrayToLower([]string{
-	"binary", "collections", "doc", "epoch", "filter", "ignore", "inline",
-	"limit", "offset", "setdefaultversionid", "sort", "specversion"})
+	"bare", "binary", "collections", "doc", "epoch", "filter", "ignore",
+	"inline", "limit", "offset", "setdefaultversionid", "sort", "specversion"})
+
+// Flags that don't take a value: ?flag, ?flag=, ?flag=true and ?flag=1 mean
+// "on", while ?flag=false and ?flag=0 mean "off" (same as not specifying it).
+var BooleanFlags = []string{"bare", "binary", "collections", "doc"}
 
 var SupportedFormats = []string{}
 

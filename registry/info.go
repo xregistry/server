@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -541,7 +542,9 @@ func (info *RequestInfo) ParseRequest(tx *Tx) *XRError {
 	}
 
 	// Save HTTP Header as flags before anyone asks to check them.
-	info.ParseFlags()
+	if xErr = info.ParseFlags(); xErr != nil {
+		return xErr
+	}
 
 	xErr = info.ProcessCapabilitiesModelSource()
 	if xErr != nil {
@@ -827,17 +830,35 @@ func (info *RequestInfo) ParseRegistryURL() *XRError {
 	return nil
 }
 
-func (info *RequestInfo) ParseFlags() {
+func (info *RequestInfo) ParseFlags() *XRError {
 	// Save HTTP Header as flags before anyone asks to check them.
 	// Notice boolean flags end up with [] as a value.
 	info.Flags = map[string][]string{}
 	params := info.OriginalRequest.URL.Query()
 	for _, flag := range SupportedFlags {
 		val, ok := params[flag]
-		if ok {
-			info.Flags[flag] = val
+		if !ok {
+			continue
 		}
+
+		if slices.Contains(BooleanFlags, flag) {
+			// Last one wins
+			switch strings.ToLower(val[len(val)-1]) {
+			case "", "true", "1":
+				val = []string{}
+			case "false", "0":
+				continue
+			default:
+				return NewXRError("bad_request",
+					info.OriginalRequest.URL.RequestURI(),
+					"error_detail=Invalid value for the \""+flag+
+						"\" flag (\""+val[len(val)-1]+
+						"\"), must be one of: true, false, 1, 0 or empty")
+			}
+		}
+		info.Flags[flag] = val
 	}
+	return nil
 }
 
 func (info *RequestInfo) ParseRequestURL() *XRError {

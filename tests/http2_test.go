@@ -10446,6 +10446,7 @@ func TestHTTPSpecVersionPatchIgnore(t *testing.T) {
     ]
   },
   "flags": [
+    "bare",
     "binary",
     "collections",
     "doc",

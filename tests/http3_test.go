@@ -2,12 +2,14 @@ package tests
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"regexp"
 	"strings"
 	"testing"
 
 	. "github.com/xregistry/server/common"
+	"github.com/xregistry/server/registry"
 )
 
 func TestHTTPMixedCase(t *testing.T) {
@@ -7776,4 +7778,1123 @@ func TestHTTPTxIDHeader(t *testing.T) {
 	check("GET", "/dirs/d1/files/f1/metax", 404, true)         // meta
 	check("GET", "/dirs/d1/files/f1/meta/x", 404, true)        // meta
 	check("GET", "/dirs/d1/files/f1/versions/nope", 404, true) // version
+}
+
+// The client-owned attributes of f1 (and x1), with all lines but the first
+// indented by "ind" spaces (the first is expected to follow a "{" or similar)
+func bareFileAttrs(ind int) string {
+	s := `"name": "my file",
+"description": "desc",
+"labels": {
+  "k": "v"
+},
+"contenttype": "text/plain",
+"myext": "héllo"`
+	return strings.ReplaceAll(s, "\n", "\n"+strings.Repeat(" ", ind))
+}
+
+// Indent all but the first line of a doc so it can be embedded in another
+func bareIndent(s string, ind int) string {
+	return strings.ReplaceAll(strings.TrimSpace(s), "\n",
+		"\n"+strings.Repeat(" ", ind))
+}
+
+func TestHTTPBare(t *testing.T) {
+	reg := NewRegistry("TestHTTPBare")
+	defer PassDeleteReg(t, reg)
+
+	XHTTP(t, reg, "PUT", "/modelsource", `{
+  "attributes": { "*": { "type": "any" } },
+  "groups": {
+    "dirs": {
+      "singular": "dir",
+      "attributes": { "*": { "type": "any" } },
+      "resources": {
+        "files": {
+          "singular": "file",
+          "attributes": { "*": { "type": "any" } }
+        }
+      }
+    }
+  }
+}`, 200, "*")
+	XHTTP(t, reg, "PUT", "/", `{
+  "name": "my reg", "myext": "reg ext"
+}`, 200, "*")
+	XHTTP(t, reg, "PUT", "/dirs/d1", `{
+  "name": "my dir", "myext": 5
+}`, 201, "*")
+	XHTTP(t, reg, "PUT", "/dirs/d1/files/f1$details", `{
+  "name": "my file", "description": "desc", "labels": {"k": "v"},
+  "contenttype": "text/plain", "myext": "héllo", "file": "hi"
+}`, 201, "*")
+	XHTTP(t, reg, "PUT", "/dirs/d1/files/x1/meta",
+		`{"xref":"/dirs/d1/files/f1"}`, 201, "*")
+
+	// Timestamps get masked, so we just need distinct values wherever the
+	// actual ones are distinct
+	const t1, t2 = "2000-01-01T01:01:01Z", "2000-01-01T01:01:02Z"
+
+	// GET url, check ALL xRegistry-* headers ("name:value", txid is always
+	// checked) and the full body.
+	get := func(url string, hdrs []string, body string) {
+		t.Helper()
+		XCheckHTTP(t, reg, &HTTPTest{
+			Name:       url,
+			URL:        url,
+			Method:     "GET",
+			Code:       200,
+			ResHeaders: append([]string{"xRegistry-txid:xxx"}, hdrs...),
+			ResBody:    body,
+		})
+	}
+	body := func(url string) string {
+		t.Helper()
+		return XDoHTTP(t, reg, "GET", url, "").body
+	}
+
+	regHdrs := func(self, dirs string) []string {
+		return []string{
+			"xRegistry-specversion:1.0-rc4",
+			"xRegistry-registryid:TestHTTPBare",
+			"xRegistry-self:" + self,
+			"xRegistry-xid:/",
+			"xRegistry-xid:/",
+			"xRegistry-epoch:4",
+			"xRegistry-createdat:" + t1,
+			"xRegistry-modifiedat:" + t2,
+			"xRegistry-dirsurl:" + dirs,
+		}
+	}
+	dirHdrs := func(self, files string) []string {
+		return []string{
+			"xRegistry-dirid:d1",
+			"xRegistry-self:" + self,
+			"xRegistry-xid:/dirs/d1",
+			"xRegistry-epoch:3",
+			"xRegistry-createdat:" + t1,
+			"xRegistry-modifiedat:" + t2,
+			"xRegistry-filesurl:" + files,
+		}
+	}
+	// Meta - nothing client-owned, so the body is empty
+	metaHdrs := func(id, self string) []string {
+		return []string{
+			"xRegistry-fileid:" + id,
+			"xRegistry-epoch:1",
+			"xRegistry-self:" + self,
+			"xRegistry-xid:/dirs/d1/files/" + id + "/meta",
+			"xRegistry-createdat:" + t1,
+			"xRegistry-modifiedat:" + t1,
+			"xRegistry-readonly:false",
+			"xRegistry-defaultversionid:1",
+			"xRegistry-defaultversionsticky:false",
+			"xRegistry-defaultversionurl:http://localhost:8181/dirs/d1/" +
+				"files/" + id + "/versions/1$details",
+		}
+	}
+
+	// Registry
+	get("/?bare", regHdrs("http://localhost:8181/", "http://localhost:8181/dirs"), `{
+  "name": "my reg",
+  "myext": "reg ext"
+}
+`)
+
+	// Group collection - no headers
+	get("/dirs?bare", nil, `{
+  "d1": {
+    "name": "my dir",
+    "myext": 5
+  }
+}
+`)
+
+	// Group
+	get("/dirs/d1?bare", dirHdrs("http://localhost:8181/dirs/d1",
+		"http://localhost:8181/dirs/d1/files"), `{
+  "name": "my dir",
+  "myext": 5
+}
+`)
+
+	// Resource collection and Version collection - no headers
+	get("/dirs/d1/files?bare", nil, `{
+  "f1": {
+    `+bareFileAttrs(4)+`
+  },
+  "x1": {
+    `+bareFileAttrs(4)+`
+  }
+}
+`)
+	get("/dirs/d1/files/f1/versions?bare", nil, `{
+  "1": {
+    `+bareFileAttrs(4)+`
+  }
+}
+`)
+
+	// Resource$details
+	get("/dirs/d1/files/f1$details?bare", []string{
+		"xRegistry-fileid:f1",
+		"xRegistry-versionid:1",
+		"xRegistry-isdefault:true",
+		"xRegistry-ancestorid:1",
+		"xRegistry-self:http://localhost:8181/dirs/d1/files/f1$details",
+		"xRegistry-xid:/dirs/d1/files/f1",
+		"xRegistry-epoch:1",
+		"xRegistry-createdat:" + t1,
+		"xRegistry-modifiedat:" + t1,
+		"xRegistry-metaurl:http://localhost:8181/dirs/d1/files/f1/meta",
+		"xRegistry-versionsurl:http://localhost:8181/dirs/d1/files/f1/versions",
+		"xRegistry-documenturl:http://localhost:8181/dirs/d1/files/f1",
+	}, `{
+  `+bareFileAttrs(2)+`
+}
+`)
+
+	// Version$details
+	get("/dirs/d1/files/f1/versions/1$details?bare", []string{
+		"xRegistry-fileid:f1",
+		"xRegistry-versionid:1",
+		"xRegistry-isdefault:true",
+		"xRegistry-ancestorid:1",
+		"xRegistry-self:http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+		"xRegistry-xid:/dirs/d1/files/f1/versions/1",
+		"xRegistry-epoch:1",
+		"xRegistry-createdat:" + t1,
+		"xRegistry-modifiedat:" + t1,
+		"xRegistry-documenturl:http://localhost:8181/dirs/d1/files/f1/versions/1",
+	}, `{
+  `+bareFileAttrs(2)+`
+}
+`)
+
+	// Meta
+	get("/dirs/d1/files/f1/meta?bare",
+		metaHdrs("f1", "http://localhost:8181/dirs/d1/files/f1/meta"),
+		"{\n}\n")
+
+	// Meta of an xref'd Resource - xref is pruned, but it's a header
+	get("/dirs/d1/files/x1/meta?bare",
+		append(metaHdrs("x1", "http://localhost:8181/dirs/d1/files/x1/meta"),
+			"xRegistry-xref:/dirs/d1/files/f1"),
+		"{\n}\n")
+
+	// Resource with a doc - body is the doc, headers are the normal ones
+	get("/dirs/d1/files/f1?bare", []string{
+		"xRegistry-fileid:f1", "xRegistry-versionid:1",
+		"xRegistry-isdefault:true", "xRegistry-ancestorid:1",
+		"xRegistry-self:http://localhost:8181/dirs/d1/files/f1",
+		"xRegistry-xid:/dirs/d1/files/f1", "xRegistry-epoch:1",
+		"xRegistry-createdat:" + t1, "xRegistry-modifiedat:" + t1,
+		"xRegistry-name:my file", "xRegistry-description:desc",
+		"xRegistry-labels.k:v",
+		"xRegistry-detailsurl:http://localhost:8181/dirs/d1/files/f1$details",
+		"xRegistry-metaurl:http://localhost:8181/dirs/d1/files/f1/meta",
+		"xRegistry-versionsurl:http://localhost:8181/dirs/d1/files/f1/versions",
+		"xRegistry-versionscount:1",
+		"xRegistry-documenturl:http://localhost:8181/dirs/d1/files/f1",
+	}, "hi")
+
+	// Inline - the collection appears (but no url/count), its entities are
+	// pruned, and only the top-most entity has headers
+	get("/dirs/d1?bare&inline=files.meta",
+		dirHdrs("http://localhost:8181/dirs/d1",
+			"http://localhost:8181/dirs/d1/files"), `{
+  "name": "my dir",
+  "myext": 5,
+
+  "files": {
+    "f1": {
+      `+bareFileAttrs(6)+`,
+      "meta": {
+      }
+    },
+    "x1": {
+      `+bareFileAttrs(6)+`,
+      "meta": {
+      }
+    }
+  }
+}
+`)
+
+	rootHdrs := regHdrs("http://localhost:8181/", "http://localhost:8181/dirs")
+	get("/?bare&inline=dirs", rootHdrs, `{
+  "name": "my reg",
+  "myext": "reg ext",
+
+  "dirs": {
+    "d1": {
+      "name": "my dir",
+      "myext": 5
+    }
+  }
+}
+`)
+
+	// Nested collections: attributes are removed at every level
+	get("/?bare&inline=dirs.files.versions", rootHdrs, fmt.Sprintf(`{
+  "name": "my reg",
+  "myext": "reg ext",
+
+  "dirs": {
+    "d1": {
+      "name": "my dir",
+      "myext": 5,
+
+      "files": {
+        "f1": {
+          %s,
+
+          "versions": {
+            "1": {
+              %s
+            }
+          }
+        },
+        "x1": {
+          %s,
+
+          "versions": {
+            "1": {
+              %s
+            }
+          }
+        }
+      }
+    }
+  }
+}
+`, bareFileAttrs(10), bareFileAttrs(14), bareFileAttrs(10),
+		bareFileAttrs(14)))
+
+	get("/?bare&inline=dirs.files.meta", rootHdrs, fmt.Sprintf(`{
+  "name": "my reg",
+  "myext": "reg ext",
+
+  "dirs": {
+    "d1": {
+      "name": "my dir",
+      "myext": 5,
+
+      "files": {
+        "f1": {
+          %s,
+          "meta": {
+          }
+        },
+        "x1": {
+          %s,
+          "meta": {
+          }
+        }
+      }
+    }
+  }
+}
+`, bareFileAttrs(10), bareFileAttrs(10)))
+
+	// inline=* - everything, except model, capabilities and modelsource
+	get("/?bare&inline=*", rootHdrs, fmt.Sprintf(`{
+  "name": "my reg",
+  "myext": "reg ext",
+
+  "dirs": {
+    "d1": {
+      "name": "my dir",
+      "myext": 5,
+
+      "files": {
+        "f1": {
+          %s,
+
+          "file": "hi",
+          "meta": {
+          },
+
+          "versions": {
+            "1": {
+              %s,
+
+              "file": "hi"
+            }
+          }
+        },
+        "x1": {
+          %s,
+
+          "file": "hi",
+          "meta": {
+          },
+
+          "versions": {
+            "1": {
+              %s,
+
+              "file": "hi"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+`, bareFileAttrs(10), bareFileAttrs(14), bareFileAttrs(10),
+		bareFileAttrs(14)))
+
+	// model, capabilities and modelsource can be inlined, and they are
+	// not changed by bare
+	caps := bareIndent(body("/capabilities"), 2)
+	model := bareIndent(body("/model"), 2)
+	msrc := bareIndent(body("/modelsource"), 2)
+
+	get("/?bare&inline=capabilities,modelsource", rootHdrs, `{
+  "name": "my reg",
+  "myext": "reg ext",
+
+  "capabilities": `+caps+`,
+  "modelsource": `+msrc+`
+}
+`)
+	get("/?bare&inline=model", rootHdrs, `{
+  "name": "my reg",
+  "myext": "reg ext",
+
+  "model": `+model+`
+}
+`)
+	get("/?bare&inline=model,capabilities,modelsource", rootHdrs, `{
+  "name": "my reg",
+  "myext": "reg ext",
+
+  "capabilities": `+caps+`,
+  "model": `+model+`,
+  "modelsource": `+msrc+`
+}
+`)
+
+	// /export - bare is applied to everything in it (and it's smaller)
+	get("/export?bare", regHdrs("#", "#/dirs"), `{
+  "name": "my reg",
+  "myext": "reg ext",
+
+  "capabilities": `+caps+`,
+  "modelsource": `+msrc+`,
+
+  "dirs": {
+    "d1": {
+      "name": "my dir",
+      "myext": 5,
+
+      "files": {
+        "f1": {
+          "meta": {
+          },
+          "versions": {
+            "1": {
+              `+bareFileAttrs(14)+`,
+
+              "file": "hi"
+            }
+          }
+        },
+        "x1": {
+          "meta": {
+          }
+        }
+      }
+    }
+  }
+}
+`)
+	full := body("/export")
+	bare := body("/export?bare")
+	XCheck(t, strings.Contains(full, `"epoch":`), "export should have epoch")
+	XCheck(t, !strings.Contains(bare, `"epoch":`), "bare has epoch: %s", bare)
+	XCheck(t, len(bare) < len(full), "bare export should be smaller")
+
+	// ?doc reduces the set of attributes - and hence headers - and turns
+	// some URLs into relative ones (only when what they point to is inlined)
+	get("/?doc&bare", regHdrs("#", "http://localhost:8181/dirs"), `{
+  "name": "my reg",
+  "myext": "reg ext"
+}
+`)
+
+	get("/dirs/d1?doc&bare&inline=files", dirHdrs("#", "#/files"), `{
+  "name": "my dir",
+  "myext": 5,
+
+  "files": {
+    "f1": {
+    },
+    "x1": {
+    }
+  }
+}
+`)
+
+	// Default Version attributes are not on the Resource (nor are headers)
+	get("/dirs/d1/files/f1?doc&bare", []string{
+		"xRegistry-fileid:f1",
+		"xRegistry-self:#",
+		"xRegistry-xid:/dirs/d1/files/f1",
+		"xRegistry-metaurl:http://localhost:8181/dirs/d1/files/f1/meta",
+		"xRegistry-versionsurl:http://localhost:8181/dirs/d1/files/f1/versions",
+	}, "{\n}\n")
+
+	get("/dirs/d1/files/f1?doc&bare&inline=meta,versions", []string{
+		"xRegistry-fileid:f1",
+		"xRegistry-self:#",
+		"xRegistry-xid:/dirs/d1/files/f1",
+		"xRegistry-metaurl:#/meta",
+		"xRegistry-versionsurl:#/versions",
+	}, `{
+  "meta": {
+  },
+  "versions": {
+    "1": {
+      `+bareFileAttrs(6)+`
+    }
+  }
+}
+`)
+
+	// No documenturl, but versionid etc. are there
+	get("/dirs/d1/files/f1/versions/1?doc&bare", []string{
+		"xRegistry-fileid:f1", "xRegistry-versionid:1",
+		"xRegistry-isdefault:true", "xRegistry-ancestorid:1",
+		"xRegistry-self:#", "xRegistry-xid:/dirs/d1/files/f1/versions/1",
+		"xRegistry-epoch:1", "xRegistry-createdat:" + t1,
+		"xRegistry-modifiedat:" + t1,
+	}, `{
+  `+bareFileAttrs(2)+`
+}
+`)
+
+	// defaultversionurl is absolute since the Version isn't in the response
+	get("/dirs/d1/files/f1/meta?doc&bare", metaHdrs("f1", "#"), "{\n}\n")
+
+	XHTTP(t, reg, "DELETE", "/dirs", "", 204, "")
+
+	LoadFullRegistry(t, reg)
+
+	XHTTP(t, reg, "GET", "/?inline=*", "", 200, `{
+  "specversion": "1.0-rc4",
+  "registryid": "TestHTTPBare",
+  "self": "http://localhost:8181/",
+  "shortself": "http://localhost:8181/",
+  "xid": "/",
+  "epoch": 6,
+  "name": "regname",
+  "description": "regdesc",
+  "documentation": "urn://regdocs",
+  "icon": "urn://regicon",
+  "labels": {
+    "reglabel": "foo"
+  },
+  "createdat": "2026-12-07T18:49:48.392416711Z",
+  "modifiedat": "2026-12-07T18:49:48.431853738Z",
+  "intext": 2,
+  "regext": "hello",
+  "roext": true,
+
+  "dirs": {
+    "d1": {
+      "dirid": "d1",
+      "self": "http://localhost:8181/dirs/d1",
+      "shortself": "http://localhost:8181/dirs/d1",
+      "xid": "/dirs/d1",
+      "epoch": 1,
+      "name": "myName",
+      "description": "ddesc",
+      "documentation": "urn://ddocs",
+      "icon": "urn://dicon",
+      "labels": {
+        "dirlabel": "dfoo"
+      },
+      "createdat": "2026-12-07T18:49:48.431853738Z",
+      "modifiedat": "2026-12-07T18:49:48.431853738Z",
+      "deprecated": {},
+      "constraints": {
+        "files.name": {
+          "equals": "name"
+        }
+      },
+      "dirext": "dirhello",
+
+      "files": {
+        "f1": {
+          "fileid": "f1",
+          "versionid": "1",
+          "self": "http://localhost:8181/dirs/d1/files/f1$details",
+          "shortself": "http://localhost:8181/r/80dd878f937b42d9",
+          "xid": "/dirs/d1/files/f1",
+          "epoch": 1,
+          "name": "myName",
+          "isdefault": true,
+          "description": "fdesc",
+          "documentation": "urn://fdocs",
+          "icon": "urn://ficon",
+          "labels": {
+            "filelabel": "ffoo"
+          },
+          "createdat": "2026-12-07T18:49:48.431853738Z",
+          "modifiedat": "2026-12-07T18:49:48.431853738Z",
+          "ancestorid": "1",
+          "contenttype": "application/json",
+          "format": "unknown",
+          "formatvalidated": false,
+          "formatvalidatedreason": "Unknown format",
+          "compatibilityvalidated": false,
+          "compatibilityvalidatedreason": "Unknown format",
+          "fileext": "filehello",
+
+          "file": "Hello world\n",
+          "documenturl": "http://localhost:8181/dirs/d1/files/f1",
+
+          "metaurl": "http://localhost:8181/dirs/d1/files/f1/meta",
+          "meta": {
+            "fileid": "f1",
+            "self": "http://localhost:8181/dirs/d1/files/f1/meta",
+            "shortself": "http://localhost:8181/r/ed5fca0fdf864fcf",
+            "xid": "/dirs/d1/files/f1/meta",
+            "epoch": 1,
+            "labels": {
+              "metalabel": "mfoo"
+            },
+            "createdat": "2026-12-07T18:49:48.431853738Z",
+            "modifiedat": "2026-12-07T18:49:48.431853738Z",
+            "readonly": false,
+            "compatibility": "backward",
+            "deprecated": {},
+            "metaext": "metahello",
+
+            "defaultversionid": "1",
+            "defaultversionurl": "http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+            "defaultversionsticky": false
+          },
+
+          "versions": {
+            "1": {
+              "fileid": "f1",
+              "versionid": "1",
+              "self": "http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+              "shortself": "http://localhost:8181/r/b70d1e56049b4cf4",
+              "xid": "/dirs/d1/files/f1/versions/1",
+              "epoch": 1,
+              "name": "myName",
+              "isdefault": true,
+              "description": "fdesc",
+              "documentation": "urn://fdocs",
+              "icon": "urn://ficon",
+              "labels": {
+                "filelabel": "ffoo"
+              },
+              "createdat": "2026-12-07T18:49:48.431853738Z",
+              "modifiedat": "2026-12-07T18:49:48.431853738Z",
+              "ancestorid": "1",
+              "contenttype": "application/json",
+              "format": "unknown",
+              "formatvalidated": false,
+              "formatvalidatedreason": "Unknown format",
+              "compatibilityvalidated": false,
+              "compatibilityvalidatedreason": "Unknown format",
+              "fileext": "filehello",
+
+              "file": "Hello world\n",
+              "documenturl": "http://localhost:8181/dirs/d1/files/f1/versions/1"
+            }
+          },
+          "versionsurl": "http://localhost:8181/dirs/d1/files/f1/versions",
+          "versionscount": 1
+        }
+      },
+      "filesurl": "http://localhost:8181/dirs/d1/files",
+      "filescount": 1
+    }
+  },
+  "dirsurl": "http://localhost:8181/dirs",
+  "dirscount": 1
+}
+`)
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		URL:    "/?bare&inline=*",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"access-control-allow-headers: Content-Type",
+			"access-control-allow-methods: GET, OPTIONS, PATCH, POST, PUT",
+			"access-control-allow-origin: *",
+			"access-control-expose-headers: *, Link",
+			"content-length: 1495",
+			"content-type: application/json",
+			"link: <http://localhost:8181>;rel=xregistry-root",
+			"xRegistry-specversion: 1.0-rc4",
+			"xRegistry-registryid: TestHTTPBare",
+			"xRegistry-xid: /",
+			"xRegistry-self: http://localhost:8181/",
+			"xRegistry-shortself: http://localhost:8181/",
+			"xRegistry-epoch: 6",
+			"xRegistry-createdat: 2026-12-08T12:50:24.899430104Z",
+			"xRegistry-modifiedat: 2026-12-08T12:50:24.938607631Z",
+			"xRegistry-dirsurl: http://localhost:8181/dirs",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: `{
+  "name": "regname",
+  "description": "regdesc",
+  "documentation": "urn://regdocs",
+  "icon": "urn://regicon",
+  "labels": {
+    "reglabel": "foo"
+  },
+  "intext": 2,
+  "regext": "hello",
+  "roext": true,
+
+  "dirs": {
+    "d1": {
+      "name": "myName",
+      "description": "ddesc",
+      "documentation": "urn://ddocs",
+      "icon": "urn://dicon",
+      "labels": {
+        "dirlabel": "dfoo"
+      },
+      "dirext": "dirhello",
+
+      "files": {
+        "f1": {
+          "name": "myName",
+          "description": "fdesc",
+          "documentation": "urn://fdocs",
+          "icon": "urn://ficon",
+          "labels": {
+            "filelabel": "ffoo"
+          },
+          "contenttype": "application/json",
+          "format": "unknown",
+          "fileext": "filehello",
+
+          "file": "Hello world\n",
+          "meta": {
+            "labels": {
+              "metalabel": "mfoo"
+            },
+            "compatibility": "backward",
+            "metaext": "metahello"
+          },
+
+          "versions": {
+            "1": {
+              "name": "myName",
+              "description": "fdesc",
+              "documentation": "urn://fdocs",
+              "icon": "urn://ficon",
+              "labels": {
+                "filelabel": "ffoo"
+              },
+              "contenttype": "application/json",
+              "format": "unknown",
+              "fileext": "filehello",
+
+              "file": "Hello world\n"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		URL:    "/?bare",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"access-control-allow-headers: Content-Type",
+			"access-control-allow-methods: GET, OPTIONS, PATCH, POST, PUT",
+			"access-control-allow-origin: *",
+			"access-control-expose-headers: *, Link",
+			"content-type: application/json",
+			"link: <http://localhost:8181>;rel=xregistry-root",
+			"xRegistry-specversion: 1.0-rc4",
+			"xRegistry-registryid: TestHTTPBare",
+			"xRegistry-self: http://localhost:8181/",
+			"xRegistry-shortself: http://localhost:8181/",
+			"xRegistry-xid: /",
+			"xRegistry-epoch: 6",
+			"xRegistry-createdat: 2026-12-07T20:05:29.431853754Z",
+			"xRegistry-modifiedat: 2026-12-07T20:05:29.46847791Z",
+			"xRegistry-dirsurl: http://localhost:8181/dirs",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: `{
+  "name": "regname",
+  "description": "regdesc",
+  "documentation": "urn://regdocs",
+  "icon": "urn://regicon",
+  "labels": {
+    "reglabel": "foo"
+  },
+  "intext": 2,
+  "regext": "hello",
+  "roext": true
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		URL:    "/dirs/?bare",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"access-control-allow-headers: Content-Type",
+			"access-control-allow-methods: DELETE, GET, OPTIONS, PATCH, POST",
+			"access-control-allow-origin: *",
+			"access-control-expose-headers: *, Link",
+			"content-type: application/json",
+			"link: <http://localhost:8181>;rel=xregistry-root",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: `{
+  "d1": {
+    "name": "myName",
+    "description": "ddesc",
+    "documentation": "urn://ddocs",
+    "icon": "urn://dicon",
+    "labels": {
+      "dirlabel": "dfoo"
+    },
+    "dirext": "dirhello"
+  }
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		URL:    "/dirs/d1?bare",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"access-control-allow-headers: Content-Type",
+			"access-control-allow-methods: DELETE, GET, OPTIONS, PATCH, POST, PUT",
+			"access-control-allow-origin: *",
+			"access-control-expose-headers: *, Link",
+			"content-type: application/json",
+			"link: <http://localhost:8181>;rel=xregistry-root",
+			"xRegistry-dirid: d1",
+			"xRegistry-self: http://localhost:8181/dirs/d1",
+			"xRegistry-shortself: http://localhost:8181/dirs/d1",
+			"xRegistry-xid: /dirs/d1",
+			"xRegistry-epoch: 1",
+			"xRegistry-createdat: 2026-12-07T20:24:23.309420365Z",
+			"xRegistry-modifiedat: 2026-12-07T20:24:23.309420365Z",
+			"xRegistry-filesurl: http://localhost:8181/dirs/d1/files",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: `{
+  "name": "myName",
+  "description": "ddesc",
+  "documentation": "urn://ddocs",
+  "icon": "urn://dicon",
+  "labels": {
+    "dirlabel": "dfoo"
+  },
+  "dirext": "dirhello"
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		URL:    "/dirs/d1/files/f1?bare",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"access-control-allow-headers: Content-Type",
+			"access-control-allow-methods: DELETE, GET, OPTIONS, PATCH, POST, PUT",
+			"access-control-allow-origin: *",
+			"access-control-expose-headers: *, Link",
+			"content-type: application/json",
+			"link: <http://localhost:8181>;rel=xregistry-root",
+			"xRegistry-fileid: f1",
+			"xRegistry-versionid: 1",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-shortself: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-xid: /dirs/d1/files/f1",
+			"xRegistry-epoch: 1",
+			"xRegistry-name: myName",
+			"xRegistry-isdefault: true",
+			"xRegistry-description: fdesc",
+			"xRegistry-documentation: urn://fdocs",
+			"xRegistry-icon: urn://ficon",
+			"xRegistry-createdat: 2026-12-07T20:27:01.970428773Z",
+			"xRegistry-modifiedat: 2026-12-07T20:27:01.970428773Z",
+			"xRegistry-fileext: filehello",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-format: unknown",
+			"xRegistry-formatvalidated: false",
+			"xRegistry-formatvalidatedreason: Unknown format",
+			"xRegistry-compatibilityvalidated: false",
+			"xRegistry-compatibilityvalidatedreason: Unknown format",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-labels.filelabel: ffoo",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f1/meta",
+			"xRegistry-versionscount: 1",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: "Hello world\n",
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		URL:    "/dirs/d1/files/f1$details?bare",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"access-control-allow-headers: Content-Type",
+			"access-control-allow-methods: DELETE, GET, OPTIONS, PATCH, POST, PUT",
+			"access-control-allow-origin: *",
+			"access-control-expose-headers: *, Link",
+			"content-type: application/json",
+			"link: <http://localhost:8181>;rel=xregistry-root",
+			"xRegistry-fileid: f1",
+			"xRegistry-versionid: 1",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1$details",
+			"xRegistry-shortself: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-xid: /dirs/d1/files/f1",
+			"xRegistry-epoch: 1",
+			"xRegistry-isdefault: true",
+			"xRegistry-createdat: 2026-12-07T20:27:01.970428773Z",
+			"xRegistry-modifiedat: 2026-12-07T20:27:01.970428773Z",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-formatvalidated: false",
+			"xRegistry-formatvalidatedreason: Unknown format",
+			"xRegistry-compatibilityvalidated: false",
+			"xRegistry-compatibilityvalidatedreason: Unknown format",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-metaurl: http://localhost:8181/dirs/d1/files/f1/meta",
+			"xRegistry-versionsurl: http://localhost:8181/dirs/d1/files/f1/versions",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: `{
+  "name": "myName",
+  "description": "fdesc",
+  "documentation": "urn://fdocs",
+  "icon": "urn://ficon",
+  "labels": {
+    "filelabel": "ffoo"
+  },
+  "contenttype": "application/json",
+  "format": "unknown",
+  "fileext": "filehello"
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		URL:    "/dirs/d1/files/f1/meta?bare",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"access-control-allow-headers: Content-Type",
+			"access-control-allow-methods: GET, OPTIONS, PATCH, PUT",
+			"access-control-allow-origin: *",
+			"access-control-expose-headers: *, Link",
+			"content-type: application/json",
+			"link: <http://localhost:8181>;rel=xregistry-root",
+			"xRegistry-fileid: f1",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/meta",
+			"xRegistry-shortself: http://localhost:8181/r/b12937bec3094303",
+			"xRegistry-xid: /dirs/d1/files/f1/meta",
+			"xRegistry-epoch: 1",
+			"xRegistry-createdat: 2026-12-07T20:27:01.970428773Z",
+			"xRegistry-modifiedat: 2026-12-07T20:27:01.970428773Z",
+			"xRegistry-defaultversionid: 1",
+			"xRegistry-defaultversionsticky: false",
+			"xRegistry-defaultversionurl: http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+			"xRegistry-readonly: false",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: `{
+  "labels": {
+    "metalabel": "mfoo"
+  },
+  "compatibility": "backward",
+  "metaext": "metahello"
+}
+`,
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		URL:    "/dirs/d1/files/f1/versions/1?bare",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"access-control-allow-headers: Content-Type",
+			"access-control-allow-methods: DELETE, GET, OPTIONS, PATCH, PUT",
+			"access-control-allow-origin: *",
+			"access-control-expose-headers: *, Link",
+			"content-type: application/json",
+			"link: <http://localhost:8181>;rel=xregistry-root",
+			"xRegistry-fileid: f1",
+			"xRegistry-versionid: 1",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/1",
+			"xRegistry-shortself: http://localhost:8181/dirs/d1/files/f1",
+			"xRegistry-xid: /dirs/d1/files/f1/versions/1",
+			"xRegistry-epoch: 1",
+			"xRegistry-name: myName",
+			"xRegistry-isdefault: true",
+			"xRegistry-description: fdesc",
+			"xRegistry-documentation: urn://fdocs",
+			"xRegistry-icon: urn://ficon",
+			"xRegistry-createdat: 2026-12-07T20:27:01.970428773Z",
+			"xRegistry-modifiedat: 2026-12-07T20:27:01.970428773Z",
+			"xRegistry-fileext: filehello",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-format: unknown",
+			"xRegistry-formatvalidated: false",
+			"xRegistry-formatvalidatedreason: Unknown format",
+			"xRegistry-compatibilityvalidated: false",
+			"xRegistry-compatibilityvalidatedreason: Unknown format",
+			"xRegistry-detailsurl: http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/1",
+			"xRegistry-labels.filelabel: ffoo",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: "Hello world\n",
+	})
+
+	XCheckHTTP(t, reg, &HTTPTest{
+		URL:    "/dirs/d1/files/f1/versions/1$details?bare",
+		Method: "GET",
+		Code:   200,
+		ResHeaders: []string{
+			"access-control-allow-headers: Content-Type",
+			"access-control-allow-methods: DELETE, GET, OPTIONS, PATCH, PUT",
+			"access-control-allow-origin: *",
+			"access-control-expose-headers: *, Link",
+			"content-type: application/json",
+			"link: <http://localhost:8181>;rel=xregistry-root",
+			"xRegistry-fileid: f1",
+			"xRegistry-versionid: 1",
+			"xRegistry-self: http://localhost:8181/dirs/d1/files/f1/versions/1$details",
+			"xRegistry-shortself: http://localhost:8181/r/2e67900f9ee74051",
+			"xRegistry-xid: /dirs/d1/files/f1/versions/1",
+			"xRegistry-epoch: 1",
+			"xRegistry-isdefault: true",
+			"xRegistry-createdat: 2026-12-07T20:27:01.970428773Z",
+			"xRegistry-modifiedat: 2026-12-07T20:27:01.970428773Z",
+			"xRegistry-ancestorid: 1",
+			"xRegistry-formatvalidated: false",
+			"xRegistry-formatvalidatedreason: Unknown format",
+			"xRegistry-compatibilityvalidated: false",
+			"xRegistry-compatibilityvalidatedreason: Unknown format",
+			"xRegistry-documenturl: http://localhost:8181/dirs/d1/files/f1/versions/1",
+			"xRegistry-txid: xxx",
+		},
+		ResBody: `{
+  "name": "myName",
+  "description": "fdesc",
+  "documentation": "urn://fdocs",
+  "icon": "urn://ficon",
+  "labels": {
+    "filelabel": "ffoo"
+  },
+  "contenttype": "application/json",
+  "format": "unknown",
+  "fileext": "filehello"
+}
+`,
+	})
+}
+
+func boolFlagErr(t *testing.T, reg *registry.Registry, flag, url, val string) {
+	t.Helper()
+	msg := fmt.Sprintf("Invalid value for the \\\"%s\\\" flag (\\\"%s\\\"), "+
+		"must be one of: true, false, 1, 0 or empty", flag, val)
+	XCheckHTTP(t, reg, &HTTPTest{
+		Name:       url,
+		URL:        url,
+		Method:     "GET",
+		Code:       400,
+		ResHeaders: []string{"*"},
+		BodyMasks:  []string{"source"},
+		ResBody: `{
+  "type": "https://github.com/xregistry/spec/blob/main/core/spec.md#bad_request",
+  "title": "` + msg + `.",
+  "subject": "` + url + `",
+  "args": {
+    "error_detail": "` + msg + `"
+  },
+  "txid": "xxx",
+  "source": "xxx"
+}
+`,
+	})
+}
+
+func TestHTTPBooleanFlags(t *testing.T) {
+	reg := NewRegistry("TestHTTPBooleanFlags")
+	defer PassDeleteReg(t, reg)
+
+	XHTTP(t, reg, "PUT", "/modelsource", MODEL_DIRS, 200, "*")
+	XHTTP(t, reg, "PUT", "/dirs/d1", `{}`, 201, "*")
+
+	// On: bare, "=", true, 1 (any case), last one wins
+	for _, q := range []string{"?bare", "?bare=", "?bare=true", "?bare=1",
+		"?bare=TRUE", "?bare=false&bare=1", "?bare&bare"} {
+		XHTTP(t, reg, "GET", "/dirs/d1"+q, "", 200, "{\n}\n")
+	}
+
+	// Off: same as not specified
+	full := `{
+  "dirid": "d1",
+  "self": "http://localhost:8181/dirs/d1",
+  "xid": "/dirs/d1",
+  "epoch": 1,
+  "createdat": "YYYY-MM-DDTHH:MM:01Z",
+  "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
+
+  "filesurl": "http://localhost:8181/dirs/d1/files",
+  "filescount": 0
+}
+`
+	for _, q := range []string{"", "?bare=false", "?bare=0", "?bare=False",
+		"?bare=1&bare=0"} {
+		XHTTP(t, reg, "GET", "/dirs/d1"+q, "", 200, full)
+	}
+
+	// Errors - all boolean flags
+	for _, f := range []string{"bare", "binary", "collections", "doc"} {
+		for _, v := range []string{"yes", "2", "no", "x"} {
+			boolFlagErr(t, reg, f, "/dirs/d1?"+f+"="+v, v)
+		}
+		boolFlagErr(t, reg, f, "/dirs/d1?"+f+"=true&"+f+"=x", "x")
+	}
+
+	// Non-boolean flags still accept values
+	XHTTP(t, reg, "GET", "/dirs?inline=files&sort=dirid", "", 200, `{
+  "d1": {
+    "dirid": "d1",
+    "self": "http://localhost:8181/dirs/d1",
+    "xid": "/dirs/d1",
+    "epoch": 1,
+    "createdat": "YYYY-MM-DDTHH:MM:01Z",
+    "modifiedat": "YYYY-MM-DDTHH:MM:01Z",
+
+    "files": {},
+    "filesurl": "http://localhost:8181/dirs/d1/files",
+    "filescount": 0
+  }
+}
+`)
 }
