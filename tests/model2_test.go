@@ -471,7 +471,7 @@ func TestModelLabels(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -1110,7 +1110,7 @@ func TestModelLabels(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -1784,7 +1784,7 @@ func TestModelLabels(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -3132,7 +3132,7 @@ func TestModelUseSpecAttrs(t *testing.T) {
               },
               "documenturl": {
                 "name": "documenturl",
-                "type": "url",
+                "type": "uri",
                 "readonly": true
               }
             },
@@ -4277,7 +4277,7 @@ func TestModelCompatibleWith(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -4614,7 +4614,7 @@ func TestModelCompatibleWith(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -4950,7 +4950,7 @@ func TestModelCompatibleWith(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -5952,7 +5952,7 @@ func TestModelIncludes(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -6619,7 +6619,7 @@ func TestModelIncludes(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -7103,7 +7103,7 @@ func TestModelIncludes(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -7860,7 +7860,7 @@ func TestModelIncludes(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -8344,7 +8344,7 @@ func TestModelIncludes(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -9004,7 +9004,7 @@ func TestModelIncludes(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -9488,7 +9488,7 @@ func TestModelIncludes(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -10148,7 +10148,7 @@ func TestModelIncludes(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -10632,7 +10632,7 @@ func TestModelIncludes(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -11380,7 +11380,7 @@ func TestModelMissingFields(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },

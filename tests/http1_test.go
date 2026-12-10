@@ -944,7 +944,7 @@ func TestHTTPModel(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -1619,7 +1619,7 @@ func TestHTTPModel(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
@@ -2316,7 +2316,7 @@ func TestHTTPModel(t *testing.T) {
             },
             "documenturl": {
               "name": "documenturl",
-              "type": "url",
+              "type": "uri",
               "readonly": true
             }
           },
