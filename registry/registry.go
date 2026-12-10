@@ -882,6 +882,8 @@ func NewXRServerConfig(fileName string) *Config {
 	xrsConfig.Set("verbose", "")
 	xrsConfig.Set("http.addr", DefAddr)
 	xrsConfig.Set("http.port", fmt.Sprintf("%d", DefPort))
+	xrsConfig.Set("http.tlscert", "")
+	xrsConfig.Set("http.tlskey", "")
 	xrsConfig.Set("path.ui", "ui")
 	xrsConfig.Set("path.defaultreg", "xreg")
 	xrsConfig.Set("path.regcollection", "xregs")
@@ -902,6 +904,8 @@ func SetXRServerConfigFromEnvVars(xrsConfig *Config) (*Config, *XRError) {
 
 	xrsConfig.SetFromEnv("http.addr", "XR_ADDR")
 	xrsConfig.SetFromEnv("http.port", "XR_PORT")
+	xrsConfig.SetFromEnv("http.tlscert", "XR_TLS_CERT")
+	xrsConfig.SetFromEnv("http.tlskey", "XR_TLS_KEY")
 
 	return xrsConfig, nil
 }

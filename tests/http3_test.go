@@ -1,13 +1,27 @@
 package tests
 
 import (
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/tls"
+	"crypto/x509"
+	"crypto/x509/pkix"
 	"encoding/json"
+	"encoding/pem"
+	"fmt"
+	"math/big"
+	"net"
+	"net/http"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
+	"time"
 
 	. "github.com/xregistry/server/common"
+	xrhttp "github.com/xregistry/server/registry/http"
 )
 
 func TestHTTPMixedCase(t *testing.T) {
@@ -7776,4 +7790,143 @@ func TestHTTPTxIDHeader(t *testing.T) {
 	check("GET", "/dirs/d1/files/f1/metax", 404, true)         // meta
 	check("GET", "/dirs/d1/files/f1/meta/x", 404, true)        // meta
 	check("GET", "/dirs/d1/files/f1/versions/nope", 404, true) // version
+}
+
+// Generate a throw-away self-signed cert for localhost (written to dir) so
+// that we don't need to check a private key into the repo
+func writeTestCert(t *testing.T, dir string) (certFile, keyFile string,
+	pool *x509.CertPool) {
+
+	t.Helper()
+
+	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	XNoErr(t, err)
+
+	tmpl := &x509.Certificate{
+		SerialNumber:          big.NewInt(1),
+		Subject:               pkix.Name{CommonName: "localhost"},
+		NotBefore:             time.Now().Add(-time.Hour),
+		NotAfter:              time.Now().Add(24 * time.Hour),
+		KeyUsage:              x509.KeyUsageDigitalSignature,
+		ExtKeyUsage:           []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth},
+		DNSNames:              []string{"localhost"},
+		IPAddresses:           []net.IP{net.ParseIP("127.0.0.1"), net.ParseIP("::1")},
+		IsCA:                  true,
+		BasicConstraintsValid: true,
+	}
+	der, err := x509.CreateCertificate(rand.Reader, tmpl, tmpl, &key.PublicKey,
+		key)
+	XNoErr(t, err)
+
+	keyDER, err := x509.MarshalECPrivateKey(key)
+	XNoErr(t, err)
+
+	certPEM := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der})
+	keyPEM := pem.EncodeToMemory(&pem.Block{Type: "EC PRIVATE KEY",
+		Bytes: keyDER})
+
+	certFile = filepath.Join(dir, "cert.pem")
+	keyFile = filepath.Join(dir, "key.pem")
+	XNoErr(t, os.WriteFile(certFile, certPEM, 0600))
+	XNoErr(t, os.WriteFile(keyFile, keyPEM, 0600))
+
+	pool = x509.NewCertPool()
+	XCheck(t, pool.AppendCertsFromPEM(certPEM), "Bad cert")
+	return
+}
+
+func TestHTTPSShortSelf(t *testing.T) {
+	reg := NewRegistry("TestHTTPSShortSelf")
+	defer PassDeleteReg(t, reg)
+
+	XHTTP(t, reg, "PUT", "/modelsource", MODEL_DIRS, 200, MODEL_DIRS+"\n")
+	XHTTP(t, reg, "PATCH", "/capabilities", `{"shortself":true}`, 200,
+		`^(?s)^.*"shortself": true,`)
+	XHTTP(t, reg, "POST", "/", `{"dirs":{"d1":{"files":{"f1":{}}}}}`, 200, "*")
+
+	certFile, keyFile, pool := writeTestCert(t, t.TempDir())
+
+	// XHTTP uses the default transport, so have it trust our cert
+	tr := http.DefaultTransport.(*http.Transport)
+	oldTLS := tr.TLSClientConfig
+	tr.TLSClientConfig = &tls.Config{RootCAs: pool}
+	defer func() {
+		tr.TLSClientConfig = oldTLS
+		tr.CloseIdleConnections()
+	}()
+
+	const port = 8383
+	XCheck(t, !IsPortInUse(port), "Port %d is already in use", port)
+	base := fmt.Sprintf("https://localhost:%d", port)
+
+	for _, rootApp := range []string{"ui", "xreg"} {
+		cfg := XRServerConfig.Clone()
+		cfg.Set("rootapp", rootApp)
+		cfg.Set("http.port", port)
+		cfg.Set("http.tlscert", certFile)
+		cfg.Set("http.tlskey", keyFile)
+		cfg.Set("DefaultRegistrySID", reg.SID)
+		server := xrhttp.NewServer(cfg).Start()
+
+		// Wait for the server to be ready
+		for i := 0; i < 100; i++ {
+			if res, err := http.Get(base + "/.xregistry"); err == nil {
+				res.Body.Close()
+				break
+			}
+			time.Sleep(20 * time.Millisecond)
+		}
+
+		// Verifies the entity's shortself is https and that it's usable
+		checkEntity := func(url string) {
+			t.Helper()
+			obj := XHTTP(t, reg, "GET", url, "", 200, "*").ToMap()
+
+			ss, _ := obj["shortself"].(string)
+			XCheck(t, strings.HasPrefix(ss, base+"/"),
+				"%s (rootapp=%s): shortself should start with %q, got %q",
+				url, rootApp, base+"/", ss)
+			self, _ := obj["self"].(string)
+			XCheck(t, strings.HasPrefix(self, base+"/"),
+				"%s (rootapp=%s): self should start with %q, got %q",
+				url, rootApp, base+"/", self)
+
+			// Follow the shortself and make sure we get the same thing
+			// (re-add "$details" if that's how we got here)
+			_, suffix, _ := strings.Cut(url, "$")
+			if suffix != "" {
+				suffix = "$" + suffix
+			}
+			ssObj := XHTTP(t, reg, "GET", ss+suffix, "", 200, "*").ToMap()
+			XCheck(t, ssObj["shortself"] == ss && ssObj["xid"] == obj["xid"],
+				"%s (rootapp=%s): shortself %q returned the wrong entity",
+				url, rootApp, ss)
+		}
+
+		// The UI
+		res := XHTTP(t, reg, "GET", base+"/ui/", "", 200, "*")
+		XCheck(t, strings.Contains(res.body, "<html"), "/ui/ isn't HTML")
+		res = XHTTP(t, reg, "GET", base+"/ui", "", 301, "*")
+		XCheck(t, res.Header.Get("Location") == "/ui/", "Bad /ui redirect")
+
+		// "/" depends on the rootapp
+		if rootApp == "ui" {
+			res := XHTTP(t, reg, "GET", base+"/", "", 200, "*")
+			XCheck(t, strings.Contains(res.body, "<html"), "/ isn't the UI")
+		} else {
+			checkEntity(base + "/")
+		}
+
+		// Default registry, and a specific one
+		for _, regPath := range []string{"/xreg", "/xregs/" + reg.UID} {
+			checkEntity(base + regPath)
+			checkEntity(base + regPath + "/dirs/d1")
+			checkEntity(base + regPath + "/dirs/d1/files/f1$details")
+			checkEntity(base + regPath + "/dirs/d1/files/f1/meta")
+			checkEntity(base + regPath + "/dirs/d1/files/f1/versions/1$details")
+		}
+
+		tr.CloseIdleConnections()
+		server.Close()
+	}
 }

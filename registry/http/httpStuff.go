@@ -73,8 +73,17 @@ func (s *Server) Start() *Server {
 }
 
 func (s *Server) Serve() {
-	log.VPrintf(1, "Listening on %s:%d", s.Addr, s.Port)
-	err := s.HTTPServer.ListenAndServe()
+	cert := s.XRSConfig.GetAsString("http.tlscert")
+	key := s.XRSConfig.GetAsString("http.tlskey")
+
+	var err error
+	if cert != "" || key != "" {
+		log.VPrintf(1, "Listening on %s:%d (TLS)", s.Addr, s.Port)
+		err = s.HTTPServer.ListenAndServeTLS(cert, key)
+	} else {
+		log.VPrintf(1, "Listening on %s:%d", s.Addr, s.Port)
+		err = s.HTTPServer.ListenAndServe()
+	}
 	if err != http.ErrServerClosed {
 		log.Printf("Serve: %s", err)
 	}
@@ -157,6 +166,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	defRegSegment := s.XRSConfig.GetAsString("path.defaultreg")
 	regCollectionSegment := s.XRSConfig.GetAsString("path.regcollection")
 	if path == ".xregistry" ||
+		strings.HasPrefix(path, "r/") || // shortself URLs
 		path == defRegSegment ||
 		strings.HasPrefix(path, defRegSegment+"/") ||
 		path == regCollectionSegment ||

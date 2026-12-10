@@ -567,14 +567,14 @@ func (info *RequestInfo) ParseRequest(tx *Tx) *XRError {
 	// Get root of the overall server - before any xreg/xxx processing
 	root := "http://" + info.OriginalRequest.Host
 	if info.OriginalRequest.TLS != nil {
-		root = "https" + info.BaseURL[4:]
+		root = "https" + root[4:]
 	} else if tmp := info.OriginalRequest.Header.Get("Referer"); tmp != "" {
 		if strings.HasPrefix(tmp, "https:") {
-			root = "https" + info.BaseURL[4:]
+			root = "https" + root[4:]
 		}
 	} else if tmp := info.OriginalRequest.Header.Get("Forwarded"); tmp != "" {
 		if strings.Contains(tmp, "https") {
-			root = "https" + info.BaseURL[4:]
+			root = "https" + root[4:]
 		}
 	}
 	info.OriginalBaseURL = root

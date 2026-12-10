@@ -13,6 +13,8 @@ backend.BENAME.OPTION: VALUE # See: xrserver backend list
 defaultreg: STRING           # Default xRegistry name (for HOST/xreg path)
 http.addr: STRING            # HTTP listen address (":PORT")
 http.port: INTEGER           # HTTP listen port
+http.tlscert: STRING         # TLS certificate file (enables HTTPS)
+http.tlskey: STRING          # TLS private key file (needed with http.tlscert)
 path.defaultreg: STRING      # HTTP path of default xReg ("xreg"*)
 path.regcollection: STRING   # HTTP path of xReg collection ("xregs"*)
 path.ui: STRING              # HTTP path of UI (eg: "ui"* -> HOST/ui)
@@ -48,6 +50,8 @@ xrserver [command]
   -r, --registry string       Default Registry name
       --rootapp string        Root application (ui,xreg) (default "ui")
       --samples               Load sample registries
+      --tls-cert string       TLS cert file (enables HTTPS, requires --tls-key)
+      --tls-key string        TLS private key file
       --ui-dir string         Serve new UI from this directory (dev mode)
   -v, --verbose               Be chatty
       --verify                Verify loading and exit
@@ -184,6 +188,8 @@ xrserver run
   -r, --registry string       Default Registry name(xRegistry*)
       --rootapp string        Root application (ui*,xreg)
       --samples               Load sample registries
+      --tls-cert string       TLS cert file (enables HTTPS, requires --tls-key)
+      --tls-key string        TLS private key file
   -v, --verbose               Be chatty
       --verify                Verify loading and exit
       --version               Print command version string
@@ -218,6 +224,8 @@ the `xrserver` command is executed:
 | XR_BACKEND | `xrserver`'s backend driver and options (mysql*, memory) |
 | XR_BACKEND_SECRET | Same as `XR_BACKEND` but processed after it and hidden when env vars are dumped (e.g. `password=...`) |
 | XR_PORT    | Listening port of the `xrserver` API server (8080*) |
+| XR_TLS_CERT | TLS certificate file; enables HTTPS (requires `XR_TLS_KEY`) |
+| XR_TLS_KEY | TLS private key file (requires `XR_TLS_CERT`) |
 | XR_MODEL_PATH | Where to find the sample's model files |
 | XR_LOAD_LARGE | If set, a very large default sample Registry will be loaded |
 | XR_VERBOSE | Chatty level - 0=none, 1=start-up info, 2=HTTP requests*, 3+=debug |
@@ -242,3 +250,29 @@ backend.mysql.password: secret
 ```
 
 Use `xrserver backend list` to see the available backends and their options.
+
+## Using HTTPS
+
+To run the server with HTTPS use the `tls-cert` and `tls-key` config options,
+`xrserver` command line flags, or environment variables to point to your
+`cert.pem` and `key.pem` files.
+
+Then run the server:
+
+```
+xrserver run -p 8443
+```
+
+To generate local cert/key files for testing, use:
+
+```
+openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
+    -keyout key.pem -out cert.pem -subj "/CN=localhost" \
+    -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+```
+
+Then you can use hit the server with:
+
+```
+curl --cacert cert.pem https://localhost:8443/ 
+```
