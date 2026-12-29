@@ -891,7 +891,8 @@ func InitOrderedSpecProps() {
 			},
 
 			Internals: &AttrInternals{
-				Types: StrTypes(ENTITY_GROUP),
+				Types:   StrTypes(ENTITY_GROUP),
+				UILabel: "Constraints",
 
 				CheckFn: func(e *Entity) *XRError {
 					g := e.Self.(*Group)

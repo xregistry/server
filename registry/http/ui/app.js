@@ -6382,6 +6382,16 @@ function addNewFieldChange(k, inputEl) {
   }
   if (val === '' || val == null) { delete _addNewData[k]; }
   else { _addNewData[k] = val; }
+  // Content-Type/Format are editable on both the Document pills and the
+  // Details table; mirror the edit into whichever copy isn't the source.
+  var pillId = k === 'contenttype' ? 'addNewCtInput' : k === 'format' ? 'addNewFormatInput' : '';
+  var pillEl = pillId ? document.getElementById(pillId) : null;
+  if (pillEl && pillEl !== inputEl) pillEl.value = val == null ? '' : val;
+  if (pillId) {
+    document.querySelectorAll('input[data-fkey="' + k + '"]').forEach(function(el) {
+      if (el !== inputEl) el.value = val == null ? '' : val;
+    });
+  }
 }
 
 function addNewEntityAddExtension() {
@@ -6543,22 +6553,43 @@ function buildAddEntityDetailsTableHtml(model, collPath) {
     resourceFieldNames[resourceSingular + 'proxyurl'] = true;
     if (resourceSingular !== singular) resourceFieldNames[resourceSingular + 'id'] = true;
   }
-  if (hasDoc) { resourceFieldNames.contenttype = true; resourceFieldNames.format = true; }
   if (isResourceAdd) {
     // versionid gets its own row right after the ID row instead — see
     // above. ancestorid is hidden entirely — see above.
     resourceFieldNames.versionid = true;
     resourceFieldNames.ancestorid = true;
   }
+  var addComplex = _addNewOpen && collPath.length === 1;
+  // The Group's own sub-collections (e.g. "files") show up as map attributes
+  // too but aren't settable fields.
+  var collNames = {};
+  Object.keys((((model||{}).groups||{})[collPath[0]]||{}).resources||{}).forEach(function(r) { collNames[r] = true; });
+  function isCollectionKey(k) { return !!collNames[k]; }
   var scalarKeys = Object.keys(attrsMap).filter(function(k) {
     if (k === '*' || k === idKey || alreadyShown[k] || resourceFieldNames[k]) return false;
     var attr = attrsMap[k];
-    if (!attr || attr.type === 'object' || attr.type === 'array' || attr.type === 'map') return false;
+    if (!attr) return false;
+    if (attr.type === 'object' || attr.type === 'array' || attr.type === 'map') {
+      // Add Group offers the same complex fields (labels, deprecated,
+      // constraints, ...) the Group edit form does.
+      return addComplex && !attr.readonly && !isCollectionKey(k);
+    }
     if (attr.readonly) return false;
     return true;
   });
   orderPropKeysFlat(scalarKeys, specLevel, singular, resourceSingular).forEach(function(k) {
     var attr = attrsMap[k];
+    if (attr.type === 'object' || attr.type === 'array' || attr.type === 'map') {
+      var cDisplay;
+      if (k === 'constraints' && specLevel && specLevel.constraints) {
+        cDisplay = '<div class="eg-cstr-host" data-gk="' + esc(collPath[0]) + '"></div>';
+        setTimeout(mountGroupInstanceConstraints, 0);
+      } else {
+        cDisplay = renderEditableComplexValue([k], _addNewData[k], attr, model, entityPath, _addNewData);
+      }
+      rowsHtml += propRow(labelFor(k, specLevel, singular), cDisplay);
+      return;
+    }
     var val = _addNewData[k] != null ? _addNewData[k] : (attr.type === 'boolean' ? false : '');
     rowsHtml += propRow(labelFor(k, specLevel, singular),
       renderEditableScalarInput(k, val, attr, 'addNewFieldChange'));
@@ -9728,6 +9759,7 @@ var _shapeHints     = {};
 var _dataEditActiveKind = 'entity'; // 'entity' | 'meta' | 'version'
 
 function activeEditRoot() {
+  if (_addNewOpen) return _addNewData;
   if (_dataEditActiveKind === 'meta') return _metaEditData;
   if (_dataEditActiveKind === 'version') return _verEditData;
   return _dataEditData;
@@ -9736,16 +9768,22 @@ function activeEditRoot() {
 // compute whether a nested edit actually differs from the saved value
 // (see dataEditNestedFieldChange()'s dirty-row highlight).
 function activeEditSrc() {
+  if (_addNewOpen) return {};
   if (_dataEditActiveKind === 'meta') return _metaEditSrc;
   if (_dataEditActiveKind === 'version') return _verEditSrc;
   return _dataEditSrc;
 }
 function markActiveEditDirty() {
+  if (_addNewOpen) return;
   if (_dataEditActiveKind === 'meta') markMetaDirty();
   else if (_dataEditActiveKind === 'version') markVerDirty();
   else markDataDirty();
 }
 function rerenderActiveEdit() {
+  if (_addNewOpen) {
+    if (_addNewRerender) _addNewRerender(); else if (_lastData) renderTableView(_lastData);
+    return;
+  }
   if (_dataEditActiveKind === 'meta') rerenderMetaTab();
   else if (_dataEditActiveKind === 'version') rerenderVersionPanel();
   else renderSingleEntity(_dataEditData);
@@ -9988,7 +10026,7 @@ function renderEditableScalarInput(k, val, attr, handlerFn) {
       + (type === 'decimal' ? ' step="any"' : ' step="1"')
       + ' value="' + esc(val == null ? '' : String(val)) + '"' + oninp + '>';
   }
-  return '<input type="text" class="xr-edit-input" data-ftype="string"'
+  return '<input type="text" class="xr-edit-input" data-ftype="string" data-fkey="' + esc(k) + '"'
     + ' value="' + esc(val == null ? '' : String(val)) + '"' + oninp + '>';
 }
 
@@ -10568,6 +10606,7 @@ function dataEditFieldChange(k, inputEl) {
   var beforeAttrs = topLevelAttrsMapFor(model, _state.path, _dataEditData);
   _dataEditData[k] = val;
   markDataDirty();
+  syncMetaFieldToDocPill(k, val, _dataEditSrc);
   // ifvalues reactivity: if this attribute's new value adds/removes
   // conditional sibling attributes, a full re-render is needed so those
   // rows appear/disappear immediately (see reconcileIfValuesOnChange()).
@@ -11097,6 +11136,7 @@ function verEditFieldChange(k, inputEl) {
   var beforeAttrs = topLevelAttrsMapFor(_resModel, _resPath, _verEditData);
   _verEditData[k] = val;
   markVerDirty();
+  syncMetaFieldToDocPill(k, val, _verEditSrc);
   // ifvalues reactivity — see reconcileIfValuesOnChange().
   if (reconcileIfValuesOnChange(_resModel, _resPath, beforeAttrs, _verEditData)) {
     rerenderVersionPanel();
@@ -11306,6 +11346,32 @@ function saveVersionEntity(verb, cb) {
 // *different* version (version-selector dropdown) or the Meta tab stay
 // read-only regardless of _state.editMode, since editing there would
 // target the wrong URL.
+// Fills in the (empty) placeholders buildPropsRowsHtml() emits for a Group
+// instance's "constraints" while editing, wiring every change back into the
+// active edit working copy.
+function mountGroupInstanceConstraints() {
+  document.querySelectorAll('.eg-cstr-host').forEach(function(host) {
+    if (host.dataset.mounted) return;
+    var root = activeEditRoot();
+    if (!root) return;
+    host.dataset.mounted = '1';
+    var sync = function() {
+      var r = activeEditRoot();
+      if (!r) return;
+      var c = collectConstraints('ginst_constraints_blocks');
+      if (Object.keys(c).length) r.constraints = c; else delete r.constraints;
+      markActiveEditDirty();
+      var src = activeEditSrc();
+      toggleRowDirty(host, !src || JSON.stringify(r.constraints) !== JSON.stringify(src.constraints));
+    };
+    var ed = makeConstraintsEditor('ginst_constraints_blocks', root.constraints || {}, host.dataset.gk,
+      {readOnly: false, noTitle: true, onChange: sync});
+    host.appendChild(ed);
+    host.addEventListener('input', sync);
+    host.addEventListener('change', sync);
+  });
+}
+
 function buildPropsRowsHtml(keys, entityData, model, path, specLevel, singular, startBand, resourceSingular, editable, handlerFn) {
   var html = '';
   var depthB = path ? path.length : 0;
@@ -11322,7 +11388,13 @@ function buildPropsRowsHtml(keys, entityData, model, path, specLevel, singular, 
       && !isDataEditReadOnly(k, editAttr, singular, resourceSingular)
       && !isAncestorLink
       && (isComplexKind || (val !== null && typeof val !== 'object'));
-    if (isEditableRow && isComplexKind) {
+    if (isEditableRow && isComplexKind && k === 'constraints' && depthB === 2 && specLevel && specLevel.constraints) {
+      // Group instance "constraints": same editor as the Group type's
+      // constraints in the modelsource editor (see makeConstraintsEditor()).
+      display = '<div class="eg-cstr-host" data-gk="' + esc(path[0]) + '"></div>';
+      valueCellClass = ' class="cell-tree"';
+      setTimeout(mountGroupInstanceConstraints, 0);
+    } else if (isEditableRow && isComplexKind) {
       display = renderEditableComplexValue([k], val, effAttr, model, path, entityData);
       valueCellClass = ' class="cell-tree"';
     } else if (isEditableRow) {
@@ -11458,21 +11530,26 @@ function buildEntityPropsTableHtml(entityData, headerLabel, model, path, collKey
     capabilities: true, model: true, modelsource: true});
   // A resource with a document concept (hasdocument: true) shows/edits its
   // raw content (<singular>, <singular>base64, <singular>url,
-  // <singular>proxyurl) AND its Content-Type/Format exclusively via the
-  // Document tab's widget/pills now — suppress those 6 keys here so they
-  // don't also appear (duplicated) in the Version Details Property table.
-  // See plan.md "Document-content widget". Content-Type/Format are kept
-  // in sync between the two tabs' underlying state even though only the
-  // Document tab displays them now — see syncDocPillToMetaField()/
-  // syncMetaFieldToDocPill().
+  // <singular>proxyurl) exclusively via the Document tab's widget — suppress
+  // those 4 keys here. Content-Type/Format stay in this table too and are
+  // kept in sync with the Document tab's pills — see
+  // syncDocPillToMetaField()/syncMetaFieldToDocPill().
+  // Child-collection attributes (<plural>, <plural>url, <plural>count) are
+  // never editable content, even when the entity data itself doesn't carry
+  // the url/count pair (collKeys above is built from the data).
+  var childPlurals = [];
+  var pathDepth = path ? path.length : 0;
+  if (model && model.groups) {
+    if (pathDepth === 0) childPlurals = Object.keys(model.groups);
+    else if (pathDepth === 2 && model.groups[path[0]]) childPlurals = Object.keys(model.groups[path[0]].resources || {});
+  }
+  childPlurals.forEach(function(p) { suppressed[p] = suppressed[p + 'url'] = suppressed[p + 'count'] = true; });
   var docSingularForSuppress = (getSingularName(model, path) || '').toLowerCase();
   if (docSingularForSuppress && resourceHasDocument(model, path)) {
     suppressed[docSingularForSuppress] = true;
     suppressed[docSingularForSuppress + 'base64'] = true;
     suppressed[docSingularForSuppress + 'url'] = true;
     suppressed[docSingularForSuppress + 'proxyurl'] = true;
-    suppressed.contenttype = true;
-    suppressed.format = true;
   }
   // Domain view: a version's own "ancestorid" pointing at itself
   // (the root/first version of a Resource) isn't meaningful info for an
@@ -13273,8 +13350,11 @@ function syncDocPillToMetaField(k, val) {
   var target = (_dataEditActiveKind === 'version' && _verEditData) ? _verEditData : _dataEditData;
   if (target) target[k] = val;
 }
-function syncMetaFieldToDocPill(k, val) {
+function syncMetaFieldToDocPill(k, val, src) {
   if (!_docSingular || (k !== 'contenttype' && k !== 'format')) return;
+  // Make sure the pill state is initialized first, else a later lazy init
+  // would overwrite this edit with the pristine values.
+  if (src) ensureDocEditFieldsState(src);
   if (k === 'contenttype') _docEditContentType = val; else _docEditFormat = val;
   // If the Document tab's pill inputs happen to be in the DOM right now
   // (shouldn't normally be, since only one tab panel is visible at a time,
@@ -18437,12 +18517,12 @@ function makeEnumEditor(containerId, values) {
   return sec ;
 }
 
-function makeEnumRow(val) {
+function makeEnumRow(val, changed) {
   var row = document.createElement('div') ; row.className = 'labelRow' ;
   var inp = document.createElement('input') ; inp.type = 'text' ; inp.placeholder = 'value' ;
   inp.value = val ; inp.className = 'editorInput' ; inp.style.flex = '1' ;
   var rb = document.createElement('button') ; rb.className = 'rmBtn' ; rb.textContent = 'Remove' ;
-  rb.onclick = function() { confirmDel('this enum value', function() { row.remove() ; markDirty() ; }) ; } ;
+  rb.onclick = function() { confirmDel('this enum value', function() { row.remove() ; (changed || markDirty)() ; }) ; } ;
   row.appendChild(inp) ; row.appendChild(rb) ; return row ;
 }
 
@@ -18477,50 +18557,101 @@ function getScalarAttrNames(attrsObj) {
   return names.sort() ;
 }
 
+// Lists the dot-notation paths of every statically-defined scalar attribute
+// (top-level or nested inside objects, never inside arrays/maps or via a
+// "*" extension) — what a Group constraint may reference per the spec.
+function getScalarAttrPaths(attrsObj, prefix, out) {
+  out = out || [] ;
+  Object.keys(attrsObj||{}).forEach(function(k) {
+    if (k === '*') return ;
+    var a = attrsObj[k] ; if (!a) return ;
+    var p = (prefix||'') + k ;
+    if (a.type === 'object') getScalarAttrPaths(a.attributes, p + '.', out) ;
+    else if (isScalarType(a.type)) out.push(p) ;
+  }) ;
+  return out ;
+}
+
+// The modelsource only holds the user-defined attributes of a Resource
+// type; the spec-defined ones (name, contenttype, format, ...) only show up
+// in the full /model, so merge both (modelsource wins on conflicts).
+function effectiveResourceAttrs(gk, resPlural) {
+  var src = ((cstrGroupSrc(gk).resources||{})[resPlural]||{}).attributes ;
+  var fullRes = (cstrGroupFull(gk).resources||{})[resPlural] ;
+  return Object.assign({}, (fullRes||{}).attributes, src) ;
+}
+
+// Group type definition being edited (modelsource working copy). Empty
+// when constraints are being edited on a Group *instance* — there the
+// full /model alone describes the types.
+function cstrGroupSrc(gk) {
+  if (_state.section !== 'modelsource') return {} ;
+  return ((_modelData||{}).groups||{})[gk] || {} ;
+}
+function cstrGroupFull(gk) {
+  var full = _modelCache[normalizeURL(_state.serverURL || DEFAULT_SERVER_ORIGIN)] ;
+  return ((full||{}).groups||{})[gk] || {} ;
+}
+function cstrResourcePlurals(gk) {
+  return Object.keys(Object.assign({}, cstrGroupFull(gk).resources, cstrGroupSrc(gk).resources)).sort() ;
+}
+
 function populateCstrAttrSel(attrSel, gk, resPlural, selectedVal) {
   while (attrSel.firstChild) attrSel.removeChild(attrSel.firstChild) ;
   var blank = document.createElement('option') ; blank.value = '' ; blank.textContent = '-- attribute --' ;
   attrSel.appendChild(blank) ;
   if (!resPlural) return ;
-  var res = (((_modelData||{}).groups||{})[gk]||{}).resources||{} ;
-  var rObj = res[resPlural] ;
-  if (!rObj) return ;
-  getScalarAttrNames(rObj.attributes).forEach(function(n) {
+  if (cstrResourcePlurals(gk).indexOf(resPlural) === -1) return ;
+  var names = getScalarAttrPaths(effectiveResourceAttrs(gk, resPlural)).sort() ;
+  if (selectedVal && names.indexOf(selectedVal) === -1) names.push(selectedVal) ;
+  names.forEach(function(n) {
     var o = document.createElement('option') ; o.value = n ; o.textContent = n ;
     if (n === selectedVal) o.selected = true ;
     attrSel.appendChild(o) ;
   }) ;
+  // The full model may not have been fetched yet; repopulate once it is.
+  var base = _state.serverURL || DEFAULT_SERVER_ORIGIN ;
+  if (!_modelCache[normalizeURL(base)]) {
+    ensureModelCached(base, function(m) {
+      if (m && attrSel.isConnected) populateCstrAttrSel(attrSel, gk, resPlural, attrSel.value || selectedVal) ;
+    }) ;
+  }
 }
 
-function makeConstraintsEditor(containerId, constraints, gk) {
+function makeConstraintsEditor(containerId, constraints, gk, opts) {
+  opts = opts || {} ;
+  var readOnly = opts.readOnly !== undefined ? opts.readOnly : _modelReadOnly ;
   var sec = document.createElement('div') ;
   var hdr = document.createElement('div') ; hdr.className = 'editorSectionLabel' ;
-  hdr.textContent = 'Constraints' ; sec.appendChild(hdr) ;
+  hdr.textContent = opts.noTitle ? '' : 'Constraints' ; sec.appendChild(hdr) ;
   var blocksDiv = document.createElement('div') ; blocksDiv.id = containerId ;
   blocksDiv.style.cssText = 'display:flex;flex-direction:column;' ;
-  if (!_modelReadOnly) {
+  if (!readOnly) {
     var addBtn = document.createElement('button') ; addBtn.className = 'editorBtn editorBtnSmall' ;
     addBtn.textContent = '+ Add' ; addBtn.title = 'Add Constraint' ;
     addBtn.onclick = function() {
-      var row = makeConstraintRow('', {}, gk) ;
+      var row = makeConstraintRow('', {}, gk, opts) ;
       blocksDiv.insertBefore(row, blocksDiv.firstChild) ;
       row.scrollIntoView({block:'nearest'}) ;
     } ;
     hdr.appendChild(addBtn) ;
   }
-  if (_modelReadOnly && Object.keys(constraints||{}).length === 0) {
+  if (readOnly && Object.keys(constraints||{}).length === 0) {
     var none = document.createElement('span') ; none.textContent = '\u2014 none \u2014' ;
     none.style.cssText = 'color:#aaa;font-size:12px;font-style:italic;margin-left:4px;' ;
     sec.appendChild(none) ; return sec ;
   }
   Object.keys(constraints||{}).forEach(function(k) {
-    blocksDiv.appendChild(makeConstraintRow(k, constraints[k]||{}, gk)) ;
+    blocksDiv.appendChild(makeConstraintRow(k, constraints[k]||{}, gk, opts)) ;
   }) ;
   sec.appendChild(blocksDiv) ;
   return sec ;
 }
 
-function makeConstraintRow(key, constraint, gk) {
+function makeConstraintRow(key, constraint, gk, opts) {
+  opts = opts || {} ;
+  var readOnly = opts.readOnly !== undefined ? opts.readOnly : _modelReadOnly ;
+  var changed = opts.onChange || markDirty ;
   var idx = _cstrCounter++ ;
   var block = document.createElement('div') ; block.className = 'constraintBlock' ;
   block.dataset.cstrIdx = String(idx) ;
@@ -18530,9 +18661,9 @@ function makeConstraintRow(key, constraint, gk) {
   var blockHdr = document.createElement('div') ; blockHdr.className = 'constraintBlockHdr' ;
   var titleSpan = document.createElement('span') ; titleSpan.className = 'constraintBlockTitle' ;
   titleSpan.textContent = key || 'New Constraint' ; blockHdr.appendChild(titleSpan) ;
-  if (!_modelReadOnly) {
+  if (!readOnly) {
     var rb = document.createElement('button') ; rb.className = 'rmBtn' ; rb.textContent = 'Remove' ;
-    rb.onclick = function() { confirmDel('"' + (titleSpan.textContent || 'this constraint') + '"', function() { block.remove() ; markDirty() ; }) ; } ;
+    rb.onclick = function() { confirmDel('"' + (titleSpan.textContent || 'this constraint') + '"', function() { block.remove() ; changed() ; }) ; } ;
     blockHdr.appendChild(rb) ;
   }
   block.appendChild(blockHdr) ;
@@ -18542,7 +18673,7 @@ function makeConstraintRow(key, constraint, gk) {
   var initRes = dotIdx !== -1 ? key.substring(0, dotIdx) : key ;
   var initAttr = dotIdx !== -1 ? key.substring(dotIdx+1) : '' ;
 
-  if (_modelReadOnly) {
+  if (readOnly) {
     // Read-only: show fields as text. Note: the "Path" isn't repeated here
     // since it's already shown as this constraint block's title (see
     // titleSpan above) — showing it again in the body would be redundant.
@@ -18577,8 +18708,7 @@ function makeConstraintRow(key, constraint, gk) {
   var resSel = document.createElement('select') ; resSel.className = 'cstrResSel editorSelectWrap editorInput' ;
   var resBlank = document.createElement('option') ; resBlank.value = '' ; resBlank.textContent = '-- resource --' ;
   resSel.appendChild(resBlank) ;
-  var res = (((_modelData||{}).groups||{})[gk]||{}).resources||{} ;
-  Object.keys(res).sort().forEach(function(rk) {
+  cstrResourcePlurals(gk).forEach(function(rk) {
     var o = document.createElement('option') ; o.value = rk ; o.textContent = rk ;
     if (rk === initRes) o.selected = true ;
     resSel.appendChild(o) ;
@@ -18621,7 +18751,8 @@ function makeConstraintRow(key, constraint, gk) {
   var eqSel = document.createElement('select') ; eqSel.className = 'cstrEqSel editorSelectWrap editorInput' ;
   var eqBlank = document.createElement('option') ; eqBlank.value = '' ; eqBlank.textContent = '-- none --' ;
   eqSel.appendChild(eqBlank) ;
-  var grpAttrs = getScalarAttrNames((((_modelData||{}).groups||{})[gk]||{}).attributes||{}) ;
+  var grpAttrs = getScalarAttrPaths(Object.assign({}, cstrGroupFull(gk).attributes, cstrGroupSrc(gk).attributes)).sort() ;
+  if (constraint.equals && grpAttrs.indexOf(constraint.equals) === -1) grpAttrs.push(constraint.equals) ;
   grpAttrs.forEach(function(n) {
     var o = document.createElement('option') ; o.value = n ; o.textContent = n ;
     if (n === (constraint.equals||'')) o.selected = true ;
@@ -18638,10 +18769,10 @@ function makeConstraintRow(key, constraint, gk) {
   enumRowsDiv.style.cssText = 'display:flex;flex-direction:column;gap:4px;' ;
   var enumAddBtn = document.createElement('button') ; enumAddBtn.className = 'editorBtn editorBtnSmall' ;
   enumAddBtn.textContent = '+ Add' ; enumAddBtn.title = 'Add enum value' ;
-  enumAddBtn.onclick = function() { enumRowsDiv.appendChild(makeEnumRow('')) ; } ;
+  enumAddBtn.onclick = function() { enumRowsDiv.appendChild(makeEnumRow('', changed)) ; } ;
   enumHdr.appendChild(enumAddBtn) ;
   var enumArr2 = Array.isArray(constraint.enum) ? constraint.enum : [] ;
-  enumArr2.forEach(function(v) { enumRowsDiv.appendChild(makeEnumRow(String(v))) ; }) ;
+  enumArr2.forEach(function(v) { enumRowsDiv.appendChild(makeEnumRow(String(v), changed)) ; }) ;
   enumSec.appendChild(enumRowsDiv) ; block.appendChild(enumSec) ;
 
   return block ;

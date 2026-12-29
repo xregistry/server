@@ -137,6 +137,12 @@ TODOs:
 - try to remove the e.SaveSystemProps() call in tx.writeCache, and put it in e.Save()
 - think about whether changing the hasDoc from true to false should generate
   an error if there's a Resource with ANY resource content, even a URL
+- check when Content-Location is returned - we may be missing it in some cases
+  - e.g. PUT .../versions/v1 shows it, but PUT .../versions/v1$details doesn't
+
+UI:
+- editing xref'd resources should only allow editing of xref, not all fields
+- defining an xref shouldn't be so manual
 
 - more todo
   - modernize loader.go - use HTTP instead of APIs
