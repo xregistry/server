@@ -127,9 +127,9 @@ type AttrInternals struct {
 	UIMonospace     bool     // render value in monospace in the UI
 	UILabel         string   // display label override for the UI
 
-	GetFn    func(*Entity) any      // return prop's value
-	CheckFn  func(*Entity) *XRError // validate incoming prop
-	UpdateFn func(*Entity) *XRError // prep prop for saving to DB
+	GetFn    func(*Entity) any      `json:"-"` // return prop's value
+	CheckFn  func(*Entity) *XRError `json:"-"` // validate incoming prop
+	UpdateFn func(*Entity) *XRError `json:"-"` // prep prop for saving to DB
 }
 
 // Use pointers for any attributes that have a default value that differs
@@ -4219,11 +4219,28 @@ func (attr *Attribute) Clone(newName string) *Attribute {
 	newAttr.Attributes = attr.Attributes.Clone()
 	newAttr.Item = attr.Item.Clone()
 	newAttr.IfValues = attr.IfValues.Clone()
+	newAttr.Internals = attr.Internals.Clone()
+
 	if newName != "" {
 		newAttr.Name = newName
 	}
 
 	return &newAttr
+}
+
+func (intern *AttrInternals) Clone() *AttrInternals {
+	if intern == nil {
+		return nil
+	}
+
+	newIntern := AttrInternals{}
+	newIntern = *intern
+
+	if newIntern.CantOverride != nil {
+		newIntern.CantOverride = slices.Clone(intern.CantOverride)
+	}
+
+	return &newIntern
 }
 
 func (i *Item) Clone() *Item {

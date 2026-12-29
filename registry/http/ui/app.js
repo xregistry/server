@@ -489,6 +489,16 @@ function optJsonWrap() { return !!_opts.jsonWrap; }
 function applyJsonWrapMode() {
   document.body.setAttribute('data-json-wrap', optJsonWrap() ? '1' : '0');
 }
+// "Headers" toggle for the JSON view — off by default. When on, a panel
+// below #json-output lists the HTTP status and response headers of the
+// request that produced the JSON on screen (see buildJsonHeadersPanelHtml()).
+// Global/persisted like the Wrap option above, and reflected onto <body>
+// (body[data-json-headers]) so the panel — always present in the markup —
+// is just shown/hidden by style.css without any re-render.
+function optJsonHeaders() { return !!_opts.jsonHeaders; }
+function applyJsonHeadersMode() {
+  document.body.setAttribute('data-json-headers', optJsonHeaders() ? '1' : '0');
+}
 function optHomeGroup()   {
   // migrate legacy homeView key
   if (_opts.homeView !== undefined) {
@@ -954,6 +964,7 @@ function doInit() {
   _state.homeLayouts = optHomeLayouts();
   applyJsonColorMode();
   applyJsonWrapMode();
+  applyJsonHeadersMode();
   loadStateFromURL();
 
   // view-toggle-btn / editing-indicator now use inline onclick handlers
@@ -2886,8 +2897,7 @@ function renderJSONViewForCurrentTab(data) {
     if (_metaData && _metaLoadedFor === (data && data.self)) { renderJSONView(_metaData); return; }
     var metaUrl = data && data.metaurl;
     if (metaUrl) {
-      fetch(metaUrl)
-        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      fetchJSON(metaUrl)
         .then(function(d) {
           if (_lastData !== data) return; // navigated away before this resolved — discard
           _metaData = d;
@@ -8104,7 +8114,7 @@ function ensureCapCached(baseURL, cb) {
   fetch(serverFetchBase(baseURL) + '/capabilities')
     .then(function(r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
+      return r.json().then(function(c) { return recordRespInfo(c, r); });
     })
     .then(function(c) {
       _capCache[key] = c;
@@ -13156,9 +13166,13 @@ function loadDocumentPreview() {
   function showError(msg, url) {
     box.innerHTML = '<div class="eg-doc-error-msg">' + esc(msg) + '</div>' + openTabBtn(url);
   }
+  function showHeaders(r) {
+    var hb = el('json-headers-body');
+    if (hb) hb.innerHTML = buildJsonHeadersBodyHtml(respInfoOf(r));
+  }
   function fetchAndRender(url) {
     fetch(url)
-      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(function(r) { showHeaders(r); if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
       .then(function(buf) {
         if (!isBinaryContent(buf)) { showText(decodeUTF8Bytes(buf), url); return; }
         if (canEditDoc) { showBinaryEditable(bytesToBase64(new Uint8Array(buf)), url); return; }
@@ -13953,6 +13967,43 @@ function toggleJsonWrap(on) {
   applyJsonWrapMode();
 }
 
+// "Headers" toggle switch — sits just left of the "Wrap" toggle; same
+// look/behavior (see buildJsonWrapToggleHtml()).
+function buildJsonHeadersToggleHtml() {
+  return '<label class="json-wrap-toggle" title="Show the HTTP response headers">'
+    + '<input type="checkbox" onchange="toggleJsonHeaders(this.checked)"' + (optJsonHeaders() ? ' checked' : '') + '>'
+    + '<span class="json-wrap-slider"></span>'
+    + '<span class="json-wrap-label">Headers</span>'
+    + '</label>';
+}
+
+function toggleJsonHeaders(on) {
+  _opts.jsonHeaders = !!on;
+  saveOpts();
+  applyJsonHeadersMode();
+}
+
+// Contents of the headers panel for one response (info comes from
+// respInfoOf(); null when the JSON on screen didn't come straight from an
+// HTTP response, e.g. it was just saved/edited, or a document embedded in
+// the entity JSON). xRegistry-* headers are emphasized since they're the
+// ones that matter most.
+function buildJsonHeadersBodyHtml(info) {
+  if (!info) return '<div class="json-hdrs-none">No HTTP response available for this content.</div>';
+  var h = '<div class="json-hdrs-status">GET ' + esc(info.url) + ' &mdash; <b>' + info.status + ' '
+    + esc(info.statusText || '') + '</b></div><table class="json-hdrs-table">';
+  info.headers.forEach(function(kv) {
+    var isXR = /^xregistry-/i.test(kv[0]);
+    h += '<tr' + (isXR ? ' class="json-hdr-xr"' : '') + '><td>' + esc(kv[0]) + '</td><td>' + esc(kv[1]) + '</td></tr>';
+  });
+  return h + '</table>';
+}
+
+function buildJsonHeadersPanelHtml(info) {
+  return '<div id="json-headers"><div class="json-hdrs-title">Response headers</div>'
+    + '<div id="json-headers-body">' + buildJsonHeadersBodyHtml(info) + '</div></div>';
+}
+
 function renderJSONView(data) {
   renderJSONLeftPanel();
   if (_state.editMode && computeEnableEdit()) {
@@ -13984,16 +14035,20 @@ function renderJSONView(data) {
   var jsonHtml = addTwisties(syntaxHighlight(prettyText));
   var serverURL = _state.serverURL || DEFAULT_SERVER_ORIGIN;
   el('main-view').innerHTML =
+    '<div id="json-main-scroll">' +
     '<div class="json-exp-wrap">' +
       '<span class="json-exp-server-url" title="' + esc(serverURL) + '">Server: '
         + esc(serverURL) + '</span>' +
       '<span class="json-exp-btn-group">' +
         (showDocToggle ? buildJsonDocToggleHtml('details') : '') +
+        buildJsonHeadersToggleHtml() +
         buildJsonWrapToggleHtml() +
         buildJsonExpandAllBtnHtml(false) +
       '</span>' +
     '</div>' +
-    '<div id="json-output" tabindex="0">' + jsonHtml + '</div>';
+    '<div id="json-output" tabindex="0">' + jsonHtml + '</div>' +
+    '</div>' +
+    buildJsonHeadersPanelHtml(_respInfo.get(data));
 }
 
 // JSON view's "Document" mode — instead of the $details metadata JSON,
@@ -14010,16 +14065,20 @@ function renderJSONView(data) {
 function renderJSONViewDocumentMode(entityData) {
   var serverURL = _state.serverURL || DEFAULT_SERVER_ORIGIN;
   el('main-view').innerHTML =
+    '<div id="json-main-scroll">' +
     '<div class="json-exp-wrap">' +
       '<span class="json-exp-server-url" title="' + esc(serverURL) + '">Server: '
         + esc(serverURL) + '</span>' +
       '<span class="json-exp-btn-group">' +
         buildJsonDocToggleHtml('doc') +
+        buildJsonHeadersToggleHtml() +
         buildJsonWrapToggleHtml() +
         buildJsonExpandAllBtnHtml(true) +
       '</span>' +
     '</div>' +
-    '<div id="json-output" tabindex="0"><div class="eg-loading">Loading document\u2026</div></div>';
+    '<div id="json-output" tabindex="0"><div class="eg-loading">Loading document\u2026</div></div>' +
+    '</div>' +
+    buildJsonHeadersPanelHtml(_respInfo.get(entityData));
 
   var model = _modelCache[normalizeURL(_state.serverURL || DEFAULT_SERVER_ORIGIN)] || null;
   var depthJ = _state.path.length;
@@ -14067,9 +14126,13 @@ function renderJSONViewDocumentMode(entityData) {
     try { showJSONTree(JSON.parse(text)); }
     catch (e) { showText(text, url); }
   }
+  function showHeaders(r) {
+    var hb = el('json-headers-body');
+    if (hb) hb.innerHTML = buildJsonHeadersBodyHtml(respInfoOf(r));
+  }
   function fetchAndRender(url) {
     fetch(url)
-      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(function(r) { showHeaders(r); if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
       .then(function(buf) { isBinaryContent(buf) ? showBinary(url) : renderTextOrJSON(decodeUTF8Bytes(buf), url); })
       .catch(function(e) { showError('Could not load document: ' + ((e && e.message) || String(e)), url); });
   }
@@ -19587,6 +19650,27 @@ function renderXRegRegistriesTable(registries) {
 
 // ---- Utilities -----------------------------------------------------------
 
+// HTTP response info (status + headers) for the JSON the UI is showing —
+// keyed by the parsed-JSON object itself (a WeakMap, so entries vanish with
+// the data) rather than by URL or a single "last response" global. The
+// UI fires many unrelated background fetches (capabilities, model, version
+// lists...) so "the last response" is often not the one whose JSON is on
+// screen; keying by the data object means renderJSONView(data) can always
+// find the headers of the exact response that produced `data`. See
+// buildJsonHeadersPanelHtml().
+var _respInfo = new WeakMap();
+
+function respInfoOf(resp) {
+  var hdrs = [];
+  resp.headers.forEach(function(v, k) { hdrs.push([k, v]); });
+  return {url: resp.url, status: resp.status, statusText: resp.statusText, headers: hdrs};
+}
+
+function recordRespInfo(data, resp) {
+  if (data && typeof data === 'object') _respInfo.set(data, respInfoOf(resp));
+  return data;
+}
+
 function fetchJSON(url) {
   return fetch(url, {headers: {'Accept': 'application/json'}})
     .then(function(resp) {
@@ -19595,7 +19679,7 @@ function fetchJSON(url) {
           throw new Error('HTTP ' + resp.status + ' — ' + t.slice(0, 300));
         });
       }
-      return resp.json();
+      return resp.json().then(function(data) { return recordRespInfo(data, resp); });
     });
 }
 
@@ -19616,6 +19700,7 @@ function fetchJSONWithLinks(url) {
       }
       var pageLinks = parseLinkHeader(resp.headers.get('Link'));
       return resp.json().then(function(data) {
+        recordRespInfo(data, resp);
         return {data: data, pageLinks: pageLinks};
       });
     });

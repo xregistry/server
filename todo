@@ -144,6 +144,9 @@ UI:
 - editing xref'd resources should only allow editing of xref, not all fields
 - defining an xref shouldn't be so manual
 
+** Make model.validate throw an error when attribute aspect are used at the
+   wrong level. E.g. registry.attr.matchversions isn't allowed
+
 - more todo
   - modernize loader.go - use HTTP instead of APIs
   - convert more tests to use HTTP instead of APIs
