@@ -91,7 +91,7 @@ var SupportedFlags = ArrayToLower([]string{
 
 // Flags that don't take a value: ?flag, ?flag=, ?flag=true and ?flag=1 mean
 // "on", while ?flag=false and ?flag=0 mean "off" (same as not specifying it).
-var BooleanFlags = []string{"binary", "collections", "doc"}
+var BooleanFlags = []string{"bare", "binary", "collections", "doc"}
 
 var SupportedFormats = []string{}
 
