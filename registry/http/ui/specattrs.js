@@ -36,6 +36,7 @@ var LABEL_ATTRS = {
   compatibility: "Compatibility",
   compatibilityvalidated: "Compatibility Validated",
   compatibilityvalidatedreason: "Compatibility Validated Reason",
+  constraints: "Constraints",
   contenttype: "Content Type",
   createdat: "Created",
   defaultversionid: "Default Version ID",
