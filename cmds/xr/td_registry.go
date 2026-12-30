@@ -15,16 +15,6 @@ func (ctests *CTests) Sniff(td *TD) {
 	td.HTTPGetJSON("/")
 }
 
-func (ctests *CTests) Registry(td *TD) {
-	td.DependsOn(ctests.Sniff)
-	td.Run(ctests.Model)
-	td.Run(ctests.Capabilities)
-	td.Run(ctests.RegistryRoot)
-	td.Run(ctests.Groups)
-	td.Run(ctests.Filter)
-	td.Run(ctests.Resources)
-}
-
 func (ctests *CTests) Model(td *TD) {
 	td.DependsOn(ctests.Sniff)
 	reg := td.GetRegistry()
@@ -126,7 +116,7 @@ func (ctests *CTests) Capabilities(td *TD) {
 	// nTD.NoError(caps.Validate(), "Capabilities MUST validate")
 }
 
-func (ctests *CTests) RegistryRoot(td *TD) {
+func (ctests *CTests) Registry(td *TD) {
 	td.DependsOn(ctests.Model)
 	td.DependsOn(ctests.Capabilities)
 	reg := td.GetRegistry()
@@ -187,6 +177,7 @@ var reSingularID = regexp.MustCompile(`^[a-zA-Z0-9_][a-zA-Z0-9-\._~:@]{0,127}$`)
 func (ctests *CTests) Groups(td *TD) {
 	td.DependsOn(ctests.Model)
 	td.DependsOn(ctests.Capabilities)
+	td.DependsOn(ctests.Registry) // sets the registry's "self" for URL checks
 	reg := td.GetRegistry()
 
 	_, xErr := (*registry.Registry)(reg).GetModel()

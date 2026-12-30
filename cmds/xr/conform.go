@@ -64,6 +64,23 @@ func conformFunc(cmd *cobra.Command, args []string) {
 		return
 	}
 
+	if tree, _ := cmd.Flags().GetBool("tree"); tree {
+		roots := []string{}
+		runNames, _ := cmd.Flags().GetStringArray("run")
+		for _, name := range runNames {
+			canonical, _, ok := FindTest(name)
+			if !ok {
+				Error("Unknown --run value: %q. Valid values: %s",
+					name, strings.Join(ListTests(false), ", "))
+			}
+			roots = append(roots, canonical)
+		}
+		if err := printTestTree(os.Stdout, roots); err != nil {
+			Error("Error building the test tree: %s", err)
+		}
+		return
+	}
+
 	runNames, _ := cmd.Flags().GetStringArray("run")
 
 	servers := []string{}
@@ -173,7 +190,7 @@ func testServer(td *TD) {
 
 	runTests := config.RunTests
 	if len(runTests) == 0 {
-		runTests = []string{"Registry"}
+		runTests = []string{"All"}
 	}
 
 	for _, name := range runTests {
@@ -210,23 +227,17 @@ func resolveConformRunTests(names []string) []string {
 }
 
 func (ctests *CTests) All(td *TD) {
-	td.DependsOn(ctests.Smoke)
-	td.DependsOn(ctests.Filter)
-	td.DependsOn(ctests.Entities)
-	td.DependsOn(ctests.Mutations)
-}
+	td.Run(ctests.Sniff)
 
-func (ctests *CTests) Smoke(td *TD) {
-	td.DependsOn(ctests.Sniff)
-	td.DependsOn(ctests.Model)
-	td.DependsOn(ctests.Capabilities)
-	td.DependsOn(ctests.RegistryRoot)
-}
+	td.Run(ctests.Model)
+	td.Run(ctests.Capabilities)
 
-func (ctests *CTests) Entities(td *TD) {
-	td.DependsOn(ctests.RegistryRoot)
-	td.DependsOn(ctests.Groups)
-	td.DependsOn(ctests.Resources)
+	td.Run(ctests.Registry)
+	td.Run(ctests.Groups)
+	td.Run(ctests.Resources)
+
+	td.Run(ctests.Filter)
+	td.Run(ctests.Mutations)
 }
 
 func addConformCmd(parent *cobra.Command) {
@@ -242,11 +253,13 @@ func addConformCmd(parent *cobra.Command) {
 	conformCmd.Flags().Bool("warns", false, "Show WARNs in console")
 	conformCmd.Flags().Bool("skips", false, "Show SKIPs in console")
 	conformCmd.Flags().Bool("failfast", false, "Stop on first failure")
-	conformCmd.Flags().Bool("stats", false, "Show full stats on all groups")
+	conformCmd.Flags().Bool("stats", false, "Show full stats on all tests")
 	conformCmd.Flags().StringArrayP("run", "r", nil,
-		"Run test by name, case-insensitive (see --tests)")
+		"Run tests by name, case-insensitive (see --tests)")
 	conformCmd.Flags().Bool("tests", false,
 		"List the available tests (for --run)")
+	conformCmd.Flags().Bool("tree", false,
+		"Show the test hierarchy")
 	conformCmd.Flags().Bool("allow-mutations", false,
 		"Authorize mutation tests")
 	conformCmd.Flags().StringP("output", "o", "text",

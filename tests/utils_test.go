@@ -730,16 +730,16 @@ func TestFileServerSpecVersion(t *testing.T) {
 }
 
 func TestExpectedOutputSpecVersion(t *testing.T) {
-	const path = "files/conform-output/smoke-multigroup.json"
+	const path = "files/conform-output/all-filter-empty.json"
 
 	raw, err := os.ReadFile(path)
 	XNoErr(t, err)
-	XEqual(t, "", strings.Count(string(raw), specVersionPlaceholder), 2)
+	XEqual(t, "", strings.Count(string(raw), specVersionPlaceholder), 1)
 
 	output := expectedOutput(t, path)
 	XEqual(t, "", strings.Count(output, specVersionPlaceholder), 0)
 	XEqual(t, "",
-		strings.Count(output, `\"specversion\" (`+SPECVERSION+`)`), 2)
+		strings.Count(output, `\"specversion\" (`+SPECVERSION+`)`), 1)
 
 	const literalPath = "files/conform-output/dependency-failure.json"
 	literal, err := os.ReadFile(literalPath)

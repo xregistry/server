@@ -2,17 +2,17 @@
   {
     "name": "http://localhost:8282/conform-invalid-model",
     "status": "FAIL",
-    "pass": 8,
-    "fail": 5,
+    "pass": 7,
+    "fail": 4,
     "warn": 0,
     "skip": 0,
     "entries": [
       {
         "subtest": {
-          "name": "Smoke",
+          "name": "Model",
           "status": "FAIL",
-          "pass": 8,
-          "fail": 4,
+          "pass": 7,
+          "fail": 3,
           "warn": 0,
           "skip": 0,
           "entries": [
@@ -54,55 +54,35 @@
             },
             {
               "subtest": {
-                "name": "Model",
+                "name": "GET /model",
                 "status": "FAIL",
-                "pass": 3,
-                "fail": 3,
+                "pass": 2,
+                "fail": 2,
                 "warn": 0,
                 "skip": 0,
                 "entries": [
                   {
-                    "status": "PASS",
-                    "text": "Sniff (cached)"
+                    "status": "LOG",
+                    "text": "HTTP status: 200 OK"
                   },
                   {
-                    "subtest": {
-                      "name": "GET /model",
-                      "status": "FAIL",
-                      "pass": 2,
-                      "fail": 2,
-                      "warn": 0,
-                      "skip": 0,
-                      "entries": [
-                        {
-                          "status": "LOG",
-                          "text": "HTTP status: 200 OK"
-                        },
-                        {
-                          "status": "LOG",
-                          "text": "HTTP body: {\n"
-                        },
-                        {
-                          "status": "PASS",
-                          "text": "'GET /model' MUST return 200"
-                        },
-                        {
-                          "status": "PASS",
-                          "text": "'GET /model' MUST return a non-empty body"
-                        },
-                        {
-                          "status": "FAIL",
-                          "text": "'GET /model' MUST return a JSON body"
-                        }
-                      ]
-                    }
+                    "status": "LOG",
+                    "text": "HTTP body: {\n"
+                  },
+                  {
+                    "status": "PASS",
+                    "text": "'GET /model' MUST return 200"
+                  },
+                  {
+                    "status": "PASS",
+                    "text": "'GET /model' MUST return a non-empty body"
+                  },
+                  {
+                    "status": "FAIL",
+                    "text": "'GET /model' MUST return a JSON body"
                   }
                 ]
               }
-            },
-            {
-              "status": "MSG",
-              "text": "Dependency \"Model\" failed, leaving"
             }
           ]
         }

@@ -47,11 +47,12 @@ xr conform [URL...]
   -l, --logs               Show logs even on success
       --nowrap             Don't wrap output
   -o, --output string      Output format (text*, json)
-  -r, --run stringArray    Run test by name, case-insensitive (see --tests)
+  -r, --run stringArray    Run tests by name, case-insensitive (see --tests)
   -s, --server string      xRegistry server URL
       --skips              Show SKIPs in console
-      --stats              Show full stats on all groups
+      --stats              Show full stats on all tests
       --tests              List the available tests (for --run)
+      --tree               Show the test hierarchy
   -v, --verbose            Be chatty
       --version            Print command version string
       --warns              Show WARNs in console

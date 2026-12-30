@@ -3075,60 +3075,56 @@ func TestXRModifyForce(t *testing.T) {
 
 func TestXRConformRunGroups(t *testing.T) {
 	XCLI(t,
-		"conform -d3 --run smoke --run entities --run smoke "+
+		"conform -d2 --run sniff --run groups --run resources --run sniff "+
 			"http://localhost:8282/conform",
 		"",
 		`PASS: http://localhost:8282/conform (skip:7)
-├─ PASS: Smoke (skip:2)
-│  ├─ PASS: Sniff
-│  ├─ PASS: Model
-│  ├─ PASS: Capabilities (skip:2)
-│  └─ PASS: RegistryRoot
-└─ PASS: Entities (skip:5)
-   ├─ PASS: RegistryRoot (cached)
-   ├─ SKIP: Groups (skip:2)
-   └─ SKIP: Resources (skip:3)
-Pass: 59   Fail: 0   Warn: 0   Skip: 7
+├─ PASS: Sniff
+├─ SKIP: Groups (skip:4)
+└─ SKIP: Resources (skip:3)
+Pass: 54   Fail: 0   Warn: 0   Skip: 7
 `, "", 0)
 }
 
-func TestXRConformRunAllBeforeSmoke(t *testing.T) {
+func TestXRConformRunAllBeforeSniff(t *testing.T) {
 	XCLI(t,
-		"conform -d3 --run all --run smoke "+
+		"conform -d3 --run all --run sniff "+
 			"http://localhost:8282/conform",
 		"",
 		`PASS: http://localhost:8282/conform (skip:10)
 ├─ PASS: All (skip:10)
-│  ├─ PASS: Smoke (skip:2)
-│  ├─ SKIP: Filter (skip:2)
-│  ├─ PASS: Entities (skip:5)
-│  └─ SKIP: Mutations (skip:1)
-└─ PASS: Smoke
-   ├─ PASS: Sniff (cached)
-   ├─ PASS: Model (cached)
-   ├─ PASS: Capabilities (cached)
-   └─ PASS: RegistryRoot (cached)
-Pass: 66   Fail: 0   Warn: 0   Skip: 10
-`, "", 0)
-}
-
-func TestXRConformRunAllAfterSmoke(t *testing.T) {
-	XCLI(t,
-		"conform -d3 --run smoke --run all "+
-			"http://localhost:8282/conform",
-		"",
-		`PASS: http://localhost:8282/conform (skip:10)
-├─ PASS: Smoke (skip:2)
 │  ├─ PASS: Sniff
 │  ├─ PASS: Model
 │  ├─ PASS: Capabilities (skip:2)
-│  └─ PASS: RegistryRoot
-└─ PASS: All (skip:8)
-   ├─ PASS: Smoke (cached)
+│  ├─ PASS: Registry
+│  ├─ SKIP: Groups (skip:2)
+│  ├─ SKIP: Resources (skip:3)
+│  ├─ SKIP: Filter (skip:2)
+│  └─ SKIP: Mutations (skip:1)
+└─ PASS: Sniff
+   └─ PASS: GET /
+Pass: 64   Fail: 0   Warn: 0   Skip: 10
+`, "", 0)
+}
+
+func TestXRConformRunAllAfterSniff(t *testing.T) {
+	XCLI(t,
+		"conform -d3 --run sniff --run all "+
+			"http://localhost:8282/conform",
+		"",
+		`PASS: http://localhost:8282/conform (skip:10)
+├─ PASS: Sniff
+│  └─ PASS: GET /
+└─ PASS: All (skip:10)
+   ├─ PASS: Sniff
+   ├─ PASS: Model
+   ├─ PASS: Capabilities (skip:2)
+   ├─ PASS: Registry
+   ├─ SKIP: Groups (skip:2)
+   ├─ SKIP: Resources (skip:3)
    ├─ SKIP: Filter (skip:2)
-   ├─ PASS: Entities (skip:5)
    └─ SKIP: Mutations (skip:1)
-Pass: 62   Fail: 0   Warn: 0   Skip: 10
+Pass: 64   Fail: 0   Warn: 0   Skip: 10
 `, "", 0)
 }
 
@@ -3149,16 +3145,17 @@ func TestXRConformFilter(t *testing.T) {
 			groups: `{"null":{},"z@":{}}`,
 			count:  2,
 			query:  "NULL",
-			output: `PASS: http://localhost:8181 (skip:3)
-└─ PASS: Registry (skip:3)
+			output: `PASS: http://localhost:8181 (skip:4)
+└─ PASS: All (skip:4)
    ├─ PASS: Sniff
    ├─ PASS: Model
    ├─ PASS: Capabilities (skip:2)
-   ├─ PASS: RegistryRoot
+   ├─ PASS: Registry
    ├─ PASS: Groups
+   ├─ PASS: Resources (skip:1)
    ├─ PASS: Filter
-   └─ PASS: Resources (skip:1)
-Pass: 98   Fail: 0   Warn: 0   Skip: 3
+   └─ SKIP: Mutations (skip:1)
+Pass: 99   Fail: 0   Warn: 0   Skip: 4
 `,
 		},
 		{
@@ -3167,18 +3164,18 @@ Pass: 98   Fail: 0   Warn: 0   Skip: 3
 			groups:  `{"z@":{},"zz":{}}`,
 			count:   2,
 			query:   "z%40",
-			options: "--run all --run entities --run all",
+			options: "--run all --run all",
 			output: `PASS: http://localhost:8181 (skip:4)
-├─ PASS: All (skip:4)
-│  ├─ PASS: Smoke (skip:2)
-│  ├─ PASS: Filter
-│  ├─ PASS: Entities (skip:1)
-│  └─ SKIP: Mutations (skip:1)
-└─ PASS: Entities
-   ├─ PASS: RegistryRoot (cached)
-   ├─ PASS: Groups (cached)
-   └─ PASS: Resources (cached)
-Pass: 105   Fail: 0   Warn: 0   Skip: 4
+└─ PASS: All (skip:4)
+   ├─ PASS: Sniff
+   ├─ PASS: Model
+   ├─ PASS: Capabilities (skip:2)
+   ├─ PASS: Registry
+   ├─ PASS: Groups
+   ├─ PASS: Resources (skip:1)
+   ├─ PASS: Filter
+   └─ SKIP: Mutations (skip:1)
+Pass: 99   Fail: 0   Warn: 0   Skip: 4
 `,
 		},
 		{
@@ -3188,8 +3185,8 @@ Pass: 105   Fail: 0   Warn: 0   Skip: 4
 			groups:  `{"null":{},"z@":{}}`,
 			count:   2,
 			options: "--skips",
-			output: `PASS: http://localhost:8181 (skip:5)
-└─ PASS: Registry (skip:5)
+			output: `PASS: http://localhost:8181 (skip:6)
+└─ PASS: All (skip:6)
    ├─ PASS: Sniff
    ├─ PASS: Model
    ├─ PASS: Capabilities (skip:2)
@@ -3205,15 +3202,17 @@ Pass: 105   Fail: 0   Warn: 0   Skip: 4
    │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
    │  │  └─ SKIP: ?inline not supported
    │  └─ PASS: Parsing Capabilities MUST work
-   ├─ PASS: RegistryRoot
+   ├─ PASS: Registry
    ├─ PASS: Groups
+   ├─ PASS: Resources (skip:1)
+   │  ├─ PASS: Groups (cached)
+   │  └─ SKIP: No Resource Types defined for "widgets" Group Type - leaving
    ├─ SKIP: Filter (skip:2)
    │  ├─ PASS: Capabilities (cached)
    │  └─ SKIP: ?filter not supported - leaving
-   └─ PASS: Resources (skip:1)
-      ├─ PASS: Groups (cached)
-      └─ SKIP: No Resource Types defined for "widgets" Group Type - leaving
-Pass: 85   Fail: 0   Warn: 0   Skip: 5
+   └─ SKIP: Mutations (skip:1)
+      └─ Mutation tests require --allow-mutations - leaving
+Pass: 86   Fail: 0   Warn: 0   Skip: 6
 `,
 		},
 		{
@@ -3224,40 +3223,38 @@ Pass: 85   Fail: 0   Warn: 0   Skip: 5
 			options: "--run all --skips",
 			output: `PASS: http://localhost:8181 (skip:11)
 └─ PASS: All (skip:11)
-   ├─ PASS: Smoke (skip:2)
-   │  ├─ PASS: Sniff
-   │  ├─ PASS: Model
-   │  ├─ PASS: Capabilities (skip:2)
-   │  │  ├─ PASS: Retrieving capabilities
-   │  │  ├─ PASS: capabilities.available MUST include "capabilities"
-   │  │  ├─ PASS: capabilities.available MUST include "entities"
-   │  │  ├─ PASS: capabilities.available MUST include "model"
-   │  │  ├─ PASS: capabilities.available.entities MUST NOT be "mutable"
-   │  │  ├─ PASS: GET /capabilities
-   │  │  ├─ PASS: Parsing capabilities MUST work
-   │  │  ├─ PASS: GET /
-   │  │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
-   │  │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
-   │  │  │  └─ SKIP: ?inline not supported
-   │  │  └─ PASS: Parsing Capabilities MUST work
-   │  └─ PASS: RegistryRoot
-   ├─ SKIP: Filter (skip:4)
+   ├─ PASS: Sniff
+   ├─ PASS: Model
+   ├─ PASS: Capabilities (skip:2)
+   │  ├─ PASS: Retrieving capabilities
+   │  ├─ PASS: capabilities.available MUST include "capabilities"
+   │  ├─ PASS: capabilities.available MUST include "entities"
+   │  ├─ PASS: capabilities.available MUST include "model"
+   │  ├─ PASS: capabilities.available.entities MUST NOT be "mutable"
+   │  ├─ PASS: GET /capabilities
+   │  ├─ PASS: Parsing capabilities MUST work
+   │  ├─ PASS: GET /
+   │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
+   │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
+   │  │  └─ SKIP: ?inline not supported
+   │  └─ PASS: Parsing Capabilities MUST work
+   ├─ PASS: Registry
+   ├─ SKIP: Groups (skip:2)
+   │  ├─ PASS: Model (cached)
    │  ├─ PASS: Capabilities (cached)
-   │  ├─ SKIP: Groups (skip:2)
-   │  │  ├─ PASS: Model (cached)
-   │  │  ├─ PASS: Capabilities (cached)
-   │  │  ├─ PASS: GET /widgets
-   │  │  └─ SKIP: No groups defined for group type "widgets"
-   │  └─ SKIP: No observable Group Types defined - leaving
-   ├─ PASS: Entities (skip:4)
-   │  ├─ PASS: RegistryRoot (cached)
+   │  ├─ PASS: Registry (cached)
+   │  ├─ PASS: GET /widgets
+   │  └─ SKIP: No groups defined for group type "widgets"
+   ├─ SKIP: Resources (skip:3)
    │  ├─ SKIP: Groups (cached)
-   │  └─ SKIP: Resources (skip:3)
-   │     ├─ SKIP: Groups (cached)
-   │     └─ SKIP: No Group Types defined - leaving
+   │  └─ SKIP: No Group Types defined - leaving
+   ├─ SKIP: Filter (skip:3)
+   │  ├─ PASS: Capabilities (cached)
+   │  ├─ SKIP: Groups (cached)
+   │  └─ SKIP: No observable Group Types defined - leaving
    └─ SKIP: Mutations (skip:1)
       └─ Mutation tests require --allow-mutations - leaving
-Pass: 67   Fail: 0   Warn: 0   Skip: 11
+Pass: 65   Fail: 0   Warn: 0   Skip: 11
 `,
 		},
 	}
@@ -3397,13 +3394,14 @@ func TestXRConformFilterResponses(t *testing.T) {
 			code:   200,
 			match:  groups,
 			absent: groups,
-			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:3)
-└─ FAIL: Registry (skip:3)
+			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:4)
+└─ FAIL: All (skip:4)
    ├─ PASS: Sniff
    ├─ PASS: Model
    ├─ PASS: Capabilities (skip:2)
-   ├─ PASS: RegistryRoot
+   ├─ PASS: Registry
    ├─ PASS: Groups
+   ├─ PASS: Resources (skip:1)
    ├─ FAIL: Filter
    │  ├─ PASS: Capabilities (cached)
    │  ├─ PASS: Groups (cached)
@@ -3433,8 +3431,8 @@ func TestXRConformFilterResponses(t *testing.T) {
    │  └─ FAIL: 'GET /widgets?filter=widgetid=null' MUST return an empty collection
    │     ├─ Exp(int): 0
    │     └─ Got(int): 2
-   └─ PASS: Resources (skip:1)
-Pass: 93   Fail: 5   Warn: 0   Skip: 3
+   └─ SKIP: Mutations (skip:1)
+Pass: 94   Fail: 5   Warn: 0   Skip: 4
 `,
 		},
 		{
@@ -3442,13 +3440,14 @@ Pass: 93   Fail: 5   Warn: 0   Skip: 3
 			code:   200,
 			match:  "not-json\n",
 			absent: "not-json\n",
-			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:3)
-└─ FAIL: Registry (skip:3)
+			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:4)
+└─ FAIL: All (skip:4)
    ├─ PASS: Sniff
    ├─ PASS: Model
    ├─ PASS: Capabilities (skip:2)
-   ├─ PASS: RegistryRoot
+   ├─ PASS: Registry
    ├─ PASS: Groups
+   ├─ PASS: Resources (skip:1)
    ├─ FAIL: Filter
    │  ├─ PASS: Capabilities (cached)
    │  ├─ PASS: Groups (cached)
@@ -3466,8 +3465,8 @@ Pass: 93   Fail: 5   Warn: 0   Skip: 3
    │     ├─ PASS: 'GET /widgets?filter=widgetid=null' MUST return a non-empty
    │     │        body
    │     └─ FAIL: 'GET /widgets?filter=widgetid=null' MUST return a JSON body
-   └─ PASS: Resources (skip:1)
-Pass: 88   Fail: 7   Warn: 0   Skip: 3
+   └─ SKIP: Mutations (skip:1)
+Pass: 89   Fail: 7   Warn: 0   Skip: 4
 `,
 		},
 		{
@@ -3475,13 +3474,14 @@ Pass: 88   Fail: 7   Warn: 0   Skip: 3
 			code:   500,
 			match:  "null",
 			absent: "{}",
-			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:3)
-└─ FAIL: Registry (skip:3)
+			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:4)
+└─ FAIL: All (skip:4)
    ├─ PASS: Sniff
    ├─ PASS: Model
    ├─ PASS: Capabilities (skip:2)
-   ├─ PASS: RegistryRoot
+   ├─ PASS: Registry
    ├─ PASS: Groups
+   ├─ PASS: Resources (skip:1)
    ├─ FAIL: Filter
    │  ├─ PASS: Capabilities (cached)
    │  ├─ PASS: Groups (cached)
@@ -3498,8 +3498,8 @@ Pass: 88   Fail: 7   Warn: 0   Skip: 3
    │  ├─ PASS: GET /widgets?filter=widgetid=null
    │  └─ PASS: 'GET /widgets?filter=widgetid=null' MUST return an empty
    │           collection
-   └─ PASS: Resources (skip:1)
-Pass: 89   Fail: 5   Warn: 0   Skip: 3
+   └─ SKIP: Mutations (skip:1)
+Pass: 90   Fail: 5   Warn: 0   Skip: 4
 `,
 		},
 		{
@@ -3508,13 +3508,14 @@ Pass: 89   Fail: 5   Warn: 0   Skip: 3
 			match:    "not-json\n",
 			absent:   "{}",
 			failfast: true,
-			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:3)
-└─ FAIL: Registry (skip:3)
+			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:4)
+└─ FAIL: All (skip:4)
    ├─ PASS: Sniff
    ├─ PASS: Model
    ├─ PASS: Capabilities (skip:2)
-   ├─ PASS: RegistryRoot
+   ├─ PASS: Registry
    ├─ PASS: Groups
+   ├─ PASS: Resources (skip:1)
    ├─ FAIL: Filter
    │  ├─ PASS: Capabilities (cached)
    │  ├─ PASS: Groups (cached)
@@ -3525,8 +3526,8 @@ Pass: 89   Fail: 5   Warn: 0   Skip: 3
    │     ├─ PASS: 'GET /widgets?filter=widgetid=NULL' MUST return a non-empty
    │     │        body
    │     └─ FAIL: 'GET /widgets?filter=widgetid=NULL' MUST return a JSON body
-   └─ PASS: Resources (skip:1)
-Pass: 86   Fail: 5   Warn: 0   Skip: 3
+   └─ SKIP: Mutations (skip:1)
+Pass: 87   Fail: 5   Warn: 0   Skip: 4
 `,
 		},
 	}
@@ -3567,48 +3568,46 @@ Pass: 86   Fail: 5   Warn: 0   Skip: 3
 	cliResult := XCLI(t, "conform --run all --skips -d3 -vvv "+target,
 		"", substituteOutput(`PASS: http://localhost:8282/TestXRConformFilterResponses (skip:14)
 └─ PASS: All (skip:14)
-   ├─ PASS: Smoke (skip:4)
-   │  ├─ PASS: Sniff
-   │  ├─ PASS: Model
-   │  ├─ SKIP: Capabilities (skip:2)
-   │  │  ├─ PASS: Retrieving capabilities
-   │  │  └─ SKIP: No capabilities found - leaving
-   │  └─ PASS: RegistryRoot (skip:2)
-   │     ├─ PASS: Model (cached)
-   │     ├─ SKIP: Capabilities (cached)
-   │     ├─ PASS: GET /
-   │     ├─ PASS: "specversion" (1.0-rc4) MUST > "1.0"
-   │     ├─ PASS: "registryid" (TestXRConformFilterResponses) MUST != ""
-   │     ├─ PASS: "self" (http://localhost:8282/TestXRConformFilterResponses/)
-   │     │        MUST != ""
-   │     ├─ SKIP: "shortself" - Capabilities not available
-   │     ├─ PASS: "xid" (/) MUST = "/"
-   │     ├─ PASS: "epoch" (1) MUST >= 0
-   │     ├─ PASS: "name" MAY be present, and is absent
-   │     ├─ PASS: "description" MAY be present, and is absent
-   │     ├─ PASS: "documentation" MAY be present, and is absent
-   │     ├─ PASS: "icon" MUST != "" (if present), and is absent
-   │     ├─ PASS: "labels" MAY be present, and is absent
-   │     ├─ PASS: "createdat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
-   │     ├─ PASS: "modifiedat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
-   │     ├─ PASS: "capabilities" MUST NOT be present, and isn't
-   │     ├─ PASS: "model" MUST NOT be present, and isn't
-   │     └─ PASS: "modelsource" MUST NOT be present, and isn't
+   ├─ PASS: Sniff
+   ├─ PASS: Model
+   ├─ SKIP: Capabilities (skip:2)
+   │  ├─ PASS: Retrieving capabilities
+   │  └─ SKIP: No capabilities found - leaving
+   ├─ PASS: Registry (skip:2)
+   │  ├─ PASS: Model (cached)
+   │  ├─ SKIP: Capabilities (cached)
+   │  ├─ PASS: GET /
+   │  ├─ PASS: "specversion" (1.0-rc4) MUST > "1.0"
+   │  ├─ PASS: "registryid" (TestXRConformFilterResponses) MUST != ""
+   │  ├─ PASS: "self" (http://localhost:8282/TestXRConformFilterResponses/)
+   │  │        MUST != ""
+   │  ├─ SKIP: "shortself" - Capabilities not available
+   │  ├─ PASS: "xid" (/) MUST = "/"
+   │  ├─ PASS: "epoch" (1) MUST >= 0
+   │  ├─ PASS: "name" MAY be present, and is absent
+   │  ├─ PASS: "description" MAY be present, and is absent
+   │  ├─ PASS: "documentation" MAY be present, and is absent
+   │  ├─ PASS: "icon" MUST != "" (if present), and is absent
+   │  ├─ PASS: "labels" MAY be present, and is absent
+   │  ├─ PASS: "createdat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
+   │  ├─ PASS: "modifiedat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
+   │  ├─ PASS: "capabilities" MUST NOT be present, and isn't
+   │  ├─ PASS: "model" MUST NOT be present, and isn't
+   │  └─ PASS: "modelsource" MUST NOT be present, and isn't
+   ├─ SKIP: Groups (skip:3)
+   │  ├─ PASS: Model (cached)
+   │  ├─ SKIP: Capabilities (cached)
+   │  ├─ PASS: Registry (cached)
+   │  └─ SKIP: No Group Types defined - leaving
+   ├─ SKIP: Resources (skip:3)
+   │  ├─ SKIP: Groups (cached)
+   │  └─ SKIP: No Group Types defined - leaving
    ├─ SKIP: Filter (skip:3)
    │  ├─ SKIP: Capabilities (cached)
    │  └─ SKIP: No capabilities found - leaving
-   ├─ PASS: Entities (skip:6)
-   │  ├─ PASS: RegistryRoot (cached)
-   │  ├─ SKIP: Groups (skip:3)
-   │  │  ├─ PASS: Model (cached)
-   │  │  ├─ SKIP: Capabilities (cached)
-   │  │  └─ SKIP: No Group Types defined - leaving
-   │  └─ SKIP: Resources (skip:3)
-   │     ├─ SKIP: Groups (cached)
-   │     └─ SKIP: No Group Types defined - leaving
    └─ SKIP: Mutations (skip:1)
       └─ Mutation tests require --allow-mutations - leaving
-Pass: 41   Fail: 0   Warn: 0   Skip: 14
+Pass: 39   Fail: 0   Warn: 0   Skip: 14
 `), "*", 0)
 	XEqual(t, "Filter requests",
 		strings.Count(cliResult.Stderr, "?filter="), 0)
@@ -3660,72 +3659,76 @@ func TestXRConformAllGroupResources(t *testing.T) {
 }`, 200, "*")
 
 	const target = "http://localhost:8181"
-	XCLI(t, "conform --run entities --skips -d3 "+target, "",
+	XCLI(t, "conform --run groups --run resources --skips -d3 "+target, "",
 		`PASS: http://localhost:8181 (skip:5)
-└─ PASS: Entities (skip:5)
-   ├─ PASS: RegistryRoot
-   ├─ SKIP: Groups (skip:2)
-   │  ├─ PASS: Model (cached)
-   │  ├─ PASS: Capabilities (cached)
-   │  ├─ PASS: GET /agroups
-   │  ├─ PASS: "ag1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-   │  ├─ PASS: Value of "ag1" MUST NOT be nil
-   │  ├─ PASS: Group: ag1
-   │  ├─ PASS: GET /mgroups
-   │  ├─ SKIP: No groups defined for group type "mgroups"
-   │  ├─ PASS: GET /ngroups
-   │  ├─ PASS: "ng1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-   │  ├─ PASS: Value of "ng1" MUST NOT be nil
-   │  ├─ PASS: Group: ng1
-   │  ├─ PASS: GET /zgroups
-   │  ├─ PASS: "zg1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-   │  ├─ PASS: Value of "zg1" MUST NOT be nil
-   │  └─ PASS: Group: zg1
-   └─ PASS: Resources (skip:3)
-      ├─ SKIP: Groups (cached)
-      ├─ PASS: GET /agroups/ag1/bresources
-      ├─ PASS: "br1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-      ├─ PASS: Value of "br1" MUST NOT be nil
-      ├─ PASS: Resource: br1
-      ├─ PASS: GET /agroups/ag1/mresources
-      ├─ SKIP: No resources defined for resource type  "mresources" - leaving
-      ├─ PASS: GET /agroups/ag1/yresources
-      ├─ PASS: "yr1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-      ├─ PASS: Value of "yr1" MUST NOT be nil
-      ├─ PASS: Resource: yr1
-      ├─ SKIP: No Resource Types defined for "ngroups" Group Type - leaving
-      ├─ PASS: GET /zgroups/zg1/aresources
-      ├─ PASS: "ar1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-      ├─ PASS: Value of "ar1" MUST NOT be nil
-      ├─ PASS: Resource: ar1
-      ├─ PASS: GET /zgroups/zg1/zresources
-      ├─ PASS: "zr1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-      ├─ PASS: Value of "zr1" MUST NOT be nil
-      └─ PASS: Resource: zr1
-Pass: 232   Fail: 0   Warn: 0   Skip: 5
+├─ SKIP: Groups (skip:2)
+│  ├─ PASS: Model
+│  ├─ PASS: Capabilities
+│  ├─ PASS: Registry
+│  ├─ PASS: GET /agroups
+│  ├─ PASS: "ag1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+│  ├─ PASS: Value of "ag1" MUST NOT be nil
+│  ├─ PASS: Group: ag1
+│  ├─ PASS: GET /mgroups
+│  ├─ SKIP: No groups defined for group type "mgroups"
+│  ├─ PASS: GET /ngroups
+│  ├─ PASS: "ng1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+│  ├─ PASS: Value of "ng1" MUST NOT be nil
+│  ├─ PASS: Group: ng1
+│  ├─ PASS: GET /zgroups
+│  ├─ PASS: "zg1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+│  ├─ PASS: Value of "zg1" MUST NOT be nil
+│  └─ PASS: Group: zg1
+└─ PASS: Resources (skip:3)
+   ├─ SKIP: Groups (cached)
+   ├─ PASS: GET /agroups/ag1/bresources
+   ├─ PASS: "br1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+   ├─ PASS: Value of "br1" MUST NOT be nil
+   ├─ PASS: Resource: br1
+   ├─ PASS: GET /agroups/ag1/mresources
+   ├─ SKIP: No resources defined for resource type  "mresources" - leaving
+   ├─ PASS: GET /agroups/ag1/yresources
+   ├─ PASS: "yr1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+   ├─ PASS: Value of "yr1" MUST NOT be nil
+   ├─ PASS: Resource: yr1
+   ├─ SKIP: No Resource Types defined for "ngroups" Group Type - leaving
+   ├─ PASS: GET /zgroups/zg1/aresources
+   ├─ PASS: "ar1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+   ├─ PASS: Value of "ar1" MUST NOT be nil
+   ├─ PASS: Resource: ar1
+   ├─ PASS: GET /zgroups/zg1/zresources
+   ├─ PASS: "zr1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+   ├─ PASS: Value of "zr1" MUST NOT be nil
+   └─ PASS: Resource: zr1
+Pass: 231   Fail: 0   Warn: 0   Skip: 5
 `, "", 0)
 
 	XCLI(t, "conform -d3 "+target, "",
-		`PASS: http://localhost:8181 (skip:6)
-└─ PASS: Registry (skip:6)
+		`PASS: http://localhost:8181 (skip:7)
+└─ PASS: All (skip:7)
    ├─ PASS: Sniff
    ├─ PASS: Model
    ├─ PASS: Capabilities
-   ├─ PASS: RegistryRoot
+   ├─ PASS: Registry
    ├─ SKIP: Groups (skip:2)
+   ├─ PASS: Resources (skip:3)
    ├─ PASS: Filter (skip:1)
-   └─ PASS: Resources (skip:3)
-Pass: 248   Fail: 0   Warn: 0   Skip: 6
+   └─ SKIP: Mutations (skip:1)
+Pass: 249   Fail: 0   Warn: 0   Skip: 7
 `, "", 0)
 
 	XCLI(t, "conform --run all -d3 "+target, "",
 		`PASS: http://localhost:8181 (skip:7)
 └─ PASS: All (skip:7)
-   ├─ PASS: Smoke
-   ├─ PASS: Filter (skip:2)
-   ├─ PASS: Entities (skip:4)
+   ├─ PASS: Sniff
+   ├─ PASS: Model
+   ├─ PASS: Capabilities
+   ├─ PASS: Registry
+   ├─ SKIP: Groups (skip:2)
+   ├─ PASS: Resources (skip:3)
+   ├─ PASS: Filter (skip:1)
    └─ SKIP: Mutations (skip:1)
-Pass: 251   Fail: 0   Warn: 0   Skip: 7
+Pass: 249   Fail: 0   Warn: 0   Skip: 7
 `, "", 0)
 }
 
@@ -3744,18 +3747,18 @@ Pass: 1   Fail: 0   Warn: 0   Skip: 1
 		ExpectCount(clog, "Request: ", 0)
 
 	// Authorization alone does not expand the selected/default read-only run.
-	XCLI(t, "conform --allow-mutations --run smoke -d1 "+
+	XCLI(t, "conform --allow-mutations --run sniff -d1 "+
 		"http://localhost:8282/conform", "",
-		`PASS: http://localhost:8282/conform (skip:2)
-Pass: 55   Fail: 0   Warn: 0   Skip: 2
+		`PASS: http://localhost:8282/conform
+Pass: 6   Fail: 0   Warn: 0   Skip: 0
 `, "", 0).
 		ExpectCount(clog, "Request: PUT ", 0).
 		ExpectCount(clog, "Request: DELETE ", 0)
 
 	XCLI(t, "conform --allow-mutations -d1 "+
 		"http://localhost:8282/conform", "",
-		`PASS: http://localhost:8282/conform (skip:9)
-Pass: 58   Fail: 0   Warn: 0   Skip: 9
+		`PASS: http://localhost:8282/conform (skip:10)
+Pass: 61   Fail: 0   Warn: 0   Skip: 10
 `, "", 0).
 		ExpectCount(clog, "Request: PUT ", 0).
 		ExpectCount(clog, "Request: DELETE ", 0)
@@ -3851,7 +3854,7 @@ Pass: 73   Fail: 0   Warn: 0   Skip: 2
 		XCLI(t,
 			"conform --run all --allow-mutations -d1 "+target,
 			"", `PASS: http://localhost:8181 (skip:5)
-Pass: 137   Fail: 0   Warn: 0   Skip: 5
+Pass: 135   Fail: 0   Warn: 0   Skip: 5
 `, "", 0).
 			ExpectCount(clog, "Request: PUT ", 1).
 			ExpectCount(clog, "Request: DELETE ", 1)
@@ -4262,13 +4265,13 @@ Pass: 59   Fail: 4   Warn: 0   Skip: 2
 
 func TestXRConformUnknownRun(t *testing.T) {
 	XCLI(t, "conform --run bogus http://127.0.0.1:1", "", "",
-		"Unknown --run value: \"bogus\". Valid values: All, Capabilities, Entities, Filter, Groups, Model, Mutations, Registry, RegistryRoot, Resources, Smoke, Sniff.\n",
+		"Unknown --run value: \"bogus\". Valid values: All, Capabilities, Filter, Groups, Model, Mutations, Registry, Resources, Sniff.\n",
 		1)
 }
 
 func TestXRConformRunFailfast(t *testing.T) {
 	XCLI(t,
-		"conform --failfast --run TDDepFail --run smoke http://one.example",
+		"conform --failfast --run TDDepFail --run sniff http://one.example",
 		"", `FAIL: http://one.example
 └─ FAIL: TDDepFail
    ├─ FAIL: TDInitFail
@@ -4291,10 +4294,11 @@ Flags:
   -l, --logs              Show logs even on success
       --nowrap            Don't wrap output
   -o, --output string     Output format (text*, json)
-  -r, --run stringArray   Run test by name, case-insensitive (see --tests)
+  -r, --run stringArray   Run tests by name, case-insensitive (see --tests)
       --skips             Show SKIPs in console
-      --stats             Show full stats on all groups
+      --stats             Show full stats on all tests
       --tests             List the available tests (for --run)
+      --tree              Show the test hierarchy
       --warns             Show WARNs in console
 
 Global Flags:
@@ -4310,39 +4314,69 @@ Global Flags:
 `, "", 0)
 }
 
+func TestXRConformTestsTree(t *testing.T) {
+	XCLI(t, "conform --tree --run all --run filter", "", `All
+├─ Sniff (run)
+├─ Model (run)
+│  └─ Sniff (dep)
+├─ Capabilities (run)
+├─ Registry (run)
+│  ├─ Model (dep) (see above)
+│  └─ Capabilities (dep)
+├─ Groups (run)
+│  ├─ Model (dep) (see above)
+│  ├─ Capabilities (dep)
+│  └─ Registry (dep) (see above)
+├─ Resources (run)
+│  └─ Groups (dep) (see above)
+├─ Filter (run)
+│  ├─ Capabilities (dep)
+│  └─ Groups (dep) (see above)
+└─ Mutations (run)
+   ├─ Model (dep) (see above)
+   └─ Capabilities (dep)
+Filter
+├─ Capabilities (dep)
+└─ Groups (dep)
+   ├─ Model (dep)
+   │  └─ Sniff (dep)
+   ├─ Capabilities (dep)
+   └─ Registry (dep)
+      ├─ Model (dep) (see above)
+      └─ Capabilities (dep)
+`, "", 0)
+}
+
 func TestXRConformTests(t *testing.T) {
 	XCLI(t, "conform --tests", "", `All
 Capabilities
-Entities
 Filter
 Groups
 Model
 Mutations
 Registry
-RegistryRoot
 Resources
-Smoke
 Sniff
 `, "", 0)
 }
 
 func TestXRConformOutput(t *testing.T) {
-	XCLI(t, "conform --run smoke http://localhost:8282/conform", "",
-		`PASS: http://localhost:8282/conform (skip:2)
-└─ PASS: Smoke (skip:2)
-Pass: 55   Fail: 0   Warn: 0   Skip: 2
+	XCLI(t, "conform --run sniff http://localhost:8282/conform", "",
+		`PASS: http://localhost:8282/conform
+└─ PASS: Sniff
+Pass: 6   Fail: 0   Warn: 0   Skip: 0
 `, "", 0)
 
-	XCLI(t, "conform --output text --run smoke "+
+	XCLI(t, "conform --output text --run sniff "+
 		"http://localhost:8282/conform", "",
-		`PASS: http://localhost:8282/conform (skip:2)
-└─ PASS: Smoke (skip:2)
-Pass: 55   Fail: 0   Warn: 0   Skip: 2
+		`PASS: http://localhost:8282/conform
+└─ PASS: Sniff
+Pass: 6   Fail: 0   Warn: 0   Skip: 0
 `, "", 0)
 
 	const target = "http://localhost:8282/conform-multigroup"
-	XCLI(t, "conform --output json --run smoke "+target+" "+target, "",
-		expectedOutput(t, "files/conform-output/smoke-multigroup.json"),
+	XCLI(t, "conform --output json --run sniff "+target+" "+target, "",
+		expectedOutput(t, "files/conform-output/sniff-multigroup.json"),
 		"", 0)
 
 	XCLI(t, "conform --output json --run TDDepFail "+
@@ -4351,7 +4385,7 @@ Pass: 55   Fail: 0   Warn: 0   Skip: 2
 		"", 1)
 
 	const invalidModel = "http://localhost:8282/conform-invalid-model"
-	XCLI(t, "conform --output json --run smoke "+invalidModel, "",
+	XCLI(t, "conform --output json --run model "+invalidModel, "",
 		expectedOutput(t, "files/conform-output/invalid-model.json"),
 		"", 1)
 
@@ -4361,10 +4395,9 @@ Pass: 55   Fail: 0   Warn: 0   Skip: 2
 
 func TestXRConformRepeatedTargetsUseFreshRegistries(t *testing.T) {
 	const target = "http://localhost:8282/conform"
-	cliResult := XCLI(t, "conform --skips -vvv "+target+" "+target, "",
-		`PASS: http://localhost:8282/conform (skip:9)
-└─ PASS: Registry (skip:9)
-   ├─ PASS: Sniff
+	cliResult := XCLI(t, "conform --run registry --skips -vvv "+target+" "+target, "",
+		`PASS: http://localhost:8282/conform (skip:2)
+└─ PASS: Registry (skip:2)
    ├─ PASS: Model
    ├─ PASS: Capabilities (skip:2)
    │  ├─ PASS: Retrieving capabilities
@@ -4379,22 +4412,27 @@ func TestXRConformRepeatedTargetsUseFreshRegistries(t *testing.T) {
    │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
    │  │  └─ SKIP: ?inline not supported
    │  └─ PASS: Parsing Capabilities MUST work
-   ├─ PASS: RegistryRoot
-   ├─ SKIP: Groups (skip:2)
-   │  ├─ PASS: Model (cached)
-   │  ├─ PASS: Capabilities (cached)
-   │  └─ SKIP: No Group Types defined - leaving
-   ├─ SKIP: Filter (skip:2)
-   │  ├─ PASS: Capabilities (cached)
-   │  └─ SKIP: ?filter not supported - leaving
-   └─ SKIP: Resources (skip:3)
-      ├─ SKIP: Groups (cached)
-      └─ SKIP: No Group Types defined - leaving
-Pass: 58   Fail: 0   Warn: 0   Skip: 9
+   ├─ PASS: GET /
+   ├─ PASS: "specversion" (1.0-rc4) MUST > "1.0"
+   ├─ PASS: "registryid" (conform) MUST != ""
+   ├─ PASS: "self" (http://localhost:8282/conform/) MUST != ""
+   ├─ PASS: "shortself" MUST NOT be present, and isn't
+   ├─ PASS: "xid" (/) MUST = "/"
+   ├─ PASS: "epoch" (1) MUST >= 0
+   ├─ PASS: "name" MAY be present, and is absent
+   ├─ PASS: "description" MAY be present, and is absent
+   ├─ PASS: "documentation" MAY be present, and is absent
+   ├─ PASS: "icon" MUST != "" (if present), and is absent
+   ├─ PASS: "labels" MAY be present, and is absent
+   ├─ PASS: "createdat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
+   ├─ PASS: "modifiedat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
+   ├─ PASS: "capabilities" MUST NOT be present, and isn't
+   ├─ PASS: "model" MUST NOT be present, and isn't
+   └─ PASS: "modelsource" MUST NOT be present, and isn't
+Pass: 51   Fail: 0   Warn: 0   Skip: 2
 
-PASS: http://localhost:8282/conform (skip:9)
-└─ PASS: Registry (skip:9)
-   ├─ PASS: Sniff
+PASS: http://localhost:8282/conform (skip:2)
+└─ PASS: Registry (skip:2)
    ├─ PASS: Model
    ├─ PASS: Capabilities (skip:2)
    │  ├─ PASS: Retrieving capabilities
@@ -4409,18 +4447,24 @@ PASS: http://localhost:8282/conform (skip:9)
    │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
    │  │  └─ SKIP: ?inline not supported
    │  └─ PASS: Parsing Capabilities MUST work
-   ├─ PASS: RegistryRoot
-   ├─ SKIP: Groups (skip:2)
-   │  ├─ PASS: Model (cached)
-   │  ├─ PASS: Capabilities (cached)
-   │  └─ SKIP: No Group Types defined - leaving
-   ├─ SKIP: Filter (skip:2)
-   │  ├─ PASS: Capabilities (cached)
-   │  └─ SKIP: ?filter not supported - leaving
-   └─ SKIP: Resources (skip:3)
-      ├─ SKIP: Groups (cached)
-      └─ SKIP: No Group Types defined - leaving
-Pass: 58   Fail: 0   Warn: 0   Skip: 9
+   ├─ PASS: GET /
+   ├─ PASS: "specversion" (1.0-rc4) MUST > "1.0"
+   ├─ PASS: "registryid" (conform) MUST != ""
+   ├─ PASS: "self" (http://localhost:8282/conform/) MUST != ""
+   ├─ PASS: "shortself" MUST NOT be present, and isn't
+   ├─ PASS: "xid" (/) MUST = "/"
+   ├─ PASS: "epoch" (1) MUST >= 0
+   ├─ PASS: "name" MAY be present, and is absent
+   ├─ PASS: "description" MAY be present, and is absent
+   ├─ PASS: "documentation" MAY be present, and is absent
+   ├─ PASS: "icon" MUST != "" (if present), and is absent
+   ├─ PASS: "labels" MAY be present, and is absent
+   ├─ PASS: "createdat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
+   ├─ PASS: "modifiedat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
+   ├─ PASS: "capabilities" MUST NOT be present, and isn't
+   ├─ PASS: "model" MUST NOT be present, and isn't
+   └─ PASS: "modelsource" MUST NOT be present, and isn't
+Pass: 51   Fail: 0   Warn: 0   Skip: 2
 `, `*`, 0)
 
 	for _, check := range []struct {
@@ -4530,10 +4574,10 @@ func TestXRConformBasic(t *testing.T) {
 	os.Setenv("XR_SERVER", "localhost:8181")
 
 	// Make sure the minimal looks ok
-	// Also verifies the default Registry is conformant
-	XCLI(t, "conform", "", `PASS: http://localhost:8181
-└─ PASS: Registry
-Pass: 127   Fail: 0   Warn: 0   Skip: 0
+	// Also verifies the default (All) is conformant
+	XCLI(t, "conform", "", `PASS: http://localhost:8181 (skip:1)
+└─ PASS: All (skip:1)
+Pass: 128   Fail: 0   Warn: 0   Skip: 1
 `, ``, 0)
 
 	XCLI(t, "conform --run TDAllPass -d0", "", `PASS: http://localhost:8181
@@ -5069,22 +5113,20 @@ Pass: 367   Fail: 0   Warn: 0   Skip: 0
 `, ``, 0)
 
 	// Test network issue
-	XCLI(t, "conform -s localhost:8888", "",
+	XCLI(t, "conform --run sniff -s localhost:8888", "",
 		`^FAIL: http://localhost:8888
-└─ FAIL: Registry
-   ├─ FAIL: Sniff
-   │  ├─ Server URL: http://localhost:8888
-   │  └─ FAIL: GET /
-   │     ├─ HTTP error: There was an error talking to the server
-   │     │  \(http://localhost:8888/\): Get "http://localhost:8888/": dial tcp
-   │     │  .*:8888: connect: connection refused.
-   │     ├─ HTTP body: <empty>
-   │     ├─ Unexpected error: There was an error talking to the server
-   │     │  \(http://localhost:8888/\): Get "http://localhost:8888/": dial tcp
-   │     │  .*:8888: connect: connection refused.
-   │     └─ FAIL: GET /
-   └─ Dependency "Sniff" failed, leaving
-Pass: 0   Fail: 5   Warn: 0   Skip: 0
+└─ FAIL: Sniff
+   ├─ Server URL: http://localhost:8888
+   └─ FAIL: GET /
+      ├─ HTTP error: There was an error talking to the server
+      │  \(http://localhost:8888/\): Get "http://localhost:8888/": dial tcp
+      │  .*:8888: connect: connection refused.
+      ├─ HTTP body: <empty>
+      ├─ Unexpected error: There was an error talking to the server
+      │  \(http://localhost:8888/\): Get "http://localhost:8888/": dial tcp
+      │  .*:8888: connect: connection refused.
+      └─ FAIL: GET /
+Pass: 0   Fail: 4   Warn: 0   Skip: 0
 `, ``, 1)
 }
 

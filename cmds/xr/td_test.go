@@ -16,11 +16,11 @@ import (
 var ctests CTests
 
 func TestDiscoverTests(t *testing.T) {
-	name, fn, ok := FindTest("smoke")
+	name, fn, ok := FindTest("capabilities")
 	XEqual(t, "Found", ok, true)
-	XEqual(t, "Canonical name", name, "Smoke")
+	XEqual(t, "Canonical name", name, "Capabilities")
 	XEqual(t, "Fn name matches DependsOn cache key",
-		TestFn(ctests.Smoke).Name(), "Smoke")
+		TestFn(ctests.Capabilities).Name(), "Capabilities")
 	XCheck(t, fn != nil, "Fn must be set")
 
 	_, _, ok = FindTest("NoSuchTest")
@@ -674,4 +674,80 @@ func Twiddle(in string) string {
 	in = strings.ReplaceAll(in, "D", "─")
 	in = strings.ReplaceAll(in, "B", "│")
 	return in
+}
+
+func TestTreeEdges(t *testing.T) {
+	tree, err := buildTestTree()
+	XNoErr(t, err)
+
+	XEqual(t, "All", tree["All"][:3], []TestEdge{
+		{"Sniff", false}, {"Model", false}, {"Capabilities", false},
+	})
+	XEqual(t, "Registry", tree["Registry"], []TestEdge{
+		{"Model", true}, {"Capabilities", true},
+	})
+	XEqual(t, "Sniff", len(tree["Sniff"]), 0)
+
+	// Capabilities has "// td.DependsOn(ctests.Model)" commented out
+	XEqual(t, "Capabilities", len(tree["Capabilities"]), 0)
+}
+
+func TestTDJSONPreservesOrderAndEscaping(t *testing.T) {
+	root := NewTD(nil, `root "quoted"`)
+	root.Config.ShowLogs = true
+
+	child := NewTD(root, "child")
+	child.Pass("line\n\"value\"")
+	root.Warn("careful")
+	root.Log("<raw>")
+
+	out := bytes.Buffer{}
+	if err := printTDJSON(&out, []*TD{root}); err != nil {
+		t.Fatal(err)
+	}
+
+	XEqual(t, "TD JSON", out.String(), `[
+  {
+    "name": "root \"quoted\"",
+    "status": "PASS",
+    "pass": 3,
+    "fail": 0,
+    "warn": 1,
+    "skip": 0,
+    "entries": [
+      {
+        "subtest": {
+          "name": "child",
+          "status": "PASS",
+          "pass": 2,
+          "fail": 0,
+          "warn": 0,
+          "skip": 0,
+          "entries": [
+            {
+              "status": "PASS",
+              "text": "line\n\"value\""
+            }
+          ]
+        }
+      },
+      {
+        "status": "WARN",
+        "text": "careful"
+      },
+      {
+        "status": "LOG",
+        "text": "\u003craw\u003e"
+      }
+    ]
+  }
+]
+`)
+}
+
+func TestTDJSONRejectsInvalidStatus(t *testing.T) {
+	defer func() {
+		XEqual(t, "Panic", fmt.Sprint(recover()), "invalid TD status: 0")
+	}()
+	tdJSONStatus(0)
 }
