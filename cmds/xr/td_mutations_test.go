@@ -494,6 +494,7 @@ func TestMutationsCleanup(t *testing.T) {
 							"xid":        r.URL.Path,
 							"epoch":      epoch,
 							"filescount": 0,
+							"filesurl":   publicURL + r.URL.Path,
 						}
 						if test.unexpectedInline {
 							current["files"] = map[string]any{}
@@ -518,6 +519,7 @@ func TestMutationsCleanup(t *testing.T) {
 								"files": map[string]any{
 									"foreign": map[string]any{},
 								},
+								"filesurl": publicURL + r.URL.Path,
 							}
 						}
 					case http.MethodDelete:
@@ -731,6 +733,7 @@ func newMutationRunServer(t *testing.T, failCreate bool) *mutationRunServer {
 					"xid":        r.URL.Path,
 					"epoch":      1,
 					"filescount": 0,
+					"filesurl":   recorder.server.URL + r.URL.Path,
 				}
 				w.Header().Set("Location", recorder.server.URL+r.URL.Path)
 				w.WriteHeader(http.StatusCreated)

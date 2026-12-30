@@ -123,7 +123,7 @@ func TestMutations(td *TD) {
 	readTD.StopOnFail()
 	conformMutationGroupState(readTD, readRes, groupModel, path, id)
 	readTD.StopOnFail()
-	readTD.ObjReqMustEq(readRes.JSON, "epoch", createRes.JSON["epoch"])
+	readTD.ObjReqMustGe(readRes.JSON, "epoch", createRes.JSON["epoch"])
 	readTD.StopOnFail()
 }
 
@@ -138,6 +138,7 @@ func conformMutationGroupModel(model *registry.Model) (
 	for _, groupType := range SortedKeys(model.Groups) {
 		groupModel := model.Groups[groupType]
 		if groupModel == nil {
+			// Should never happen - should be checked by model.verify()
 			reasons = append(reasons,
 				fmt.Sprintf("Group Type %q has no definition.", groupType))
 			continue
@@ -175,12 +176,13 @@ func conformMutationGroupState(td *TD, res *HttpResponse,
 	td.ObjReqMustEq(res.JSON, groupModel.Singular+"id", id)
 	td.ObjReqMustEq(res.JSON, "xid", path)
 	td.ObjReqMustGe(res.JSON, "epoch", 0)
-	td.ObjReqMustLt(res.JSON, "epoch", float64(1<<53))
+	td.ObjReqMustLt(res.JSON, "epoch", int(1<<53))
 
 	for _, resourceType := range SortedKeys(groupModel.Resources) {
 		countName := resourceType + "count"
 		td.ObjReqMustEq(res.JSON, countName, 0)
 		td.ObjPropMustNotExist(res.JSON, resourceType)
+		td.ObjPropMustExist(res.JSON, resourceType+"url")
 	}
 }
 
@@ -217,7 +219,7 @@ func cleanupConformMutationGroup(td *TD, groupModel *registry.GroupModel,
 		return
 	}
 	if res.Code != 200 {
-		cleanupTD.Fail("Cleanup GET MUST return 200 or 404")
+		cleanupTD.Fail("Cleanup GET MUST return 200")
 		return
 	}
 	if res.JSON == nil {

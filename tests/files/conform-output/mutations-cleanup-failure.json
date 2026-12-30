@@ -2,7 +2,7 @@
   {
     "name": "http://mutation-test",
     "status": "FAIL",
-    "pass": 57,
+    "pass": 59,
     "fail": 4,
     "warn": 0,
     "skip": 2,
@@ -11,7 +11,7 @@
         "subtest": {
           "name": "TestMutations",
           "status": "FAIL",
-          "pass": 57,
+          "pass": 59,
           "fail": 3,
           "warn": 0,
           "skip": 2,
@@ -263,7 +263,7 @@
               "subtest": {
                 "name": "Create run-owned Group",
                 "status": "PASS",
-                "pass": 13,
+                "pass": 14,
                 "fail": 0,
                 "warn": 0,
                 "skip": 0,
@@ -298,7 +298,7 @@
                   },
                   {
                     "status": "PASS",
-                    "text": "\"epoch\" (1) MUST \u003c 9.007199254740992e+15"
+                    "text": "\"epoch\" (1) MUST \u003c 9007199254740992"
                   },
                   {
                     "status": "PASS",
@@ -307,6 +307,10 @@
                   {
                     "status": "PASS",
                     "text": "\"files\" MUST not exist"
+                  },
+                  {
+                    "status": "PASS",
+                    "text": "\"filesurl\" MUST exist"
                   },
                   {
                     "status": "PASS",
@@ -323,7 +327,7 @@
               "subtest": {
                 "name": "Read run-owned Group",
                 "status": "PASS",
-                "pass": 12,
+                "pass": 13,
                 "fail": 0,
                 "warn": 0,
                 "skip": 0,
@@ -366,7 +370,7 @@
                   },
                   {
                     "status": "PASS",
-                    "text": "\"epoch\" (1) MUST \u003c 9.007199254740992e+15"
+                    "text": "\"epoch\" (1) MUST \u003c 9007199254740992"
                   },
                   {
                     "status": "PASS",
@@ -378,7 +382,11 @@
                   },
                   {
                     "status": "PASS",
-                    "text": "\"epoch\" (1) MUST = 1"
+                    "text": "\"filesurl\" MUST exist"
+                  },
+                  {
+                    "status": "PASS",
+                    "text": "\"epoch\" (1) MUST \u003e= 1"
                   }
                 ]
               }
@@ -406,7 +414,7 @@
                   },
                   {
                     "status": "FAIL",
-                    "text": "Cleanup GET MUST return 200 or 404"
+                    "text": "Cleanup GET MUST return 200"
                   },
                   {
                     "status": "MSG",

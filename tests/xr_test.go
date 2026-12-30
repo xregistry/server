@@ -3816,7 +3816,7 @@ Pass: 58   Fail: 0   Warn: 0   Skip: 9
    ├─ PASS: Create run-owned Group
    ├─ PASS: Read run-owned Group
    └─ PASS: Clean up run-owned Group
-Pass: 70   Fail: 0   Warn: 0   Skip: 2
+Pass: 73   Fail: 0   Warn: 0   Skip: 2
 `, "", 0)
 
 		expectedCollection := `{
@@ -3851,7 +3851,7 @@ Pass: 70   Fail: 0   Warn: 0   Skip: 2
 		XCLI(t,
 			"conform --run all --allow-mutations -d1 "+target,
 			"", `PASS: http://localhost:8181 (skip:5)
-Pass: 134   Fail: 0   Warn: 0   Skip: 5
+Pass: 137   Fail: 0   Warn: 0   Skip: 5
 `, "", 0).
 			ExpectCount(clog, "Request: PUT ", 1).
 			ExpectCount(clog, "Request: DELETE ", 1)
@@ -3903,7 +3903,7 @@ Pass: 134   Fail: 0   Warn: 0   Skip: 5
    ├─ PASS: Create run-owned Group
    ├─ PASS: Read run-owned Group
    └─ PASS: Clean up run-owned Group
-Pass: 70   Fail: 0   Warn: 0   Skip: 2
+Pass: 73   Fail: 0   Warn: 0   Skip: 2
 `, "", 0)
 
 		XHTTP(t, reg, "GET", "/dirs", "", 200, "{}\n")
@@ -4228,9 +4228,9 @@ func TestXRConformMutationCleanupOutput(t *testing.T) {
       ├─ HTTP error: There was an error talking to the server (http://mutation-test/dirs/xr-conform-RUN): cleanup unavailable.
       ├─ HTTP status: 503 Service Unavailable
       ├─ HTTP body: cleanup unavailable
-` + "      │  \n" + `      ├─ FAIL: Cleanup GET MUST return 200 or 404
+` + "      │  \n" + `      ├─ FAIL: Cleanup GET MUST return 200
       └─ Run-owned Group may remain: /dirs/xr-conform-RUN
-Pass: 57   Fail: 4   Warn: 0   Skip: 2
+Pass: 59   Fail: 4   Warn: 0   Skip: 2
 `
 				if output == "json" {
 					expected = expectedOutput(t,
