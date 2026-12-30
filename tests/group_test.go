@@ -283,7 +283,7 @@ func TestGroupCreateIgnoresEpochAndCollisionPreservesExisting(t *testing.T) {
     "error_detail": "must be a uinteger",
     "name": "epoch"
   },
-  "instance": "xxx",
+  "txid": "xxx",
   "source": "xxx"
 }
 `)

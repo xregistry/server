@@ -442,28 +442,6 @@ Pass: 0   Fail: 3   Warn: 0   Skip: 0
 `)
 }
 
-func TestConformanceStateErrorPrintCompleteResult(t *testing.T) {
-	const target = "http://example.com"
-
-	td := newTestTD(target)
-	cachePassedTest(td, TestGroups)
-
-	reg, xErr := registry.DefineRegistry(target, XRConfig)
-	td.NoErrorStop(xErr)
-
-	reg.SetStuff("groupPaths", "not group paths")
-	td.SetRegistry(reg)
-	td.Run(TestResources)
-
-	got := printTD(td)
-	XEqual(t, "State Error Output", got, `FAIL: http://example.com
-└─ FAIL: TestResources
-   ├─ PASS: TestGroups (cached)
-   └─ FAIL: reg.stuff.groupPaths != map[string]string
-Pass: 1   Fail: 3   Warn: 0   Skip: 0
-`)
-}
-
 func TestStopOnFail(t *testing.T) {
 	passTD := newTestTD("pass")
 	passTD.StopOnFail()

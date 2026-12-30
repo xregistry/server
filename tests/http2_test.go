@@ -5326,6 +5326,8 @@ func TestHTTPEpoch(t *testing.T) {
           "modifiedat": "2024-01-01T12:00:02Z",
           "ancestorid": "v1",
 
+          "documenturl": "http://localhost:8181/dirs/d2/files/f2",
+
           "metaurl": "http://localhost:8181/dirs/d2/files/f2/meta",
           "meta": {
             "fileid": "f2",
@@ -5351,7 +5353,9 @@ func TestHTTPEpoch(t *testing.T) {
               "isdefault": true,
               "createdat": "2024-01-01T12:00:02Z",
               "modifiedat": "2024-01-01T12:00:02Z",
-              "ancestorid": "v1"
+              "ancestorid": "v1",
+
+              "documenturl": "http://localhost:8181/dirs/d2/files/f2/versions/v1"
             }
           },
           "versionsurl": "http://localhost:8181/dirs/d2/files/f2/versions",

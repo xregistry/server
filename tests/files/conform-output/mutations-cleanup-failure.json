@@ -2,7 +2,7 @@
   {
     "name": "http://mutation-test",
     "status": "FAIL",
-    "pass": 53,
+    "pass": 57,
     "fail": 4,
     "warn": 0,
     "skip": 2,
@@ -11,7 +11,7 @@
         "subtest": {
           "name": "TestMutations",
           "status": "FAIL",
-          "pass": 53,
+          "pass": 57,
           "fail": 3,
           "warn": 0,
           "skip": 2,
@@ -20,7 +20,7 @@
               "subtest": {
                 "name": "TestModel",
                 "status": "PASS",
-                "pass": 10,
+                "pass": 12,
                 "fail": 0,
                 "warn": 0,
                 "skip": 0,
@@ -29,6 +29,42 @@
                     "subtest": {
                       "name": "TestSniff",
                       "status": "PASS",
+                      "pass": 5,
+                      "fail": 0,
+                      "warn": 0,
+                      "skip": 0,
+                      "entries": [
+                        {
+                          "subtest": {
+                            "name": "GET /",
+                            "status": "PASS",
+                            "pass": 4,
+                            "fail": 0,
+                            "warn": 0,
+                            "skip": 0,
+                            "entries": [
+                              {
+                                "status": "PASS",
+                                "text": "'GET /' MUST return 200"
+                              },
+                              {
+                                "status": "PASS",
+                                "text": "'GET /' MUST return a non-empty body"
+                              },
+                              {
+                                "status": "PASS",
+                                "text": "'GET /' MUST return a JSON body"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "subtest": {
+                      "name": "GET /model",
+                      "status": "PASS",
                       "pass": 4,
                       "fail": 0,
                       "warn": 0,
@@ -36,30 +72,18 @@
                       "entries": [
                         {
                           "status": "PASS",
-                          "text": "'GET /' MUST return 200"
+                          "text": "'GET /model' MUST return 200"
                         },
                         {
                           "status": "PASS",
-                          "text": "'GET /' MUST return a non-empty body"
+                          "text": "'GET /model' MUST return a non-empty body"
                         },
                         {
                           "status": "PASS",
-                          "text": "'GET /' MUST return a JSON body"
+                          "text": "'GET /model' MUST return a JSON body"
                         }
                       ]
                     }
-                  },
-                  {
-                    "status": "PASS",
-                    "text": "'GET /model' MUST return 200"
-                  },
-                  {
-                    "status": "PASS",
-                    "text": "'GET /model' MUST return a non-empty body"
-                  },
-                  {
-                    "status": "PASS",
-                    "text": "'GET /model' MUST return a JSON body"
                   },
                   {
                     "subtest": {
@@ -90,7 +114,7 @@
               "subtest": {
                 "name": "TestCapabilities",
                 "status": "PASS",
-                "pass": 15,
+                "pass": 17,
                 "fail": 0,
                 "warn": 0,
                 "skip": 2,
@@ -123,16 +147,28 @@
                     "text": "capabilities.available.entities MUST NOT be \"mutable\""
                   },
                   {
-                    "status": "PASS",
-                    "text": "'GET /capabilities' MUST return 200"
-                  },
-                  {
-                    "status": "PASS",
-                    "text": "'GET /capabilities' MUST return a non-empty body"
-                  },
-                  {
-                    "status": "PASS",
-                    "text": "'GET /capabilities' MUST return a JSON body"
+                    "subtest": {
+                      "name": "GET /capabilities",
+                      "status": "PASS",
+                      "pass": 4,
+                      "fail": 0,
+                      "warn": 0,
+                      "skip": 0,
+                      "entries": [
+                        {
+                          "status": "PASS",
+                          "text": "'GET /capabilities' MUST return 200"
+                        },
+                        {
+                          "status": "PASS",
+                          "text": "'GET /capabilities' MUST return a non-empty body"
+                        },
+                        {
+                          "status": "PASS",
+                          "text": "'GET /capabilities' MUST return a JSON body"
+                        }
+                      ]
+                    }
                   },
                   {
                     "subtest": {
@@ -146,16 +182,28 @@
                     }
                   },
                   {
-                    "status": "PASS",
-                    "text": "'GET /' MUST return 200"
-                  },
-                  {
-                    "status": "PASS",
-                    "text": "'GET /' MUST return a non-empty body"
-                  },
-                  {
-                    "status": "PASS",
-                    "text": "'GET /' MUST return a JSON body"
+                    "subtest": {
+                      "name": "GET /",
+                      "status": "PASS",
+                      "pass": 4,
+                      "fail": 0,
+                      "warn": 0,
+                      "skip": 0,
+                      "entries": [
+                        {
+                          "status": "PASS",
+                          "text": "'GET /' MUST return 200"
+                        },
+                        {
+                          "status": "PASS",
+                          "text": "'GET /' MUST return a non-empty body"
+                        },
+                        {
+                          "status": "PASS",
+                          "text": "'GET /' MUST return a JSON body"
+                        }
+                      ]
+                    }
                   },
                   {
                     "status": "PASS",

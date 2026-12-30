@@ -66,26 +66,6 @@
                     "text": "TestSniff (cached)"
                   },
                   {
-                    "status": "PASS",
-                    "text": "'GET /model' MUST return 200"
-                  },
-                  {
-                    "status": "LOG",
-                    "text": "HTTP status: 200 OK"
-                  },
-                  {
-                    "status": "LOG",
-                    "text": "HTTP body: {\n"
-                  },
-                  {
-                    "status": "PASS",
-                    "text": "'GET /model' MUST return a non-empty body"
-                  },
-                  {
-                    "status": "FAIL",
-                    "text": "'GET /model' MUST return a JSON body"
-                  },
-                  {
                     "subtest": {
                       "name": "GET /model",
                       "status": "FAIL",
@@ -95,12 +75,16 @@
                       "skip": 0,
                       "entries": [
                         {
-                          "status": "PASS",
-                          "text": "'GET /model' MUST return 200"
+                          "status": "LOG",
+                          "text": "HTTP status: 200 OK"
                         },
                         {
                           "status": "LOG",
-                          "text": "'GET /model' Body:\n{\n"
+                          "text": "HTTP body: {\n"
+                        },
+                        {
+                          "status": "PASS",
+                          "text": "'GET /model' MUST return 200"
                         },
                         {
                           "status": "PASS",

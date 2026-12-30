@@ -1771,7 +1771,7 @@ func newHttpClient() *http.Client {
 }
 
 func HttpDo(req *HttpRequest) (*HttpResponse, *XRError) {
-	client := &http.Client{}
+	client := newHttpClient()
 	if req.NoRedirect {
 		client.CheckRedirect = func(req *http.Request,
 			via []*http.Request) error {

@@ -35,8 +35,8 @@ xr [command]
 
 xr conform [URL...]
   # xRegistry Conformance Tester
-      --cacert string      CA cert file (PEM) to trust for HTTPS
       --allow-mutations    Authorize mutation tests
+      --cacert string      CA cert file (PEM) to trust for HTTPS
       --config string      Config file ($HOME/.xr)
       --cset stringArray   Override configFile property: --cset NAME[:VALUE]
   -d, --depth int          Console depth (0=all) (default 2)

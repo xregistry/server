@@ -3108,7 +3108,7 @@ func TestXRConformRunAllBeforeSmoke(t *testing.T) {
    ├─ PASS: TestModel (cached)
    ├─ PASS: TestCapabilities (cached)
    └─ PASS: TestRegistryRoot (cached)
-Pass: 61   Fail: 0   Warn: 0   Skip: 10
+Pass: 66   Fail: 0   Warn: 0   Skip: 10
 `, "", 0)
 }
 
@@ -3128,7 +3128,7 @@ func TestXRConformRunAllAfterSmoke(t *testing.T) {
    ├─ SKIP: TestFilter (skip:2)
    ├─ PASS: TestEntities (skip:5)
    └─ SKIP: TestMutations (skip:1)
-Pass: 57   Fail: 0   Warn: 0   Skip: 10
+Pass: 62   Fail: 0   Warn: 0   Skip: 10
 `, "", 0)
 }
 
@@ -3178,7 +3178,7 @@ Pass: 98   Fail: 0   Warn: 0   Skip: 3
    ├─ PASS: TestRegistryRoot (cached)
    ├─ PASS: TestGroups (cached)
    └─ PASS: TestResources (cached)
-Pass: 98   Fail: 0   Warn: 0   Skip: 4
+Pass: 105   Fail: 0   Warn: 0   Skip: 4
 `,
 		},
 		{
@@ -3233,13 +3233,9 @@ Pass: 85   Fail: 0   Warn: 0   Skip: 5
    │  │  ├─ PASS: capabilities.available MUST include "entities"
    │  │  ├─ PASS: capabilities.available MUST include "model"
    │  │  ├─ PASS: capabilities.available.entities MUST NOT be "mutable"
-   │  │  ├─ PASS: 'GET /capabilities' MUST return 200
-   │  │  ├─ PASS: 'GET /capabilities' MUST return a non-empty body
-   │  │  ├─ PASS: 'GET /capabilities' MUST return a JSON body
+   │  │  ├─ PASS: GET /capabilities
    │  │  ├─ PASS: Parsing capabilities MUST work
-   │  │  ├─ PASS: 'GET /' MUST return 200
-   │  │  ├─ PASS: 'GET /' MUST return a non-empty body
-   │  │  ├─ PASS: 'GET /' MUST return a JSON body
+   │  │  ├─ PASS: GET /
    │  │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
    │  │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
    │  │  │  └─ SKIP: ?inline not supported
@@ -3250,9 +3246,7 @@ Pass: 85   Fail: 0   Warn: 0   Skip: 5
    │  ├─ SKIP: TestGroups (skip:2)
    │  │  ├─ PASS: TestModel (cached)
    │  │  ├─ PASS: TestCapabilities (cached)
-   │  │  ├─ PASS: 'GET /widgets' MUST return 200
-   │  │  ├─ PASS: 'GET /widgets' MUST return a non-empty body
-   │  │  ├─ PASS: 'GET /widgets' MUST return a JSON body
+   │  │  ├─ PASS: GET /widgets
    │  │  └─ SKIP: No groups defined for group type "widgets"
    │  └─ SKIP: No observable Group Types defined - leaving
    ├─ PASS: TestEntities (skip:4)
@@ -3263,7 +3257,7 @@ Pass: 85   Fail: 0   Warn: 0   Skip: 5
    │     └─ SKIP: No Group Types defined - leaving
    └─ SKIP: TestMutations (skip:1)
       └─ Mutation tests require --allow-mutations - leaving
-Pass: 61   Fail: 0   Warn: 0   Skip: 11
+Pass: 67   Fail: 0   Warn: 0   Skip: 11
 `,
 		},
 	}
@@ -3582,23 +3576,21 @@ Pass: 86   Fail: 5   Warn: 0   Skip: 3
    │  └─ PASS: TestRegistryRoot (skip:2)
    │     ├─ PASS: TestModel (cached)
    │     ├─ SKIP: TestCapabilities (cached)
-   │     ├─ PASS: 'GET /' MUST return 200
-   │     ├─ PASS: 'GET /' MUST return a non-empty body
-   │     ├─ PASS: 'GET /' MUST return a JSON body
-   │     ├─ PASS: "specversion" ($SPECVERSION) MUST > "1.0"
+   │     ├─ PASS: GET /
+   │     ├─ PASS: "specversion" (1.0-rc4) MUST > "1.0"
    │     ├─ PASS: "registryid" (TestXRConformFilterResponses) MUST != ""
    │     ├─ PASS: "self" (http://localhost:8282/TestXRConformFilterResponses/)
    │     │        MUST != ""
    │     ├─ SKIP: "shortself" - Capabilities not available
    │     ├─ PASS: "xid" (/) MUST = "/"
    │     ├─ PASS: "epoch" (1) MUST >= 0
-   │     ├─ PASS: "name" MAY be present, but is missing
-   │     ├─ PASS: "description" MAY be present, but is missing
-   │     ├─ PASS: "documentation" MAY be present, but is missing
-   │     ├─ PASS: "icon" MUST != "" (if present), but is missing
-   │     ├─ PASS: "labels" MAY be present, but is missing
-   │     ├─ PASS: "createdat" (YYYY-MM-DDTHH:MM:01Z) MUST = "<timestamp>"
-   │     ├─ PASS: "modifiedat" (YYYY-MM-DDTHH:MM:01Z) MUST = "<timestamp>"
+   │     ├─ PASS: "name" MAY be present, and is absent
+   │     ├─ PASS: "description" MAY be present, and is absent
+   │     ├─ PASS: "documentation" MAY be present, and is absent
+   │     ├─ PASS: "icon" MUST != "" (if present), and is absent
+   │     ├─ PASS: "labels" MAY be present, and is absent
+   │     ├─ PASS: "createdat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
+   │     ├─ PASS: "modifiedat" (2026-01-01T00:00:00Z) MUST = "<timestamp>"
    │     ├─ PASS: "capabilities" MUST NOT be present, and isn't
    │     ├─ PASS: "model" MUST NOT be present, and isn't
    │     └─ PASS: "modelsource" MUST NOT be present, and isn't
@@ -3616,7 +3608,7 @@ Pass: 86   Fail: 5   Warn: 0   Skip: 3
    │     └─ SKIP: No Group Types defined - leaving
    └─ SKIP: TestMutations (skip:1)
       └─ Mutation tests require --allow-mutations - leaving
-Pass: 38   Fail: 0   Warn: 0   Skip: 14
+Pass: 41   Fail: 0   Warn: 0   Skip: 14
 `), "*", 0)
 	XEqual(t, "Filter requests",
 		strings.Count(cliResult.Stderr, "?filter="), 0)
@@ -3733,7 +3725,7 @@ Pass: 248   Fail: 0   Warn: 0   Skip: 6
    ├─ PASS: TestFilter (skip:2)
    ├─ PASS: TestEntities (skip:4)
    └─ SKIP: TestMutations (skip:1)
-Pass: 229   Fail: 0   Warn: 0   Skip: 7
+Pass: 251   Fail: 0   Warn: 0   Skip: 7
 `, "", 0)
 }
 
@@ -3755,7 +3747,7 @@ Pass: 1   Fail: 0   Warn: 0   Skip: 1
 	XCLI(t, "conform --allow-mutations --run smoke -d1 "+
 		"http://localhost:8282/conform", "",
 		`PASS: http://localhost:8282/conform (skip:2)
-Pass: 50   Fail: 0   Warn: 0   Skip: 2
+Pass: 55   Fail: 0   Warn: 0   Skip: 2
 `, "", 0).
 		ExpectCount(clog, "Request: PUT ", 0).
 		ExpectCount(clog, "Request: DELETE ", 0)
@@ -3763,7 +3755,7 @@ Pass: 50   Fail: 0   Warn: 0   Skip: 2
 	XCLI(t, "conform --allow-mutations -d1 "+
 		"http://localhost:8282/conform", "",
 		`PASS: http://localhost:8282/conform (skip:9)
-Pass: 53   Fail: 0   Warn: 0   Skip: 9
+Pass: 58   Fail: 0   Warn: 0   Skip: 9
 `, "", 0).
 		ExpectCount(clog, "Request: PUT ", 0).
 		ExpectCount(clog, "Request: DELETE ", 0)
@@ -3824,7 +3816,7 @@ Pass: 53   Fail: 0   Warn: 0   Skip: 9
    ├─ PASS: Create run-owned Group
    ├─ PASS: Read run-owned Group
    └─ PASS: Clean up run-owned Group
-Pass: 66   Fail: 0   Warn: 0   Skip: 2
+Pass: 70   Fail: 0   Warn: 0   Skip: 2
 `, "", 0)
 
 		expectedCollection := `{
@@ -3859,7 +3851,7 @@ Pass: 66   Fail: 0   Warn: 0   Skip: 2
 		XCLI(t,
 			"conform --run all --allow-mutations -d1 "+target,
 			"", `PASS: http://localhost:8181 (skip:5)
-Pass: 126   Fail: 0   Warn: 0   Skip: 5
+Pass: 134   Fail: 0   Warn: 0   Skip: 5
 `, "", 0).
 			ExpectCount(clog, "Request: PUT ", 1).
 			ExpectCount(clog, "Request: DELETE ", 1)
@@ -3911,7 +3903,7 @@ Pass: 126   Fail: 0   Warn: 0   Skip: 5
    ├─ PASS: Create run-owned Group
    ├─ PASS: Read run-owned Group
    └─ PASS: Clean up run-owned Group
-Pass: 66   Fail: 0   Warn: 0   Skip: 2
+Pass: 70   Fail: 0   Warn: 0   Skip: 2
 `, "", 0)
 
 		XHTTP(t, reg, "GET", "/dirs", "", 200, "{}\n")
@@ -4088,19 +4080,15 @@ Pass: 66   Fail: 0   Warn: 0   Skip: 2
    │  ├─ PASS: capabilities.available MUST include "entities"
    │  ├─ PASS: capabilities.available MUST include "model"
    │  ├─ PASS: capabilities.available.entities MUST NOT be "mutable"
-   │  ├─ PASS: 'GET /capabilities' MUST return 200
-   │  ├─ PASS: 'GET /capabilities' MUST return a non-empty body
-   │  ├─ PASS: 'GET /capabilities' MUST return a JSON body
+   │  ├─ PASS: GET /capabilities
    │  ├─ PASS: Parsing capabilities MUST work
-   │  ├─ PASS: 'GET /' MUST return 200
-   │  ├─ PASS: 'GET /' MUST return a non-empty body
-   │  ├─ PASS: 'GET /' MUST return a JSON body
+   │  ├─ PASS: GET /
    │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
    │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
    │  │  └─ SKIP: ?inline not supported
    │  └─ PASS: Parsing Capabilities MUST work
    └─ SKIP: ` + test.reason + `
-Pass: 26   Fail: 0   Warn: 0   Skip: 4
+Pass: 30   Fail: 0   Warn: 0   Skip: 4
 `
 			if test.detail != "" {
 				expected = `PASS: http://localhost:8181 (skip:3)
@@ -4112,13 +4100,9 @@ Pass: 26   Fail: 0   Warn: 0   Skip: 4
    │  ├─ PASS: capabilities.available MUST include "entities"
    │  ├─ PASS: capabilities.available MUST include "model"
    │  ├─ PASS: capabilities.available.entities MUST NOT be "mutable"
-   │  ├─ PASS: 'GET /capabilities' MUST return 200
-   │  ├─ PASS: 'GET /capabilities' MUST return a non-empty body
-   │  ├─ PASS: 'GET /capabilities' MUST return a JSON body
+   │  ├─ PASS: GET /capabilities
    │  ├─ PASS: Parsing capabilities MUST work
-   │  ├─ PASS: 'GET /' MUST return 200
-   │  ├─ PASS: 'GET /' MUST return a non-empty body
-   │  ├─ PASS: 'GET /' MUST return a JSON body
+   │  ├─ PASS: GET /
    │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
    │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
    │  │  └─ SKIP: ?inline not supported
@@ -4127,7 +4111,7 @@ Pass: 26   Fail: 0   Warn: 0   Skip: 4
    │  have server defaults.
    ├─ ` + test.detail + `
    └─ ` + test.reason + `
-Pass: 26   Fail: 0   Warn: 0   Skip: 3
+Pass: 30   Fail: 0   Warn: 0   Skip: 3
 `
 			}
 			XCLI(t, "conform --run mutations --allow-mutations --skips -d3 "+
@@ -4246,7 +4230,7 @@ func TestXRConformMutationCleanupOutput(t *testing.T) {
       ├─ HTTP body: cleanup unavailable
 ` + "      │  \n" + `      ├─ FAIL: Cleanup GET MUST return 200 or 404
       └─ Run-owned Group may remain: /dirs/xr-conform-RUN
-Pass: 53   Fail: 4   Warn: 0   Skip: 2
+Pass: 57   Fail: 4   Warn: 0   Skip: 2
 `
 				if output == "json" {
 					expected = expectedOutput(t,
@@ -4329,14 +4313,14 @@ func TestXRConformOutput(t *testing.T) {
 	XCLI(t, "conform --run smoke http://localhost:8282/conform", "",
 		`PASS: http://localhost:8282/conform (skip:2)
 └─ PASS: TestSmoke (skip:2)
-Pass: 50   Fail: 0   Warn: 0   Skip: 2
+Pass: 55   Fail: 0   Warn: 0   Skip: 2
 `, "", 0)
 
 	XCLI(t, "conform --output text --run smoke "+
 		"http://localhost:8282/conform", "",
 		`PASS: http://localhost:8282/conform (skip:2)
 └─ PASS: TestSmoke (skip:2)
-Pass: 50   Fail: 0   Warn: 0   Skip: 2
+Pass: 55   Fail: 0   Warn: 0   Skip: 2
 `, "", 0)
 
 	const target = "http://localhost:8282/conform-multigroup"
@@ -4453,20 +4437,7 @@ func TestXRConformMalformedCapabilitiesRenderCompleteResult(t *testing.T) {
    │  ├─ PASS: 'GET /' MUST return a non-empty body
    │  └─ PASS: 'GET /' MUST return a JSON body
    ├─ ==== PASSing tests ====
-   ├─ PASS: 'GET /' MUST return 200
-   ├─ HTTP status: 200 OK
-   ├─ HTTP body: {
-   │    "specversion": "`+SPECVERSION+`",
-   │    "registryid": "conform-error",
-   │    "self": "http://localhost:8282/conform-error/",
-   │    "xid": "/",
-   │    "epoch": 1,
-   │    "createdat": "2026-01-01T00:00:00Z",
-   │    "modifiedat": "2026-01-01T00:00:00Z"
-   │  }
-`+"   │  \n"+`   ├─ PASS: 'GET /' MUST return a non-empty body
-   ├─ PASS: 'GET /' MUST return a JSON body
-   ├─ PASS: "specversion" (`+SPECVERSION+`) MUST = "`+SPECVERSION+`"
+   ├─ PASS: "specversion" (1.0-rc4) MUST = "1.0-rc4"
    ├─ PASS: "registryid" (conform-error) MUST != ""
    ├─ PASS: "self" (http://localhost:8282/conform-error/) MUST != ""
    ├─ PASS: "xid" (/) MUST = "/"
@@ -5087,6 +5058,10 @@ Pass: 367   Fail: 0   Warn: 0   Skip: 0
    ├─ FAIL: TestSniff
    │  ├─ Server URL: http://localhost:8888
    │  └─ FAIL: GET /
+   │     ├─ HTTP error: There was an error talking to the server
+   │     │  \(http://localhost:8888/\): Get "http://localhost:8888/": dial tcp
+   │     │  .*:8888: connect: connection refused.
+   │     ├─ HTTP body: <empty>
    │     ├─ Unexpected error: There was an error talking to the server
    │     │  \(http://localhost:8888/\): Get "http://localhost:8888/": dial tcp
    │     │  .*:8888: connect: connection refused.
