@@ -195,11 +195,14 @@ func (jw *JsonWriter) WriteCollectionHeader(extra string) (string, *XRError) {
 			myAbstract, mask, maskOK)
 	}
 
-	jw.Printf("%s\n%s\"%surl\": %q,\n", extra, jw.Indent, myPlural,
-		baseURL+filterString)
-	jw.Printf("%s\"%scount\": %d", jw.Indent, myPlural, count)
+	if !jw.info.HasFlag("bare") {
+		jw.Printf("%s\n%s\"%surl\": %q,\n", extra, jw.Indent, myPlural,
+			baseURL+filterString)
+		jw.Printf("%s\"%scount\": %d", jw.Indent, myPlural, count)
+		extra = ","
+	}
 
-	return ",", nil
+	return extra, nil
 }
 
 // WriteCollection writes out the "{ ...entities... }" body of a
@@ -340,6 +343,11 @@ func (jw *JsonWriter) WriteEntity() *XRError {
 				return SerializeResourceContents(jw, jw.Entity, &extra,
 					&addSpace)
 			}
+		}
+
+		// Skip spec r/o props when ?bare is used
+		if jw.info.HasFlag("bare") && attr.ShouldBareHide() {
+			return nil
 		}
 
 		if addSpace {
@@ -705,11 +713,14 @@ func (jw *JsonWriter) WriteEmptyCollection(hasXref bool, extra string, eType int
 	} else {
 		extra += "\n"
 	}
-	jw.Printf("%s%s\"%surl\": \"%s%s%s%s\",\n", extra, jw.Indent,
-		collName, baseURL, path, collName, filterString)
 
-	jw.Printf("%s\"%scount\": 0", jw.Indent, collName)
-	extra = ","
+	if !jw.info.HasFlag("bare") {
+		jw.Printf("%s%s\"%surl\": \"%s%s%s%s\",\n", extra, jw.Indent,
+			collName, baseURL, path, collName, filterString)
+
+		jw.Printf("%s\"%scount\": 0", jw.Indent, collName)
+		extra = ","
+	}
 
 	return extra
 }

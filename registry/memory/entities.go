@@ -517,9 +517,23 @@ func (be *MemoryBackend) SaveEntity(e *registry.Entity) *XRError {
 					if IsNil(v) {
 						continue
 					}
+
 					if xErr := traverse(pp.P(k), v); xErr != nil {
 						return xErr
 					}
+
+					/*
+						prop, err := PropPathFromUI(k)
+						if err != nil {
+							return NewXRError("invalid_attribute", e.XID,
+								"name="+k,
+								"error_detail="+err.Error())
+						}
+
+						if xErr := traverse(pp.Append(prop), v); xErr != nil {
+							return xErr
+						}
+					*/
 				}
 				count++
 			}
