@@ -187,7 +187,14 @@ xrserver-all: .xrserver-all
 	GOOS=darwin GOARCH=arm64 go build $(STATIC) -o xrserver.mac.arm64 cmds/xrserver/*.go
 	@touch .xrserver-all
 
-xr: cmds/xr/* common/* registry/*
+# td_tree_gen.go is checked in; it holds the Run()/DependsOn() relationships
+# between the conform tests (for "xr conform --tree").
+cmds/xr/td_tree_gen.go: cmds/gentesttree/* $(filter-out cmds/xr/td_tree_gen.go,$(wildcard cmds/xr/*.go))
+	@echo
+	@echo "# Rebuilding cmds/xr/td_tree_gen.go"
+	@go run ./cmds/gentesttree
+
+xr: cmds/xr/td_tree_gen.go cmds/xr/* common/* registry/*
 	@echo
 	@echo "# Building xr (cli)"
 	@misc/errOutput -"go build -o $@ cmds/xr/*.go" \
@@ -401,6 +408,7 @@ clean:
 	@echo
 	@echo "# Cleaning"
 	@rm -f registry/http/ui/specattrs.js registry/http/ui/ui.tar
+	@rm -f cmds/xr/td_tree_gen.go
 	@rm -f cpu.prof mem.prof
 	@rm -f xrserver xrserver.linux* xrserver.mac* xrserver.windows*
 	@rm -f xr xr.linux* xr.mac* xr.windows.*

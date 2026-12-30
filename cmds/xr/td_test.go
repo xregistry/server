@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -677,8 +678,7 @@ func Twiddle(in string) string {
 }
 
 func TestTreeEdges(t *testing.T) {
-	tree, err := buildTestTree()
-	XNoErr(t, err)
+	tree := testEdges
 
 	XEqual(t, "All", tree["All"][:3], []TestEdge{
 		{"Sniff", false}, {"Model", false}, {"Capabilities", false},
