@@ -35,6 +35,7 @@ xr [command]
 
 xr conform [URL...]
   # xRegistry Conformance Tester
+      --allow-mutations    Authorize mutation tests
       --cacert string      CA cert file (PEM) to trust for HTTPS
       --config string      Config file ($HOME/.xr)
       --cset stringArray   Override configFile property: --cset NAME[:VALUE]
@@ -46,7 +47,7 @@ xr conform [URL...]
   -l, --logs               Show logs even on success
       --nowrap             Don't wrap output
   -o, --output string      Output format (text*, json)
-  -r, --run stringArray    Run test (all, smoke, entities)
+  -r, --run stringArray    Run test (all, smoke, entities, mutations)
   -s, --server string      xRegistry server URL
       --skips              Show SKIPs in console
       --stats              Show full stats on all groups
