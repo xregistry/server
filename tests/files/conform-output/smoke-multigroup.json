@@ -9,7 +9,7 @@
     "entries": [
       {
         "subtest": {
-          "name": "TestSmoke",
+          "name": "Smoke",
           "status": "PASS",
           "pass": 60,
           "fail": 0,
@@ -18,7 +18,7 @@
           "entries": [
             {
               "subtest": {
-                "name": "TestSniff",
+                "name": "Sniff",
                 "status": "PASS",
                 "pass": 5,
                 "fail": 0,
@@ -54,7 +54,7 @@
             },
             {
               "subtest": {
-                "name": "TestModel",
+                "name": "Model",
                 "status": "PASS",
                 "pass": 8,
                 "fail": 0,
@@ -63,7 +63,7 @@
                 "entries": [
                   {
                     "status": "PASS",
-                    "text": "TestSniff (cached)"
+                    "text": "Sniff (cached)"
                   },
                   {
                     "subtest": {
@@ -116,7 +116,7 @@
             },
             {
               "subtest": {
-                "name": "TestCapabilities",
+                "name": "Capabilities",
                 "status": "PASS",
                 "pass": 17,
                 "fail": 0,
@@ -245,7 +245,7 @@
             },
             {
               "subtest": {
-                "name": "TestRegistryRoot",
+                "name": "RegistryRoot",
                 "status": "PASS",
                 "pass": 29,
                 "fail": 0,
@@ -254,11 +254,11 @@
                 "entries": [
                   {
                     "status": "PASS",
-                    "text": "TestModel (cached)"
+                    "text": "Model (cached)"
                   },
                   {
                     "status": "PASS",
-                    "text": "TestCapabilities (cached)"
+                    "text": "Capabilities (cached)"
                   },
                   {
                     "subtest": {
@@ -390,7 +390,7 @@
     "entries": [
       {
         "subtest": {
-          "name": "TestSmoke",
+          "name": "Smoke",
           "status": "PASS",
           "pass": 60,
           "fail": 0,
@@ -399,7 +399,7 @@
           "entries": [
             {
               "subtest": {
-                "name": "TestSniff",
+                "name": "Sniff",
                 "status": "PASS",
                 "pass": 5,
                 "fail": 0,
@@ -435,7 +435,7 @@
             },
             {
               "subtest": {
-                "name": "TestModel",
+                "name": "Model",
                 "status": "PASS",
                 "pass": 8,
                 "fail": 0,
@@ -444,7 +444,7 @@
                 "entries": [
                   {
                     "status": "PASS",
-                    "text": "TestSniff (cached)"
+                    "text": "Sniff (cached)"
                   },
                   {
                     "subtest": {
@@ -497,7 +497,7 @@
             },
             {
               "subtest": {
-                "name": "TestCapabilities",
+                "name": "Capabilities",
                 "status": "PASS",
                 "pass": 17,
                 "fail": 0,
@@ -626,7 +626,7 @@
             },
             {
               "subtest": {
-                "name": "TestRegistryRoot",
+                "name": "RegistryRoot",
                 "status": "PASS",
                 "pass": 29,
                 "fail": 0,
@@ -635,11 +635,11 @@
                 "entries": [
                   {
                     "status": "PASS",
-                    "text": "TestModel (cached)"
+                    "text": "Model (cached)"
                   },
                   {
                     "status": "PASS",
-                    "text": "TestCapabilities (cached)"
+                    "text": "Capabilities (cached)"
                   },
                   {
                     "subtest": {

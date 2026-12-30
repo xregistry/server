@@ -13,6 +13,30 @@ import (
 	"github.com/xregistry/server/registry"
 )
 
+var ctests CTests
+
+func TestDiscoverTests(t *testing.T) {
+	name, fn, ok := FindTest("smoke")
+	XEqual(t, "Found", ok, true)
+	XEqual(t, "Canonical name", name, "Smoke")
+	XEqual(t, "Fn name matches DependsOn cache key",
+		TestFn(ctests.Smoke).Name(), "Smoke")
+	XCheck(t, fn != nil, "Fn must be set")
+
+	_, _, ok = FindTest("NoSuchTest")
+	XEqual(t, "Unknown found", ok, false)
+
+	public := ListTests(false)
+	XCheck(t, strings.Join(public, ",") != "", "Should list tests")
+	for _, n := range public {
+		XCheck(t, !strings.HasPrefix(n, "TD"), "Internal test listed: %s", n)
+	}
+	XCheck(t, strings.Contains(","+strings.Join(public, ",")+",", ",Mutations,"),
+		"Mutations should be listed")
+	XCheck(t, strings.Contains(","+strings.Join(ListTests(true), ",")+",",
+		",TDMixture,"), "Internal tests listed when requested")
+}
+
 func TestPrettyPrint(t *testing.T) {
 	tests := []struct {
 		indent   string
@@ -292,7 +316,7 @@ func TestCapabilitiesMissingResponseStatus(t *testing.T) {
 			root.NoErrorStop(xErr)
 
 			root.SetRegistry(reg)
-			td := root.Run(TestCapabilities)
+			td := root.Run(ctests.Capabilities)
 			XEqual(t, "Capabilities status", td.Status, test.status)
 			XEqual(t, "Requests", requests.Load(), int32(1))
 			XEqual(t, "Diagnostic",
@@ -329,7 +353,7 @@ func TestModelLeavesOperationalModelDiscoveryToRegistry(t *testing.T) {
 	reg, xErr := registry.DefineRegistry(server.URL, XRConfig)
 	root.NoErrorStop(xErr)
 	root.SetRegistry(reg)
-	result := root.Run(TestModel)
+	result := root.Run(ctests.Model)
 	XEqual(t, "Status", result.Status, PASS)
 	XCheck(t, reg.Model == nil,
 		"Raw model conformance testing MUST NOT seed Registry.Model")
@@ -363,18 +387,18 @@ func TestRunConformIsolatesOutputAndConfigState(t *testing.T) {
 		IgnoreWarn:   true,
 		NextStatus:   FAIL,
 		ConsoleDepth: 2,
-		RunFuncs:     []TestFn{TestTDAllPass},
+		RunTests:     []string{"TDAllPass"},
 		TestRuns: map[string]*TD{
-			TestFn(TestTDInit).Name(): staleRun,
+			TestFn(ctests.TDInit).Name(): staleRun,
 		},
 	}
 	targets := []string{"http://one.example", "http://one.example"}
 	expected := `PASS: http://one.example
-└─ PASS: TestTDAllPass
+└─ PASS: TDAllPass
 Pass: 18   Fail: 0   Warn: 0   Skip: 0
 
 PASS: http://one.example
-└─ PASS: TestTDAllPass
+└─ PASS: TDAllPass
 Pass: 18   Fail: 0   Warn: 0   Skip: 0
 `
 
@@ -394,7 +418,7 @@ Pass: 18   Fail: 0   Warn: 0   Skip: 0
 		config.NextStatus != FAIL ||
 		config.ConsoleDepth != 2 ||
 		len(config.TestRuns) != 1 ||
-		config.TestRuns[TestFn(TestTDInit).Name()] != staleRun {
+		config.TestRuns[TestFn(ctests.TDInit).Name()] != staleRun {
 
 		t.Fatalf("Base TDConfig was mutated: %#v", config)
 	}

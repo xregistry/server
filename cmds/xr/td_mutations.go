@@ -13,15 +13,15 @@ import (
 
 const conformMutationEpochSentinel = "xr-conform-create-only"
 
-func TestMutations(td *TD) {
+func (ctests *CTests) Mutations(td *TD) {
 	if !td.Config.AllowMutations {
 		td.Msg("Mutation tests require --allow-mutations - leaving")
 		td.Skip()
 		return
 	}
 
-	td.DependsOn(TestModel)
-	td.DependsOn(TestCapabilities)
+	td.DependsOn(ctests.Model)
+	td.DependsOn(ctests.Capabilities)
 
 	reg := td.GetRegistry()
 	registryReg := (*registry.Registry)(reg)

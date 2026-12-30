@@ -9,7 +9,7 @@
     "entries": [
       {
         "subtest": {
-          "name": "TestMutations",
+          "name": "Mutations",
           "status": "FAIL",
           "pass": 59,
           "fail": 3,
@@ -18,7 +18,7 @@
           "entries": [
             {
               "subtest": {
-                "name": "TestModel",
+                "name": "Model",
                 "status": "PASS",
                 "pass": 12,
                 "fail": 0,
@@ -27,7 +27,7 @@
                 "entries": [
                   {
                     "subtest": {
-                      "name": "TestSniff",
+                      "name": "Sniff",
                       "status": "PASS",
                       "pass": 5,
                       "fail": 0,
@@ -112,7 +112,7 @@
             },
             {
               "subtest": {
-                "name": "TestCapabilities",
+                "name": "Capabilities",
                 "status": "PASS",
                 "pass": 17,
                 "fail": 0,

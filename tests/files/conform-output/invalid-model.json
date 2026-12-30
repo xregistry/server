@@ -9,7 +9,7 @@
     "entries": [
       {
         "subtest": {
-          "name": "TestSmoke",
+          "name": "Smoke",
           "status": "FAIL",
           "pass": 8,
           "fail": 4,
@@ -18,7 +18,7 @@
           "entries": [
             {
               "subtest": {
-                "name": "TestSniff",
+                "name": "Sniff",
                 "status": "PASS",
                 "pass": 5,
                 "fail": 0,
@@ -54,7 +54,7 @@
             },
             {
               "subtest": {
-                "name": "TestModel",
+                "name": "Model",
                 "status": "FAIL",
                 "pass": 3,
                 "fail": 3,
@@ -63,7 +63,7 @@
                 "entries": [
                   {
                     "status": "PASS",
-                    "text": "TestSniff (cached)"
+                    "text": "Sniff (cached)"
                   },
                   {
                     "subtest": {
@@ -102,7 +102,7 @@
             },
             {
               "status": "MSG",
-              "text": "Dependency \"TestModel\" failed, leaving"
+              "text": "Dependency \"Model\" failed, leaving"
             }
           ]
         }

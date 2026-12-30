@@ -7,86 +7,86 @@ import (
 
 // These are used in the tests (xr_test.go)
 
-func TestTDAllPass(td *TD) {
-	td.DependsOn(TestTDInit)
-	td.Run(TestTDSimple1)
+func (ctests *CTests) TDAllPass(td *TD) {
+	td.DependsOn(ctests.TDInit)
+	td.Run(ctests.TDSimple1)
 	td.Pass("Local passing test")
-	td.Run(TestTDLevel2)
-	td.Run(TestTDLevel3) // dup, should be called in level2
-	td.Run(TestTDInit)
-	td.Run(TestTDLevel2a)
+	td.Run(ctests.TDLevel2)
+	td.Run(ctests.TDLevel3) // dup, should be called in level2
+	td.Run(ctests.TDInit)
+	td.Run(ctests.TDLevel2a)
 }
 
-func TestTDDepFail(td *TD) {
-	td.DependsOn(TestTDInitFail)
-	td.Run(TestTDSimple1)
+func (ctests *CTests) TDDepFail(td *TD) {
+	td.DependsOn(ctests.TDInitFail)
+	td.Run(ctests.TDSimple1)
 }
 
-func TestTDMixture(td *TD) {
-	td.DependsOn(TestTDInit)
-	td.Run(TestTDSimple1)
+func (ctests *CTests) TDMixture(td *TD) {
+	td.DependsOn(ctests.TDInit)
+	td.Run(ctests.TDSimple1)
 	td.Fail("Local fail test")
-	td.Run(TestTDSimpleFail)
-	td.Run(TestTDSimpleSkip)
-	td.Run(TestTDSimpleWarn)
-	td.Run(TestTDLevel2Fail)
+	td.Run(ctests.TDSimpleFail)
+	td.Run(ctests.TDSimpleSkip)
+	td.Run(ctests.TDSimpleWarn)
+	td.Run(ctests.TDLevel2Fail)
 	td.Skip("Top-level-skip")
-	td.Run(TestTDDepDepFail)
-	td.Run(TestTDLevel2DepF)
-	td.Run(TestTDLevel23Skip)
-	td.Run(TestTDDepCacheFail)
-	td.Run(TestTDLevel23Fail)
+	td.Run(ctests.TDDepDepFail)
+	td.Run(ctests.TDLevel2DepF)
+	td.Run(ctests.TDLevel23Skip)
+	td.Run(ctests.TDDepCacheFail)
+	td.Run(ctests.TDLevel23Fail)
 }
 
-func TestTDInit(td *TD)       { td.Pass("Init") }
-func TestTDInitFail(td *TD)   { td.Fail("Init") }
-func TestTDSimple1(td *TD)    { td.Pass("Simple1") }
-func TestTDSimpleFail(td *TD) { td.Fail("SimpleFail") }
-func TestTDSimpleSkip(td *TD) { td.Skip("SimpleSkip") }
-func TestTDSimpleWarn(td *TD) { td.Warn("SimpleWarn") }
+func (ctests *CTests) TDInit(td *TD)       { td.Pass("Init") }
+func (ctests *CTests) TDInitFail(td *TD)   { td.Fail("Init") }
+func (ctests *CTests) TDSimple1(td *TD)    { td.Pass("Simple1") }
+func (ctests *CTests) TDSimpleFail(td *TD) { td.Fail("SimpleFail") }
+func (ctests *CTests) TDSimpleSkip(td *TD) { td.Skip("SimpleSkip") }
+func (ctests *CTests) TDSimpleWarn(td *TD) { td.Warn("SimpleWarn") }
 
-func TestTDLevel2(td *TD) { td.Run(TestTDLevel3) }
-func TestTDLevel3(td *TD) {
-	td.DependsOn(TestTDInit)
+func (ctests *CTests) TDLevel2(td *TD) { td.Run(ctests.TDLevel3) }
+func (ctests *CTests) TDLevel3(td *TD) {
+	td.DependsOn(ctests.TDInit)
 	td.Pass("Level3")
 }
 
-func TestTDLevel2DepF(td *TD) { td.Run(TestTDLevel3DepF) }
-func TestTDLevel3DepF(td *TD) {
-	td.DependsOn(TestTDInitFail)
+func (ctests *CTests) TDLevel2DepF(td *TD) { td.Run(ctests.TDLevel3DepF) }
+func (ctests *CTests) TDLevel3DepF(td *TD) {
+	td.DependsOn(ctests.TDInitFail)
 	td.Pass("Level3")
 }
 
-func TestTDLevel3Fail(td *TD) { td.Fail("Level3Fail") }
+func (ctests *CTests) TDLevel3Fail(td *TD) { td.Fail("Level3Fail") }
 
-func TestTDLevel23Skip(td *TD) {
-	td.DependsOn(TestTDSimpleSkip)
-	td.DependsOn(TestTDLevel3Skip)
+func (ctests *CTests) TDLevel23Skip(td *TD) {
+	td.DependsOn(ctests.TDSimpleSkip)
+	td.DependsOn(ctests.TDLevel3Skip)
 	td.Pass("Level23Skip-2PASS")
 }
 
-func TestTDLevel3Skip(td *TD) { td.Skip("Level3skip") }
+func (ctests *CTests) TDLevel3Skip(td *TD) { td.Skip("Level3skip") }
 
-func TestTDLevel2Fail(td *TD) {
-	td.Run(TestTDLevel3)
+func (ctests *CTests) TDLevel2Fail(td *TD) {
+	td.Run(ctests.TDLevel3)
 	td.Pass("Level2Fail")
 }
 
-func TestTDLevel23Fail(td *TD) {
-	td.Run(TestTDLevel3Fail)
+func (ctests *CTests) TDLevel23Fail(td *TD) {
+	td.Run(ctests.TDLevel3Fail)
 	td.Pass("Level2Pass")
 }
 
-func TestTDLevel2a(td *TD) { td.Pass("Level2a") }
+func (ctests *CTests) TDLevel2a(td *TD) { td.Pass("Level2a") }
 
-func TestTDDepDepFail(td *TD) { td.DependsOn(TestTDLevel3DepF) }
+func (ctests *CTests) TDDepDepFail(td *TD) { td.DependsOn(ctests.TDLevel3DepF) }
 
-func TestTDDepCacheFail(td *TD) {
-	td.DependsOn(TestTDSimpleFail)
+func (ctests *CTests) TDDepCacheFail(td *TD) {
+	td.DependsOn(ctests.TDSimpleFail)
 	td.Pass("Should never see this")
 }
 
-func TestTDUtils(td *TD) {
+func (ctests *CTests) TDUtils(td *TD) {
 	reg := td.GetRegistry()
 
 	res := td.HTTPGetJSON("/")
@@ -757,34 +757,34 @@ func TestTDUtils(td *TD) {
 	nnTD.ObjMayNotExist(res.JSON, "name", true)   // bool
 }
 
-func TestTD(td *TD) {
-	td.Run(TestFunc1)
-	td.DependsOn(TestFunc1a)
-	td.DependsOn(TestFunc2)
-	td.DependsOn(TestFunc2a)
-	td.DependsOn(TestFunc3)
-	td.DependsOn(TestFunc4)
-	td.Run(TestFunc5)
-	td.DependsOn(TestFunc6)
-	td.DependsOn(TestFunc6a)
-	td.Run(TestFunc7)
+func (ctests *CTests) TD(td *TD) {
+	td.Run(ctests.TDFunc1)
+	td.DependsOn(ctests.TDFunc1a)
+	td.DependsOn(ctests.TDFunc2)
+	td.DependsOn(ctests.TDFunc2a)
+	td.DependsOn(ctests.TDFunc3)
+	td.DependsOn(ctests.TDFunc4)
+	td.Run(ctests.TDFunc5)
+	td.DependsOn(ctests.TDFunc6)
+	td.DependsOn(ctests.TDFunc6a)
+	td.Run(ctests.TDFunc7)
 }
 
-func TestSniffTD(td *TD) {
+func (ctests *CTests) TDSniff(td *TD) {
 	td.Pass("TD Sniffer worked")
 }
 
-func TestFunc0(td *TD) {
-	td.DependsOn(TestSniff)
+func (ctests *CTests) TDFunc0(td *TD) {
+	td.DependsOn(ctests.Sniff)
 	td.Log("testreg0 log msg")
 }
 
-func TestFunc1(td *TD) {
+func (ctests *CTests) TDFunc1(td *TD) {
 	td.Log("tr1 info line")
 	td.Warn("just a warning - 1")
 }
 
-func TestFunc1a(td *TD) {
+func (ctests *CTests) TDFunc1a(td *TD) {
 	/*
 	   td.Log("1omething happened1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890")
 	   td.Log("2omething happened1234567890123 456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890")
@@ -796,42 +796,42 @@ func TestFunc1a(td *TD) {
 	td.Log("checking valid names")
 }
 
-func TestFunc2(td *TD) {
+func (ctests *CTests) TDFunc2(td *TD) {
 	td.Pass()
 }
 
-func TestFunc2a(td *TD) {
+func (ctests *CTests) TDFunc2a(td *TD) {
 	td.Log("something happened")
 	td.Warn("A warning")
 	td.Pass()
 }
 
-func TestFunc3(td *TD) {
+func (ctests *CTests) TDFunc3(td *TD) {
 	td.Pass("subtest1")
 }
 
-func TestFunc4(td *TD) {
+func (ctests *CTests) TDFunc4(td *TD) {
 	td.Pass("subtest2")
 	td.Skip("Not implemented")
 	td.Pass()
 }
 
-func TestFunc5(td *TD) {
+func (ctests *CTests) TDFunc5(td *TD) {
 	td.Log("tr5 info line")
 	td.Pass("subtest3")
 	td.Fail("Not good")
 }
 
-func TestFunc6(td *TD) {
+func (ctests *CTests) TDFunc6(td *TD) {
 	td.Fail("subtest4 asd a sda sd asd asd ads a ds asd asd a ds asd asd asd a sda d asd as da ds asd ")
 }
 
-func TestFunc6a(td *TD) {
+func (ctests *CTests) TDFunc6a(td *TD) {
 	td.Fail("subtest4 asd a sda sd asd asd ads a ds asd asd a ds asd asd asd a sda d asd as da ds asd ")
 	td.Fail("xxx")
 }
 
-func TestFunc7(td *TD) {
+func (ctests *CTests) TDFunc7(td *TD) {
 	td.Log("something happened")
 	td.Log("a b c d e f g h i j k l m n o p q r s t u v w x y z 1 2 3 4 5 6 7 8 9 0 q w e r t y u u i o p a s d f g h j k l x c v b n m q w e r t y u i o p a s d f g h j j k l")
 	td.Fail("subtest5")
@@ -839,11 +839,11 @@ func TestFunc7(td *TD) {
 	td.Pass()
 }
 
-func TestAll2(td *TD) {
-	td.Run(TestGroupsABC)
+func (ctests *CTests) TDAll2(td *TD) {
+	td.Run(ctests.TDGroupsABC)
 }
 
-func TestGroupsABC(td *TD) {
+func (ctests *CTests) TDGroupsABC(td *TD) {
 	td.Should(false, "A should fail test")
 	td.Should(true, "A should pass test")
 	td.ShouldEqual(1, 2, "A shouldEqual fail test")

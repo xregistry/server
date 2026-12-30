@@ -9,7 +9,7 @@
     "entries": [
       {
         "subtest": {
-          "name": "TestAll",
+          "name": "All",
           "status": "PASS",
           "pass": 66,
           "fail": 0,
@@ -18,7 +18,7 @@
           "entries": [
             {
               "subtest": {
-                "name": "TestSmoke",
+                "name": "Smoke",
                 "status": "PASS",
                 "pass": 56,
                 "fail": 0,
@@ -27,7 +27,7 @@
                 "entries": [
                   {
                     "subtest": {
-                      "name": "TestSniff",
+                      "name": "Sniff",
                       "status": "PASS",
                       "pass": 5,
                       "fail": 0,
@@ -63,7 +63,7 @@
                   },
                   {
                     "subtest": {
-                      "name": "TestModel",
+                      "name": "Model",
                       "status": "PASS",
                       "pass": 8,
                       "fail": 0,
@@ -72,7 +72,7 @@
                       "entries": [
                         {
                           "status": "PASS",
-                          "text": "TestSniff (cached)"
+                          "text": "Sniff (cached)"
                         },
                         {
                           "subtest": {
@@ -125,7 +125,7 @@
                   },
                   {
                     "subtest": {
-                      "name": "TestCapabilities",
+                      "name": "Capabilities",
                       "status": "PASS",
                       "pass": 17,
                       "fail": 0,
@@ -254,7 +254,7 @@
                   },
                   {
                     "subtest": {
-                      "name": "TestRegistryRoot",
+                      "name": "RegistryRoot",
                       "status": "PASS",
                       "pass": 25,
                       "fail": 0,
@@ -263,11 +263,11 @@
                       "entries": [
                         {
                           "status": "PASS",
-                          "text": "TestModel (cached)"
+                          "text": "Model (cached)"
                         },
                         {
                           "status": "PASS",
-                          "text": "TestCapabilities (cached)"
+                          "text": "Capabilities (cached)"
                         },
                         {
                           "subtest": {
@@ -373,7 +373,7 @@
             },
             {
               "subtest": {
-                "name": "TestFilter",
+                "name": "Filter",
                 "status": "SKIP",
                 "pass": 7,
                 "fail": 0,
@@ -382,11 +382,11 @@
                 "entries": [
                   {
                     "status": "PASS",
-                    "text": "TestCapabilities (cached)"
+                    "text": "Capabilities (cached)"
                   },
                   {
                     "subtest": {
-                      "name": "TestGroups",
+                      "name": "Groups",
                       "status": "SKIP",
                       "pass": 6,
                       "fail": 0,
@@ -395,11 +395,11 @@
                       "entries": [
                         {
                           "status": "PASS",
-                          "text": "TestModel (cached)"
+                          "text": "Model (cached)"
                         },
                         {
                           "status": "PASS",
-                          "text": "TestCapabilities (cached)"
+                          "text": "Capabilities (cached)"
                         },
                         {
                           "subtest": {
@@ -441,7 +441,7 @@
             },
             {
               "subtest": {
-                "name": "TestEntities",
+                "name": "Entities",
                 "status": "PASS",
                 "pass": 2,
                 "fail": 0,
@@ -450,15 +450,15 @@
                 "entries": [
                   {
                     "status": "PASS",
-                    "text": "TestRegistryRoot (cached)"
+                    "text": "RegistryRoot (cached)"
                   },
                   {
                     "status": "SKIP",
-                    "text": "TestGroups (cached)"
+                    "text": "Groups (cached)"
                   },
                   {
                     "subtest": {
-                      "name": "TestResources",
+                      "name": "Resources",
                       "status": "SKIP",
                       "pass": 0,
                       "fail": 0,
@@ -467,7 +467,7 @@
                       "entries": [
                         {
                           "status": "SKIP",
-                          "text": "TestGroups (cached)"
+                          "text": "Groups (cached)"
                         },
                         {
                           "status": "SKIP",
@@ -481,7 +481,7 @@
             },
             {
               "subtest": {
-                "name": "TestMutations",
+                "name": "Mutations",
                 "status": "SKIP",
                 "pass": 0,
                 "fail": 0,
