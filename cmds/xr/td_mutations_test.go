@@ -24,7 +24,7 @@ func TestMutationsRequiresAuthorization(t *testing.T) {
 	defer server.Close()
 
 	root := newConformMutationTestTD(server.URL)
-	result := root.Run(TestMutations)
+	result := root.Run(ctests.Mutations)
 
 	XEqual(t, "Status", result.Status, SKIP)
 	XEqual(t, "Requests", requests, 0)
@@ -591,7 +591,11 @@ func TestMutationsCleanup(t *testing.T) {
 			if test.withoutEpochFlag {
 				root.GetRegistry().Capabilities.Flags = nil
 			}
-			result := root.Run(TestMutations)
+			var result *TD
+			CatchFailFast(func() { result = root.Run(ctests.Mutations) })
+			if result == nil {
+				result = root
+			}
 
 			mu.Lock()
 			gotMethods := strings.Join(methods, ",")
@@ -766,7 +770,7 @@ func TestMutationsMultipleTargets(t *testing.T) {
 		IgnoreWarn:     true,
 		Out:            io.Discard,
 		Output:         "text",
-		RunFuncs:       []TestFn{TestMutations},
+		RunTests:       []string{"Mutations"},
 	}
 	rc := runConform([]string{first.server.URL, second.server.URL}, config)
 	XEqual(t, "Exit code", rc, 0)
@@ -803,7 +807,7 @@ func TestMutationsMultipleTargetsFailFast(t *testing.T) {
 		IgnoreWarn:     true,
 		Out:            io.Discard,
 		Output:         "text",
-		RunFuncs:       []TestFn{TestMutations},
+		RunTests:       []string{"Mutations"},
 	}
 	rc := runConform([]string{first.server.URL, second.server.URL}, config)
 	XEqual(t, "Exit code", rc, 1)
@@ -840,7 +844,7 @@ func newConformMutationTestTD(serverURL string) *TD {
 		Flags: []string{"epoch"},
 	}
 	root.SetRegistry(reg)
-	cachePassedTest(root, TestModel)
-	cachePassedTest(root, TestCapabilities)
+	cachePassedTest(root, ctests.Model)
+	cachePassedTest(root, ctests.Capabilities)
 	return root
 }

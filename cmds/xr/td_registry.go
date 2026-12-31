@@ -8,25 +8,15 @@ import (
 	"github.com/xregistry/server/registry"
 )
 
-func TestSniff(td *TD) {
+func (ctests *CTests) Sniff(td *TD) {
 	reg := td.GetRegistry()
 	td.Log("Server URL: %s", reg.GetServerURL())
 
 	td.HTTPGetJSON("/")
 }
 
-func TestRegistry(td *TD) {
-	td.DependsOn(TestSniff)
-	td.Run(TestModel)
-	td.Run(TestCapabilities)
-	td.Run(TestRegistryRoot)
-	td.Run(TestGroups)
-	td.Run(TestFilter)
-	td.Run(TestResources)
-}
-
-func TestModel(td *TD) {
-	td.DependsOn(TestSniff)
+func (ctests *CTests) Model(td *TD) {
+	td.DependsOn(ctests.Sniff)
 	reg := td.GetRegistry()
 
 	res := td.HTTPGetJSON("/model")
@@ -42,8 +32,8 @@ func TestModel(td *TD) {
 	nTD.NoError(model.Verify())
 }
 
-func TestCapabilities(td *TD) {
-	// td.DependsOn(TestModel)
+func (ctests *CTests) Capabilities(td *TD) {
+	// td.DependsOn(ctests.Model)
 	reg := td.GetRegistry()
 
 	nTD := NewTD(td, "Retrieving capabilities")
@@ -126,9 +116,9 @@ func TestCapabilities(td *TD) {
 	// nTD.NoError(caps.Validate(), "Capabilities MUST validate")
 }
 
-func TestRegistryRoot(td *TD) {
-	td.DependsOn(TestModel)
-	td.DependsOn(TestCapabilities)
+func (ctests *CTests) Registry(td *TD) {
+	td.DependsOn(ctests.Model)
+	td.DependsOn(ctests.Capabilities)
 	reg := td.GetRegistry()
 
 	// Get the root so we can check its attributes
@@ -184,10 +174,14 @@ func TestRegistryRoot(td *TD) {
 
 var reSingularID = regexp.MustCompile(`^[a-zA-Z0-9_][a-zA-Z0-9-\._~:@]{0,127}$`)
 
-func TestGroups(td *TD) {
-	td.DependsOn(TestModel)
-	td.DependsOn(TestCapabilities)
+func (ctests *CTests) Groups(td *TD) {
+	td.DependsOn(ctests.Model)
+	td.DependsOn(ctests.Capabilities)
+	td.DependsOn(ctests.Registry) // sets the registry's "self" for URL checks
 	reg := td.GetRegistry()
+
+	_, xErr := (*registry.Registry)(reg).GetModel()
+	td.NoErrorStop(xErr, "Retrieving the model MUST work")
 
 	if len(reg.Model.Groups) == 0 {
 		td.Skip("No Group Types defined - leaving")
@@ -250,8 +244,8 @@ func TestGroups(td *TD) {
 	reg.SetStuff("groupPaths", groupPaths)
 }
 
-func TestFilter(td *TD) {
-	td.DependsOn(TestCapabilities)
+func (ctests *CTests) Filter(td *TD) {
+	td.DependsOn(ctests.Capabilities)
 	reg := td.GetRegistry()
 
 	if reg.Capabilities == nil {
@@ -266,7 +260,7 @@ func TestFilter(td *TD) {
 		return
 	}
 
-	td.DependsOn(TestGroups)
+	td.DependsOn(ctests.Groups)
 
 	groupPathsAny, ok := reg.GetStuff("groupPaths")
 	if !ok {
@@ -312,8 +306,8 @@ func TestFilter(td *TD) {
 	}
 }
 
-func TestResources(td *TD) {
-	td.DependsOn(TestGroups)
+func (ctests *CTests) Resources(td *TD) {
+	td.DependsOn(ctests.Groups)
 	reg := td.GetRegistry()
 
 	groupPathsAny, ok := reg.GetStuff("groupPaths")

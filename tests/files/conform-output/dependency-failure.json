@@ -9,7 +9,7 @@
     "entries": [
       {
         "subtest": {
-          "name": "TestTDDepFail",
+          "name": "TDDepFail",
           "status": "FAIL",
           "pass": 0,
           "fail": 3,
@@ -18,7 +18,7 @@
           "entries": [
             {
               "subtest": {
-                "name": "TestTDInitFail",
+                "name": "TDInitFail",
                 "status": "FAIL",
                 "pass": 0,
                 "fail": 2,
@@ -34,7 +34,7 @@
             },
             {
               "status": "MSG",
-              "text": "Dependency \"TestTDInitFail\" failed, leaving"
+              "text": "Dependency \"TDInitFail\" failed, leaving"
             }
           ]
         }
@@ -51,7 +51,7 @@
     "entries": [
       {
         "subtest": {
-          "name": "TestTDDepFail",
+          "name": "TDDepFail",
           "status": "FAIL",
           "pass": 0,
           "fail": 3,
@@ -60,7 +60,7 @@
           "entries": [
             {
               "subtest": {
-                "name": "TestTDInitFail",
+                "name": "TDInitFail",
                 "status": "FAIL",
                 "pass": 0,
                 "fail": 2,
@@ -76,7 +76,7 @@
             },
             {
               "status": "MSG",
-              "text": "Dependency \"TestTDInitFail\" failed, leaving"
+              "text": "Dependency \"TDInitFail\" failed, leaving"
             }
           ]
         }

@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -12,6 +13,30 @@ import (
 	. "github.com/xregistry/server/common"
 	"github.com/xregistry/server/registry"
 )
+
+var ctests CTests
+
+func TestDiscoverTests(t *testing.T) {
+	name, fn, ok := FindTest("capabilities")
+	XEqual(t, "Found", ok, true)
+	XEqual(t, "Canonical name", name, "Capabilities")
+	XEqual(t, "Fn name matches DependsOn cache key",
+		TestFn(ctests.Capabilities).Name(), "Capabilities")
+	XCheck(t, fn != nil, "Fn must be set")
+
+	_, _, ok = FindTest("NoSuchTest")
+	XEqual(t, "Unknown found", ok, false)
+
+	public := ListTests(false)
+	XCheck(t, strings.Join(public, ",") != "", "Should list tests")
+	for _, n := range public {
+		XCheck(t, !strings.HasPrefix(n, "TD"), "Internal test listed: %s", n)
+	}
+	XCheck(t, strings.Contains(","+strings.Join(public, ",")+",", ",Mutations,"),
+		"Mutations should be listed")
+	XCheck(t, strings.Contains(","+strings.Join(ListTests(true), ",")+",",
+		",TDMixture,"), "Internal tests listed when requested")
+}
 
 func TestPrettyPrint(t *testing.T) {
 	tests := []struct {
@@ -252,10 +277,12 @@ func TestTDHTTPGetJSON(t *testing.T) {
 		td.SetRegistry(reg)
 		td.Config.FailFast = true
 		continued := false
-		td.Run(func(td *TD) {
-			td.HTTPGetJSON("/widgets?filter=widgetid=NULL")
-			continued = true
-			td.HTTPGetJSON("/widgets?filter=widgetid=null")
+		CatchFailFast(func() {
+			td.Run(func(td *TD) {
+				td.HTTPGetJSON("/widgets?filter=widgetid=NULL")
+				continued = true
+				td.HTTPGetJSON("/widgets?filter=widgetid=null")
+			})
 		})
 		XEqual(t, "Root status", td.Status, FAIL)
 		XEqual(t, "Requests", requests.Load(), int32(1))
@@ -292,7 +319,7 @@ func TestCapabilitiesMissingResponseStatus(t *testing.T) {
 			root.NoErrorStop(xErr)
 
 			root.SetRegistry(reg)
-			td := root.Run(TestCapabilities)
+			td := root.Run(ctests.Capabilities)
 			XEqual(t, "Capabilities status", td.Status, test.status)
 			XEqual(t, "Requests", requests.Load(), int32(1))
 			XEqual(t, "Diagnostic",
@@ -329,7 +356,7 @@ func TestModelLeavesOperationalModelDiscoveryToRegistry(t *testing.T) {
 	reg, xErr := registry.DefineRegistry(server.URL, XRConfig)
 	root.NoErrorStop(xErr)
 	root.SetRegistry(reg)
-	result := root.Run(TestModel)
+	result := root.Run(ctests.Model)
 	XEqual(t, "Status", result.Status, PASS)
 	XCheck(t, reg.Model == nil,
 		"Raw model conformance testing MUST NOT seed Registry.Model")
@@ -363,18 +390,18 @@ func TestRunConformIsolatesOutputAndConfigState(t *testing.T) {
 		IgnoreWarn:   true,
 		NextStatus:   FAIL,
 		ConsoleDepth: 2,
-		RunFuncs:     []TestFn{TestTDAllPass},
+		RunTests:     []string{"TDAllPass"},
 		TestRuns: map[string]*TD{
-			TestFn(TestTDInit).Name(): staleRun,
+			TestFn(ctests.TDInit).Name(): staleRun,
 		},
 	}
 	targets := []string{"http://one.example", "http://one.example"}
 	expected := `PASS: http://one.example
-└─ PASS: TestTDAllPass
+└─ PASS: TDAllPass
 Pass: 18   Fail: 0   Warn: 0   Skip: 0
 
 PASS: http://one.example
-└─ PASS: TestTDAllPass
+└─ PASS: TDAllPass
 Pass: 18   Fail: 0   Warn: 0   Skip: 0
 `
 
@@ -394,7 +421,7 @@ Pass: 18   Fail: 0   Warn: 0   Skip: 0
 		config.NextStatus != FAIL ||
 		config.ConsoleDepth != 2 ||
 		len(config.TestRuns) != 1 ||
-		config.TestRuns[TestFn(TestTDInit).Name()] != staleRun {
+		config.TestRuns[TestFn(ctests.TDInit).Name()] != staleRun {
 
 		t.Fatalf("Base TDConfig was mutated: %#v", config)
 	}
@@ -409,7 +436,8 @@ func TestFailedDependenciesPropagateConsistently(t *testing.T) {
 
 	freshRoot := newTestTD("fresh")
 	freshRoot.Config.FailFast = true
-	freshDependent := freshRoot.Run(dependencyCaller)
+	CatchFailFast(func() { freshRoot.Run(dependencyCaller) })
+	freshDependent := freshRoot.Logs[0].Subtest
 	fresh := printTD(freshRoot)
 
 	cachedRoot := newTestTD("cached")
@@ -426,9 +454,8 @@ func TestFailedDependenciesPropagateConsistently(t *testing.T) {
 	XEqual(t, "Fresh Dependent Status", freshDependent.Status, FAIL)
 	XEqual(t, "Fresh Dependency Output", fresh, `FAIL: fresh
 └─ FAIL: dependencyCaller
-   ├─ FAIL: dependencyFailure
-   │  └─ FAIL: dependency failed
-   └─ Dependency "dependencyFailure" failed, leaving
+   └─ FAIL: dependencyFailure
+      └─ FAIL: dependency failed
 Pass: 0   Fail: 4   Warn: 0   Skip: 0
 `)
 
@@ -461,6 +488,88 @@ func TestStopOnFail(t *testing.T) {
 	XEqual(t, "Status", result.Status, FAIL)
 	XEqual(t, "Deferred cleanup", deferred, true)
 	XEqual(t, "Continued after failure", continued, false)
+}
+
+func TestFailFastStopsEnclosingTests(t *testing.T) {
+	for _, failFast := range []bool{false, true} {
+		ran := []string{}
+		root := newTestTD("root")
+		root.Config.FailFast = failFast
+		var parent *TD
+		CatchFailFast(func() {
+			parent = root.Run(TestFn(func(td *TD) {
+				td.Run(TestFn(func(td *TD) {
+					ran = append(ran, "first")
+					td.Fail("boom")
+					ran = append(ran, "after-fail")
+				}))
+				ran = append(ran, "second")
+			}))
+			root.Run(TestFn(func(td *TD) { ran = append(ran, "sibling") }))
+		})
+
+		if failFast {
+			XEqual(t, "FailFast ran", ran, []string{"first"})
+			XEqual(t, "Root status", root.Status, FAIL)
+		} else {
+			XEqual(t, "Default ran", ran, []string{
+				"first", "after-fail", "second", "sibling"})
+			XEqual(t, "Parent status", parent.Status, FAIL)
+		}
+	}
+}
+
+func TestFailFastStopsInsideInlineTests(t *testing.T) {
+	ran := []string{}
+	root := newTestTD("root")
+	root.Config.FailFast = true
+	CatchFailFast(func() {
+		root.RunInline(TestFn(func(td *TD) {
+			td.Run(TestFn(func(td *TD) {
+				ran = append(ran, "first")
+				td.Fail("boom")
+			}))
+			td.Run(TestFn(func(td *TD) { ran = append(ran, "second") }))
+		}))
+		ran = append(ran, "after-inline")
+	})
+	XEqual(t, "Ran", ran, []string{"first"})
+	XEqual(t, "Status", root.Status, FAIL)
+}
+
+func TestFailFastNestedInlineAndLocalStop(t *testing.T) {
+	ran := []string{}
+	root := newTestTD("root")
+	root.Config.FailFast = true
+
+	// Plain Stop() only aborts the current test, even with FailFast
+	root.Run(TestFn(func(td *TD) {
+		td.Run(TestFn(func(td *TD) {
+			ran = append(ran, "stopped")
+			td.Stop()
+		}))
+		ran = append(ran, "after-stop")
+	}))
+	XEqual(t, "Local stop", ran, []string{"stopped", "after-stop"})
+	XEqual(t, "Local stop status", root.Status, PASS)
+
+	// A failure under a nested RunInline stops everything, siblings included
+	ran = []string{}
+	CatchFailFast(func() {
+		root.RunInline(TestFn(func(td *TD) {
+			td.RunInline(TestFn(func(td *TD) {
+				td.Run(TestFn(func(td *TD) {
+					ran = append(ran, "first")
+					td.Fail("boom")
+				}))
+				ran = append(ran, "inner-after")
+			}))
+			ran = append(ran, "outer-after")
+		}))
+		ran = append(ran, "after-inline")
+	})
+	XEqual(t, "Nested inline", ran, []string{"first"})
+	XEqual(t, "Nested status", root.Status, FAIL)
 }
 
 func TestLogHTTP(t *testing.T) {
@@ -650,4 +759,79 @@ func Twiddle(in string) string {
 	in = strings.ReplaceAll(in, "D", "─")
 	in = strings.ReplaceAll(in, "B", "│")
 	return in
+}
+
+func TestTreeEdges(t *testing.T) {
+	tree := testEdges
+
+	XEqual(t, "All", tree["All"][:3], []TestEdge{
+		{"Sniff", false}, {"Model", false}, {"Capabilities", false},
+	})
+	XEqual(t, "Registry", tree["Registry"], []TestEdge{
+		{"Model", true}, {"Capabilities", true},
+	})
+	XEqual(t, "Sniff", len(tree["Sniff"]), 0)
+
+	// Capabilities has "// td.DependsOn(ctests.Model)" commented out
+	XEqual(t, "Capabilities", len(tree["Capabilities"]), 0)
+}
+
+func TestTDJSONPreservesOrderAndEscaping(t *testing.T) {
+	root := NewTD(nil, `root "quoted"`)
+	root.Config.ShowLogs = true
+
+	child := NewTD(root, "child")
+	child.Pass("line\n\"value\"")
+	root.Warn("careful")
+	root.Log("<raw>")
+
+	out := bytes.Buffer{}
+	if err := printTDJSON(&out, []*TD{root}); err != nil {
+		t.Fatal(err)
+	}
+
+	XEqual(t, "TD JSON", out.String(), `[
+  {
+    "name": "root \"quoted\"",
+    "status": "PASS",
+    "pass": 3,
+    "fail": 0,
+    "warn": 1,
+    "skip": 0,
+    "entries": [
+      {
+        "subtest": {
+          "name": "child",
+          "status": "PASS",
+          "pass": 2,
+          "fail": 0,
+          "warn": 0,
+          "skip": 0,
+          "entries": [
+            {
+              "status": "PASS",
+              "text": "line\n\"value\""
+            }
+          ]
+        }
+      },
+      {
+        "status": "WARN",
+        "text": "careful"
+      },
+      {
+        "status": "LOG",
+        "text": "\u003craw\u003e"
+      }
+    ]
+  }
+]
+`)
+}
+
+func TestTDJSONRejectsInvalidStatus(t *testing.T) {
+	defer func() {
+		XEqual(t, "Panic", fmt.Sprint(recover()), "invalid TD status: 0")
+	}()
+	tdJSONStatus(0)
 }

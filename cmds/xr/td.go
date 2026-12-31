@@ -29,6 +29,12 @@ var terminalWidth = 79
 
 type TestFn func(td *TD)
 
+// CTests is the receiver for all conformance tests. Every exported method of
+// the form "func (ctests *CTests) Name(td *TD)" is discoverable and can be
+// selected via "--run Name" (case-insensitive). Methods prefixed with "TD"
+// test the TD infrastructure itself and are not meant for end-users.
+type CTests struct{}
+
 func init() {
 	fd := int(os.Stdout.Fd())
 	if term.IsTerminal(fd) {
@@ -57,7 +63,7 @@ type TDConfig struct {
 	AllowMutations bool
 
 	TestRuns map[string]*TD
-	RunFuncs []TestFn
+	RunTests []string // Names of CTests methods, as returned by FindTest
 }
 
 // TestData
@@ -88,7 +94,8 @@ func (fn TestFn) Name() string {
 	if index >= 0 {
 		name = name[index+1:]
 	}
-	return name
+	// Method values (s.Foo) get a "-fm" suffix
+	return strings.TrimSuffix(name, "-fm")
 }
 
 // "args" is an sprintf set of args - e.g. ["foo %d", 5] to allow for
@@ -368,7 +375,7 @@ func (td *TD) Expect(status int) {
 func (td *TD) Report(status int, args ...any) {
 	status = td.recordStatus(status, args...)
 	if td.Config.FailFast && status == FAIL {
-		td.Stop()
+		panic(failFastStop)
 	}
 }
 
@@ -464,30 +471,56 @@ func (td *TD) DependsOn(fn TestFn) {
 }
 
 func (td *TD) Run(fn TestFn) *TD {
-	before, name, _ := strings.Cut(fn.Name(), ".")
+	return td.RunNamed(fn.Name(), fn)
+}
+
+// RunNamed is Run for functions whose name can't be derived from fn itself,
+// e.g. ones discovered via reflection.
+func (td *TD) RunNamed(fnName string, fn TestFn) *TD {
+	before, name, _ := strings.Cut(fnName, ".")
 	if name == "" {
 		name = before
 	}
 	newTD := NewTD(td, name)
 
 	// Save in the cache
-	td.Config.TestRuns[fn.Name()] = newTD
+	td.Config.TestRuns[fnName] = newTD
 
-	// Run it and catch any panic()
-	func() {
-		defer func() {
-			if r := recover(); r != nil {
-				// Do nothing
-				// Just allow the panic() caller to exit immediately
-				if r != "stop" {
-					panic(r)
-				}
-			}
-		}()
-		fn(newTD)
-	}()
+	runCatchStop(fn, newTD)
 
 	return newTD
+}
+
+// RunInline runs fn against td itself instead of a new child TD, so fn adds
+// no level of its own (or any stats) to the results.
+func (td *TD) RunInline(fn TestFn) {
+	runCatchStop(fn, td)
+}
+
+// failFastStop is panic'd (rather than "stop") when --failfast sees a
+// failure so that it unwinds through every enclosing test instead of just
+// the failing one. Use CatchFailFast at the top to stop the whole run.
+const failFastStop = "failfast"
+
+// CatchFailFast runs fn and swallows a --failfast stop, which ends fn
+// immediately. The failure is already recorded in the TD tree.
+func CatchFailFast(fn func()) {
+	defer func() {
+		if r := recover(); r != nil && r != failFastStop {
+			panic(r)
+		}
+	}()
+	fn()
+}
+
+// runCatchStop runs fn(td) and catches any panic("stop") from td.Stop().
+func runCatchStop(fn TestFn, td *TD) {
+	defer func() {
+		if r := recover(); r != nil && r != "stop" {
+			panic(r)
+		}
+	}()
+	fn(td)
 }
 
 func (td *TD) Must(expr bool, args ...any) {

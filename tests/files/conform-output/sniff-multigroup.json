@@ -1,0 +1,94 @@
+[
+  {
+    "name": "http://localhost:8282/conform-multigroup",
+    "status": "PASS",
+    "pass": 6,
+    "fail": 0,
+    "warn": 0,
+    "skip": 0,
+    "entries": [
+      {
+        "subtest": {
+          "name": "Sniff",
+          "status": "PASS",
+          "pass": 5,
+          "fail": 0,
+          "warn": 0,
+          "skip": 0,
+          "entries": [
+            {
+              "subtest": {
+                "name": "GET /",
+                "status": "PASS",
+                "pass": 4,
+                "fail": 0,
+                "warn": 0,
+                "skip": 0,
+                "entries": [
+                  {
+                    "status": "PASS",
+                    "text": "'GET /' MUST return 200"
+                  },
+                  {
+                    "status": "PASS",
+                    "text": "'GET /' MUST return a non-empty body"
+                  },
+                  {
+                    "status": "PASS",
+                    "text": "'GET /' MUST return a JSON body"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "http://localhost:8282/conform-multigroup",
+    "status": "PASS",
+    "pass": 6,
+    "fail": 0,
+    "warn": 0,
+    "skip": 0,
+    "entries": [
+      {
+        "subtest": {
+          "name": "Sniff",
+          "status": "PASS",
+          "pass": 5,
+          "fail": 0,
+          "warn": 0,
+          "skip": 0,
+          "entries": [
+            {
+              "subtest": {
+                "name": "GET /",
+                "status": "PASS",
+                "pass": 4,
+                "fail": 0,
+                "warn": 0,
+                "skip": 0,
+                "entries": [
+                  {
+                    "status": "PASS",
+                    "text": "'GET /' MUST return 200"
+                  },
+                  {
+                    "status": "PASS",
+                    "text": "'GET /' MUST return a non-empty body"
+                  },
+                  {
+                    "status": "PASS",
+                    "text": "'GET /' MUST return a JSON body"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -3,29 +3,85 @@ package main
 import (
 	"fmt"
 	"os"
+	"reflect"
+	"sort"
 	"strings"
 
 	"github.com/spf13/cobra"
 	"github.com/xregistry/server/registry"
 )
 
-var conformRunAliases = []string{"all", "smoke", "entities", "mutations"}
+// Methods starting with this prefix test the TD infrastructure itself and
+// are hidden from end-users.
+const internalTestPrefix = "TD"
 
-var conformRunFunctions = map[string]TestFn{
-	"all":       TestAll,
-	"smoke":     TestSmoke,
-	"entities":  TestEntities,
-	"mutations": TestMutations,
+type testEntry struct {
+	Name string
+	Fn   TestFn
+}
 
-	// Retain the existing internal TD test entry points.
-	"TestTDAllPass": TestTDAllPass,
-	"TestTDDepFail": TestTDDepFail,
-	"TestTDMixture": TestTDMixture,
-	"TestTDUtils":   TestTDUtils,
+// discoverTests returns all of the "CTests" methods, keyed by their
+// lowercased name (so that --run is case-insensitive).
+func discoverTests() map[string]testEntry {
+	tests := map[string]testEntry{}
+
+	val := reflect.ValueOf(&CTests{})
+	typ := val.Type()
+	for i := 0; i < typ.NumMethod(); i++ {
+		if fn, ok := val.Method(i).Interface().(func(*TD)); ok {
+			name := typ.Method(i).Name
+			tests[strings.ToLower(name)] = testEntry{name, fn}
+		}
+	}
+	return tests
+}
+
+// FindTest does a case-insensitive lookup of a test and returns its
+// canonical name and function.
+func FindTest(name string) (string, TestFn, bool) {
+	e, ok := discoverTests()[strings.ToLower(name)]
+	return e.Name, e.Fn, ok
+}
+
+// ListTests returns the sorted names of the tests. Internal TD tests are
+// only included when "internal" is true.
+func ListTests(internal bool) []string {
+	names := []string{}
+	for _, e := range discoverTests() {
+		if internal || !strings.HasPrefix(e.Name, internalTestPrefix) {
+			names = append(names, e.Name)
+		}
+	}
+	sort.Strings(names)
+	return names
 }
 
 func conformFunc(cmd *cobra.Command, args []string) {
-	runNames, _ := cmd.Flags().GetStringArray("run")
+	if list, _ := cmd.Flags().GetBool("tests"); list {
+		for _, name := range ListTests(false) {
+			fmt.Println(name)
+		}
+		return
+	}
+
+	if tree, _ := cmd.Flags().GetBool("tree"); tree {
+		roots := []string{}
+		runNames, _ := cmd.Flags().GetStringSlice("run")
+		for _, name := range runNames {
+			canonical, _, ok := FindTest(name)
+			if !ok {
+				Error("Unknown --run value: %q. Valid values: %s",
+					name, strings.Join(ListTests(false), ", "))
+			}
+			roots = append(roots, canonical)
+		}
+		if err := printTestTree(os.Stdout, roots); err != nil {
+			Error("Error building the test tree: %s", err)
+		}
+		return
+	}
+
+	runNames, _ := cmd.Flags().GetStringSlice("run")
 
 	servers := []string{}
 
@@ -58,7 +114,7 @@ func conformFunc(cmd *cobra.Command, args []string) {
 	config.ConsoleDepth, _ = cmd.Flags().GetInt("depth")
 	config.Output, _ = cmd.Flags().GetString("output")
 	config.AllowMutations, _ = cmd.Flags().GetBool("allow-mutations")
-	config.RunFuncs = resolveConformRunFuncs(runNames)
+	config.RunTests = resolveConformRunTests(runNames)
 	if config.Output != "text" && config.Output != "json" {
 		Error("--output must be one of: text, json")
 	}
@@ -132,55 +188,64 @@ func testServer(td *TD) {
 
 	td.SetRegistry(reg)
 
-	runFuncs := config.RunFuncs
-	if len(runFuncs) == 0 {
-		runFuncs = []TestFn{TestRegistry}
+	runTests := config.RunTests
+	if len(runTests) == 0 {
+		runTests = []string{"All"}
 	}
 
-	for _, fn := range runFuncs {
-		result := td.Run(fn)
-		if config.FailFast && result.Status == FAIL {
-			break
+	// With --failfast the first failure unwinds to here and ends the run
+	CatchFailFast(func() {
+		for _, name := range runTests {
+			canonical, fn, ok := FindTest(name)
+			if !ok {
+				td.Fail("Unknown test: %s", name)
+				return
+			}
+			if inlineTests[canonical] {
+				td.RunInline(fn)
+			} else {
+				td.RunNamed(canonical, fn)
+			}
 		}
-	}
+	})
 }
 
-func resolveConformRunFuncs(names []string) []TestFn {
-	functions := make([]TestFn, 0, len(names))
+// inlineTests are grouping tests that only call other tests. They run
+// directly on the parent TD so they don't add a level to the results.
+var inlineTests = map[string]bool{"All": true}
+
+// resolveConformRunTests validates the --run values, returning their
+// canonical names without duplicates.
+func resolveConformRunTests(names []string) []string {
+	tests := make([]string, 0, len(names))
 	seen := map[string]bool{}
 	for _, name := range names {
-		fn := conformRunFunctions[name]
-		if fn == nil {
+		canonical, _, ok := FindTest(name)
+		if !ok {
 			Error("Unknown --run value: %q. Valid values: %s",
-				name, strings.Join(conformRunAliases, ", "))
+				name, strings.Join(ListTests(false), ", "))
 		}
-		if seen[name] {
+		if seen[canonical] {
 			continue
 		}
-		seen[name] = true
-		functions = append(functions, fn)
+		seen[canonical] = true
+		tests = append(tests, canonical)
 	}
-	return functions
+	return tests
 }
 
-func TestAll(td *TD) {
-	td.DependsOn(TestSmoke)
-	td.DependsOn(TestFilter)
-	td.DependsOn(TestEntities)
-	td.DependsOn(TestMutations)
-}
+func (ctests *CTests) All(td *TD) {
+	td.Run(ctests.Sniff)
 
-func TestSmoke(td *TD) {
-	td.DependsOn(TestSniff)
-	td.DependsOn(TestModel)
-	td.DependsOn(TestCapabilities)
-	td.DependsOn(TestRegistryRoot)
-}
+	td.Run(ctests.Model)
+	td.Run(ctests.Capabilities)
 
-func TestEntities(td *TD) {
-	td.DependsOn(TestRegistryRoot)
-	td.DependsOn(TestGroups)
-	td.DependsOn(TestResources)
+	td.Run(ctests.Registry)
+	td.Run(ctests.Groups)
+	td.Run(ctests.Resources)
+
+	td.Run(ctests.Filter)
+	td.Run(ctests.Mutations)
 }
 
 func addConformCmd(parent *cobra.Command) {
@@ -196,9 +261,13 @@ func addConformCmd(parent *cobra.Command) {
 	conformCmd.Flags().Bool("warns", false, "Show WARNs in console")
 	conformCmd.Flags().Bool("skips", false, "Show SKIPs in console")
 	conformCmd.Flags().Bool("failfast", false, "Stop on first failure")
-	conformCmd.Flags().Bool("stats", false, "Show full stats on all groups")
-	conformCmd.Flags().StringArrayP("run", "r", nil,
-		"Run test (all, smoke, entities, mutations)")
+	conformCmd.Flags().Bool("stats", false, "Show full stats on all tests")
+	conformCmd.Flags().StringSliceP("run", "r", nil,
+		"Run tests by name, case-insensitive (see --tests)")
+	conformCmd.Flags().Bool("tests", false,
+		"List the available tests (for --run)")
+	conformCmd.Flags().Bool("tree", false,
+		"Show the test hierarchy")
 	conformCmd.Flags().Bool("allow-mutations", false,
 		"Authorize mutation tests")
 	conformCmd.Flags().StringP("output", "o", "text",
