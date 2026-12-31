@@ -3075,7 +3075,7 @@ func TestXRModifyForce(t *testing.T) {
 
 func TestXRConformRunGroups(t *testing.T) {
 	XCLI(t,
-		"conform -d2 --run sniff --run groups --run resources --run sniff "+
+		"conform -d2 --run sniff --run groups,resources --run sniff "+
 			"http://localhost:8282/conform",
 		"",
 		`PASS: http://localhost:8282/conform (skip:7)
@@ -4285,7 +4285,7 @@ Flags:
   -l, --logs              Show logs even on success
       --nowrap            Don't wrap output
   -o, --output string     Output format (text*, json)
-  -r, --run stringArray   Run tests by name, case-insensitive (see --tests)
+  -r, --run strings       Run tests by name, case-insensitive (see --tests)
       --skips             Show SKIPs in console
       --stats             Show full stats on all tests
       --tests             List the available tests (for --run)

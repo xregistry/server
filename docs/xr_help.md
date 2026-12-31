@@ -47,7 +47,7 @@ xr conform [URL...]
   -l, --logs               Show logs even on success
       --nowrap             Don't wrap output
   -o, --output string      Output format (text*, json)
-  -r, --run stringArray    Run tests by name, case-insensitive (see --tests)
+  -r, --run strings        Run tests by name, case-insensitive (see --tests)
   -s, --server string      xRegistry server URL
       --skips              Show SKIPs in console
       --stats              Show full stats on all tests

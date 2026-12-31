@@ -66,7 +66,7 @@ func conformFunc(cmd *cobra.Command, args []string) {
 
 	if tree, _ := cmd.Flags().GetBool("tree"); tree {
 		roots := []string{}
-		runNames, _ := cmd.Flags().GetStringArray("run")
+		runNames, _ := cmd.Flags().GetStringSlice("run")
 		for _, name := range runNames {
 			canonical, _, ok := FindTest(name)
 			if !ok {
@@ -81,7 +81,7 @@ func conformFunc(cmd *cobra.Command, args []string) {
 		return
 	}
 
-	runNames, _ := cmd.Flags().GetStringArray("run")
+	runNames, _ := cmd.Flags().GetStringSlice("run")
 
 	servers := []string{}
 
@@ -262,7 +262,7 @@ func addConformCmd(parent *cobra.Command) {
 	conformCmd.Flags().Bool("skips", false, "Show SKIPs in console")
 	conformCmd.Flags().Bool("failfast", false, "Stop on first failure")
 	conformCmd.Flags().Bool("stats", false, "Show full stats on all tests")
-	conformCmd.Flags().StringArrayP("run", "r", nil,
+	conformCmd.Flags().StringSliceP("run", "r", nil,
 		"Run tests by name, case-insensitive (see --tests)")
 	conformCmd.Flags().Bool("tests", false,
 		"List the available tests (for --run)")
