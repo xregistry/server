@@ -14042,7 +14042,7 @@ func TestHTTPResourceAttrs(t *testing.T) {
     }
   }
 }`, 200, `{
-  "specversion": "1.0-rc4",
+  "specversion": "`+SPECVERSION+`",
   "registryid": "TestHTTPResourceAttrs",
   "self": "http://localhost:8181/",
   "xid": "/",

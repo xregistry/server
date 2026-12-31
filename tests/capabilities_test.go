@@ -1140,7 +1140,7 @@ func TestCapabilityPath(t *testing.T) {
   "pagination": true,
   "shortself": false,
   "specversions": [
-    "1.0-rc4"
+    "`+SPECVERSION+`"
   ],
   "versionmodes": [
     "manual"
@@ -5181,7 +5181,7 @@ func TestCapabilityMaxVersionsLimit(t *testing.T) {
   "pagination": false,
   "shortself": false,
   "specversions": [
-    "1.0-rc4"
+    "`+SPECVERSION+`"
   ],
   "versionmodes": [
     "manual"
@@ -5252,7 +5252,7 @@ func TestCapabilityMaxVersionsLimit(t *testing.T) {
   "pagination": false,
   "shortself": false,
   "specversions": [
-    "1.0-rc4"
+    "`+SPECVERSION+`"
   ],
   "versionmodes": [
     "manual"

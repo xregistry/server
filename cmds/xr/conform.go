@@ -152,7 +152,7 @@ func runConform(servers []string, config *TDConfig) int {
 			fmt.Fprintln(out)
 		}
 
-		td := NewTD(nil, server)
+		td := NewTD(server)
 		td.Config = &nextConfig
 		testServer(td)
 		results = append(results, td)

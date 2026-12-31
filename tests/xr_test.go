@@ -3078,11 +3078,11 @@ func TestXRConformRunGroups(t *testing.T) {
 		"conform -d2 --run sniff --run groups,resources --run sniff "+
 			"http://localhost:8282/conform",
 		"",
-		`PASS: http://localhost:8282/conform (skip:7)
+		`PASS: http://localhost:8282/conform (skip:4)
 ├─ PASS: Sniff
-├─ SKIP: Groups (skip:4)
-└─ SKIP: Resources (skip:3)
-Pass: 54   Fail: 0   Warn: 0   Skip: 7
+├─ SKIP: Groups (skip:2)
+└─ SKIP: Resources (skip:2)
+Pass: 54   Fail: 0   Warn: 0   Skip: 4
 `, "", 0)
 }
 
@@ -3091,17 +3091,17 @@ func TestXRConformRunAllBeforeSniff(t *testing.T) {
 		"conform -d2 --run all --run sniff "+
 			"http://localhost:8282/conform",
 		"",
-		`PASS: http://localhost:8282/conform (skip:10)
+		`PASS: http://localhost:8282/conform (skip:6)
 ├─ PASS: Sniff
 ├─ PASS: Model
-├─ PASS: Capabilities (skip:2)
+├─ PASS: Capabilities (skip:1)
 ├─ PASS: Registry
-├─ SKIP: Groups (skip:2)
-├─ SKIP: Resources (skip:3)
-├─ SKIP: Filter (skip:2)
+├─ SKIP: Groups (skip:1)
+├─ SKIP: Resources (skip:2)
+├─ SKIP: Filter (skip:1)
 ├─ SKIP: Mutations (skip:1)
 └─ PASS: Sniff
-Pass: 63   Fail: 0   Warn: 0   Skip: 10
+Pass: 63   Fail: 0   Warn: 0   Skip: 6
 `, "", 0)
 }
 
@@ -3110,17 +3110,17 @@ func TestXRConformRunAllAfterSniff(t *testing.T) {
 		"conform -d2 --run sniff --run all "+
 			"http://localhost:8282/conform",
 		"",
-		`PASS: http://localhost:8282/conform (skip:10)
+		`PASS: http://localhost:8282/conform (skip:6)
 ├─ PASS: Sniff
 ├─ PASS: Sniff
 ├─ PASS: Model
-├─ PASS: Capabilities (skip:2)
+├─ PASS: Capabilities (skip:1)
 ├─ PASS: Registry
-├─ SKIP: Groups (skip:2)
-├─ SKIP: Resources (skip:3)
-├─ SKIP: Filter (skip:2)
+├─ SKIP: Groups (skip:1)
+├─ SKIP: Resources (skip:2)
+├─ SKIP: Filter (skip:1)
 └─ SKIP: Mutations (skip:1)
-Pass: 63   Fail: 0   Warn: 0   Skip: 10
+Pass: 63   Fail: 0   Warn: 0   Skip: 6
 `, "", 0)
 }
 
@@ -3144,10 +3144,10 @@ func TestXRConformFilter(t *testing.T) {
 			output: `PASS: http://localhost:8181 (skip:4)
 ├─ PASS: Sniff
 ├─ PASS: Model
-├─ PASS: Capabilities (skip:2)
+├─ PASS: Capabilities (skip:1)
 ├─ PASS: Registry
 ├─ PASS: Groups
-├─ PASS: Resources (skip:1)
+├─ SKIP: Resources (skip:2)
 ├─ PASS: Filter
 └─ SKIP: Mutations (skip:1)
 Pass: 98   Fail: 0   Warn: 0   Skip: 4
@@ -3163,10 +3163,10 @@ Pass: 98   Fail: 0   Warn: 0   Skip: 4
 			output: `PASS: http://localhost:8181 (skip:4)
 ├─ PASS: Sniff
 ├─ PASS: Model
-├─ PASS: Capabilities (skip:2)
+├─ PASS: Capabilities (skip:1)
 ├─ PASS: Registry
 ├─ PASS: Groups
-├─ PASS: Resources (skip:1)
+├─ SKIP: Resources (skip:2)
 ├─ PASS: Filter
 └─ SKIP: Mutations (skip:1)
 Pass: 98   Fail: 0   Warn: 0   Skip: 4
@@ -3179,10 +3179,10 @@ Pass: 98   Fail: 0   Warn: 0   Skip: 4
 			groups:  `{"null":{},"z@":{}}`,
 			count:   2,
 			options: "--skips",
-			output: `PASS: http://localhost:8181 (skip:6)
+			output: `PASS: http://localhost:8181 (skip:5)
 ├─ PASS: Sniff
 ├─ PASS: Model
-├─ PASS: Capabilities (skip:2)
+├─ PASS: Capabilities (skip:1)
 │  ├─ PASS: Retrieving capabilities
 │  ├─ PASS: capabilities.available MUST include "capabilities"
 │  ├─ PASS: capabilities.available MUST include "entities"
@@ -3192,20 +3192,22 @@ Pass: 98   Fail: 0   Warn: 0   Skip: 4
 │  ├─ PASS: Parsing capabilities MUST work
 │  ├─ PASS: GET /
 │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
-│  ├─ SKIP: Testing ?inline=capabilities (skip:2)
-│  │  └─ SKIP: ?inline not supported
+│  ├─ SKIP: Testing ?inline=capabilities (skip:1)
+│  │  └─ ?inline not supported
 │  └─ PASS: Parsing Capabilities MUST work
 ├─ PASS: Registry
 ├─ PASS: Groups
-├─ PASS: Resources (skip:1)
+├─ SKIP: Resources (skip:2)
 │  ├─ PASS: Groups (cached)
-│  └─ SKIP: No Resource Types defined for "widgets" Group Type - leaving
-├─ SKIP: Filter (skip:2)
+│  ├─ SKIP: Group Type: widgets (skip:1)
+│  │  └─ No Resource Types defined - skipping
+│  └─ No instances found - skipping
+├─ SKIP: Filter (skip:1)
 │  ├─ PASS: Capabilities (cached)
-│  └─ SKIP: ?filter not supported - leaving
+│  └─ ?filter not supported - skipping
 └─ SKIP: Mutations (skip:1)
-   └─ Mutation tests require --allow-mutations - leaving
-Pass: 85   Fail: 0   Warn: 0   Skip: 6
+   └─ Mutation tests require --allow-mutations - skipping
+Pass: 85   Fail: 0   Warn: 0   Skip: 5
 `,
 		},
 		{
@@ -3214,10 +3216,10 @@ Pass: 85   Fail: 0   Warn: 0   Skip: 6
 			flags:   `["filter"]`,
 			groups:  `{}`,
 			options: "--run all --skips",
-			output: `PASS: http://localhost:8181 (skip:11)
+			output: `PASS: http://localhost:8181 (skip:5)
 ├─ PASS: Sniff
 ├─ PASS: Model
-├─ PASS: Capabilities (skip:2)
+├─ PASS: Capabilities (skip:1)
 │  ├─ PASS: Retrieving capabilities
 │  ├─ PASS: capabilities.available MUST include "capabilities"
 │  ├─ PASS: capabilities.available MUST include "entities"
@@ -3227,26 +3229,27 @@ Pass: 85   Fail: 0   Warn: 0   Skip: 6
 │  ├─ PASS: Parsing capabilities MUST work
 │  ├─ PASS: GET /
 │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
-│  ├─ SKIP: Testing ?inline=capabilities (skip:2)
-│  │  └─ SKIP: ?inline not supported
+│  ├─ SKIP: Testing ?inline=capabilities (skip:1)
+│  │  └─ ?inline not supported
 │  └─ PASS: Parsing Capabilities MUST work
 ├─ PASS: Registry
-├─ SKIP: Groups (skip:2)
+├─ PASS: Groups (skip:1)
 │  ├─ PASS: Model (cached)
 │  ├─ PASS: Capabilities (cached)
 │  ├─ PASS: Registry (cached)
 │  ├─ PASS: GET /widgets
-│  └─ SKIP: No groups defined for group type "widgets"
-├─ SKIP: Resources (skip:3)
-│  ├─ SKIP: Groups (cached)
-│  └─ SKIP: No Group Types defined - leaving
-├─ SKIP: Filter (skip:3)
+│  └─ SKIP: GroupType: widgets (skip:1)
+│     └─ No Group instances defined - skipping
+├─ SKIP: Resources (skip:1)
+│  ├─ PASS: Groups (cached)
+│  └─ No eligible Group Types found - skipping
+├─ SKIP: Filter (skip:1)
 │  ├─ PASS: Capabilities (cached)
-│  ├─ SKIP: Groups (cached)
-│  └─ SKIP: No observable Group Types defined - leaving
+│  ├─ PASS: Groups (cached)
+│  └─ No eligible Group Types found - skipping
 └─ SKIP: Mutations (skip:1)
-   └─ Mutation tests require --allow-mutations - leaving
-Pass: 64   Fail: 0   Warn: 0   Skip: 11
+   └─ Mutation tests require --allow-mutations - skipping
+Pass: 67   Fail: 0   Warn: 0   Skip: 5
 `,
 		},
 	}
@@ -3389,15 +3392,15 @@ func TestXRConformFilterResponses(t *testing.T) {
 			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:4)
 ├─ PASS: Sniff
 ├─ PASS: Model
-├─ PASS: Capabilities (skip:2)
+├─ PASS: Capabilities (skip:1)
 ├─ PASS: Registry
 ├─ PASS: Groups
-├─ PASS: Resources (skip:1)
+├─ SKIP: Resources (skip:2)
 ├─ FAIL: Filter
 │  ├─ PASS: Capabilities (cached)
 │  ├─ PASS: Groups (cached)
 │  ├─ PASS: GET /widgets?filter=widgetid=NULL
-│  ├─ FAIL: 'GET /widgets?filter=widgetid=NULL' MUST return exactly group "null"
+│  ├─ FAIL: 'GET /widgets?filter=widgetid=NULL' MUST return exactly Group "null"
 │  │  ├─ Exp([]string): [
 │  │  │    "null"
 │  │  │  ]
@@ -3416,7 +3419,7 @@ func TestXRConformFilterResponses(t *testing.T) {
 │  │      ]
 │  │     \ No newline at end of file
 │  │$SPACE$SPACE$SPACE$SPACE$SPACE
-│  ├─ PASS: 'GET /widgets?filter=widgetid=NULL' group "null" MUST NOT be nil
+│  ├─ PASS: 'GET /widgets?filter=widgetid=NULL' Group "null" MUST NOT be nil
 │  ├─ PASS: GET /widgets?filter=widgetid=null
 │  └─ FAIL: 'GET /widgets?filter=widgetid=null' MUST return an empty collection
 │     ├─ Exp(int): 0
@@ -3433,10 +3436,10 @@ Pass: 94   Fail: 4   Warn: 0   Skip: 4
 			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:4)
 ├─ PASS: Sniff
 ├─ PASS: Model
-├─ PASS: Capabilities (skip:2)
+├─ PASS: Capabilities (skip:1)
 ├─ PASS: Registry
 ├─ PASS: Groups
-├─ PASS: Resources (skip:1)
+├─ SKIP: Resources (skip:2)
 ├─ FAIL: Filter
 │  ├─ PASS: Capabilities (cached)
 │  ├─ PASS: Groups (cached)
@@ -3466,10 +3469,10 @@ Pass: 89   Fail: 6   Warn: 0   Skip: 4
 			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:4)
 ├─ PASS: Sniff
 ├─ PASS: Model
-├─ PASS: Capabilities (skip:2)
+├─ PASS: Capabilities (skip:1)
 ├─ PASS: Registry
 ├─ PASS: Groups
-├─ PASS: Resources (skip:1)
+├─ SKIP: Resources (skip:2)
 ├─ FAIL: Filter
 │  ├─ PASS: Capabilities (cached)
 │  ├─ PASS: Groups (cached)
@@ -3499,10 +3502,10 @@ Pass: 90   Fail: 4   Warn: 0   Skip: 4
 			output: `FAIL: http://localhost:8282/TestXRConformFilterResponses (skip:3)
 ├─ PASS: Sniff
 ├─ PASS: Model
-├─ PASS: Capabilities (skip:2)
+├─ PASS: Capabilities (skip:1)
 ├─ PASS: Registry
 ├─ PASS: Groups
-├─ PASS: Resources (skip:1)
+├─ SKIP: Resources (skip:2)
 └─ FAIL: Filter
    ├─ PASS: Capabilities (cached)
    ├─ PASS: Groups (cached)
@@ -3552,17 +3555,17 @@ Pass: 87   Fail: 4   Warn: 0   Skip: 3
 	FileServer.SetOutput(t, path+"/model", 200, "{}")
 	FileServer.SetOutput(t, path+"/capabilities", 200, "null")
 	cliResult := XCLI(t, "conform --run all --skips -d2 -vvv "+target,
-		"", substituteOutput(`PASS: http://localhost:8282/TestXRConformFilterResponses (skip:14)
+		"", substituteOutput(`PASS: http://localhost:8282/TestXRConformFilterResponses (skip:10)
 ├─ PASS: Sniff
 ├─ PASS: Model
-├─ SKIP: Capabilities (skip:2)
+├─ SKIP: Capabilities (skip:1)
 │  ├─ PASS: Retrieving capabilities
-│  └─ SKIP: No capabilities found - leaving
+│  └─ No capabilities found - skipping
 ├─ PASS: Registry (skip:2)
 │  ├─ PASS: Model (cached)
 │  ├─ SKIP: Capabilities (cached)
 │  ├─ PASS: GET /
-│  ├─ PASS: "specversion" (1.0-rc4) MUST > "1.0"
+│  ├─ PASS: "specversion" (`+SPECVERSION+`) MUST > "1.0"
 │  ├─ PASS: "registryid" (TestXRConformFilterResponses) MUST != ""
 │  ├─ PASS: "self" (http://localhost:8282/TestXRConformFilterResponses/) MUST
 │  │        != ""
@@ -3579,20 +3582,20 @@ Pass: 87   Fail: 4   Warn: 0   Skip: 3
 │  ├─ PASS: "capabilities" MUST NOT be present, and isn't
 │  ├─ PASS: "model" MUST NOT be present, and isn't
 │  └─ PASS: "modelsource" MUST NOT be present, and isn't
-├─ SKIP: Groups (skip:3)
+├─ SKIP: Groups (skip:2)
 │  ├─ PASS: Model (cached)
 │  ├─ SKIP: Capabilities (cached)
 │  ├─ PASS: Registry (cached)
-│  └─ SKIP: No Group Types defined - leaving
-├─ SKIP: Resources (skip:3)
+│  └─ No Group Types defined - skipping
+├─ SKIP: Resources (skip:2)
 │  ├─ SKIP: Groups (cached)
-│  └─ SKIP: No Group Types defined - leaving
-├─ SKIP: Filter (skip:3)
+│  └─ No eligible Group Types found - skipping
+├─ SKIP: Filter (skip:2)
 │  ├─ SKIP: Capabilities (cached)
-│  └─ SKIP: No capabilities found - leaving
+│  └─ No capabilities found - skipping
 └─ SKIP: Mutations (skip:1)
-   └─ Mutation tests require --allow-mutations - leaving
-Pass: 38   Fail: 0   Warn: 0   Skip: 14
+   └─ Mutation tests require --allow-mutations - skipping
+Pass: 38   Fail: 0   Warn: 0   Skip: 10
 `), "*", 0)
 	XEqual(t, "Filter requests",
 		strings.Count(cliResult.Stderr, "?filter="), 0)
@@ -3644,74 +3647,338 @@ func TestXRConformAllGroupResources(t *testing.T) {
 }`, 200, "*")
 
 	const target = "http://localhost:8181"
-	XCLI(t, "conform --run groups --run resources --skips -d3 "+target, "",
-		`PASS: http://localhost:8181 (skip:5)
-├─ SKIP: Groups (skip:2)
+	XCLI(t, "conform --run groups --run resources --skips -d0 "+target, "",
+		`PASS: http://localhost:8181 (skip:3)
+├─ PASS: Groups (skip:1)
 │  ├─ PASS: Model
+│  │  ├─ PASS: Sniff
+│  │  │  └─ PASS: GET /
+│  │  │     ├─ PASS: 'GET /' MUST return 200
+│  │  │     ├─ PASS: 'GET /' MUST return a non-empty body
+│  │  │     └─ PASS: 'GET /' MUST return a JSON body
+│  │  ├─ PASS: GET /model
+│  │  │  ├─ PASS: 'GET /model' MUST return 200
+│  │  │  ├─ PASS: 'GET /model' MUST return a non-empty body
+│  │  │  └─ PASS: 'GET /model' MUST return a JSON body
+│  │  ├─ PASS: Parsing model MUST work
+│  │  └─ PASS: Verifying model MUST work
 │  ├─ PASS: Capabilities
+│  │  ├─ PASS: Retrieving capabilities
+│  │  ├─ PASS: capabilities.available MUST include "capabilities"
+│  │  ├─ PASS: capabilities.available MUST include "entities"
+│  │  ├─ PASS: capabilities.available MUST include "model"
+│  │  ├─ PASS: capabilities.available.entities MUST NOT be "mutable"
+│  │  ├─ PASS: GET /capabilities
+│  │  │  ├─ PASS: 'GET /capabilities' MUST return 200
+│  │  │  ├─ PASS: 'GET /capabilities' MUST return a non-empty body
+│  │  │  └─ PASS: 'GET /capabilities' MUST return a JSON body
+│  │  ├─ PASS: Parsing capabilities MUST work
+│  │  ├─ PASS: GET /
+│  │  │  ├─ PASS: 'GET /' MUST return 200
+│  │  │  ├─ PASS: 'GET /' MUST return a non-empty body
+│  │  │  └─ PASS: 'GET /' MUST return a JSON body
+│  │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
+│  │  ├─ PASS: Testing ?inline=capabilities
+│  │  │  ├─ PASS: GET /?inline=capabilities
+│  │  │  │  ├─ PASS: 'GET /?inline=capabilities' MUST return 200
+│  │  │  │  ├─ PASS: 'GET /?inline=capabilities' MUST return a non-empty body
+│  │  │  │  └─ PASS: 'GET /?inline=capabilities' MUST return a JSON body
+│  │  │  ├─ PASS: "capabilities" MUST be present
+│  │  │  └─ PASS: /capabilities MUST = ?inline=capabilities
+│  │  └─ PASS: Parsing Capabilities MUST work
 │  ├─ PASS: Registry
+│  │  ├─ PASS: Model (cached)
+│  │  ├─ PASS: Capabilities (cached)
+│  │  ├─ PASS: GET /
+│  │  │  ├─ PASS: 'GET /' MUST return 200
+│  │  │  ├─ PASS: 'GET /' MUST return a non-empty body
+│  │  │  └─ PASS: 'GET /' MUST return a JSON body
+│  │  ├─ PASS: "specversion" (`+SPECVERSION+`) MUST > "1.0"
+│  │  ├─ PASS: "registryid" (TestXRConformAllGroupResources) MUST != ""
+│  │  ├─ PASS: "self" (http://localhost:8181/) MUST != ""
+│  │  ├─ PASS: "shortself" MUST NOT be present, and isn't
+│  │  ├─ PASS: "xid" (/) MUST = "/"
+│  │  ├─ PASS: "epoch" (2) MUST >= 0
+│  │  ├─ PASS: "name" MAY be present, and is absent
+│  │  ├─ PASS: "description" MAY be present, and is absent
+│  │  ├─ PASS: "documentation" MAY be present, and is absent
+│  │  ├─ PASS: "icon" MUST != "" (if present), and is absent
+│  │  ├─ PASS: "labels" MAY be present, and is absent
+│  │  ├─ PASS: "createdat" (2026-12-31T16:43:55.620553848Z) MUST =
+│  │  │        "<timestamp>"
+│  │  ├─ PASS: "modifiedat" (2026-12-31T16:43:55.620994526Z) MUST =
+│  │  │        "<timestamp>"
+│  │  ├─ PASS: "capabilities" MUST NOT be present, and isn't
+│  │  ├─ PASS: "model" MUST NOT be present, and isn't
+│  │  ├─ PASS: "modelsource" MUST NOT be present, and isn't
+│  │  ├─ PASS: "agroupscount" MUST be present
+│  │  ├─ PASS: "agroupsurl" (http://localhost:8181/agroups) MUST =
+│  │  │        "http://localhost:8181/agroups"
+│  │  ├─ PASS: "mgroupscount" MUST be present
+│  │  ├─ PASS: "mgroupsurl" (http://localhost:8181/mgroups) MUST =
+│  │  │        "http://localhost:8181/mgroups"
+│  │  ├─ PASS: "ngroupscount" MUST be present
+│  │  ├─ PASS: "ngroupsurl" (http://localhost:8181/ngroups) MUST =
+│  │  │        "http://localhost:8181/ngroups"
+│  │  ├─ PASS: "zgroupscount" MUST be present
+│  │  └─ PASS: "zgroupsurl" (http://localhost:8181/zgroups) MUST =
+│  │           "http://localhost:8181/zgroups"
 │  ├─ PASS: GET /agroups
-│  ├─ PASS: "ag1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-│  ├─ PASS: Value of "ag1" MUST NOT be nil
-│  ├─ PASS: Group: ag1
+│  │  ├─ PASS: 'GET /agroups' MUST return 200
+│  │  ├─ PASS: 'GET /agroups' MUST return a non-empty body
+│  │  └─ PASS: 'GET /agroups' MUST return a JSON body
+│  ├─ PASS: GroupType: agroups
+│  │  ├─ PASS: "ag1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+│  │  ├─ PASS: Value of "ag1" MUST NOT be nil
+│  │  └─ PASS: Group: ag1
+│  │     ├─ PASS: GET /agroups/ag1
+│  │     │  ├─ PASS: 'GET /agroups/ag1' MUST return 200
+│  │     │  ├─ PASS: 'GET /agroups/ag1' MUST return a non-empty body
+│  │     │  └─ PASS: 'GET /agroups/ag1' MUST return a JSON body
+│  │     ├─ PASS: "agroupid" (ag1) MUST = "ag1"
+│  │     ├─ PASS: "self" (http://localhost:8181/agroups/ag1) MUST =
+│  │     │        "http://localhost:8181/agroups/ag1"
+│  │     ├─ PASS: "xid" (/agroups/ag1) MUST = "/agroups/ag1"
+│  │     ├─ PASS: "epoch" (1) MUST >= 0
+│  │     ├─ PASS: "name" MAY be present, and is absent
+│  │     ├─ PASS: "description" MAY be present, and is absent
+│  │     ├─ PASS: "documentation" MAY be present, and is absent
+│  │     ├─ PASS: "icon" MUST != "" (if present), and is absent
+│  │     ├─ PASS: "labels" MAY be present, and is absent
+│  │     ├─ PASS: "createdat" (2026-12-31T16:43:55.620994526Z) MUST =
+│  │     │        "<timestamp>"
+│  │     └─ PASS: "modifiedat" (2026-12-31T16:43:55.620994526Z) MUST =
+│  │              "<timestamp>"
 │  ├─ PASS: GET /mgroups
-│  ├─ SKIP: No groups defined for group type "mgroups"
+│  │  ├─ PASS: 'GET /mgroups' MUST return 200
+│  │  ├─ PASS: 'GET /mgroups' MUST return a non-empty body
+│  │  └─ PASS: 'GET /mgroups' MUST return a JSON body
+│  ├─ SKIP: GroupType: mgroups (skip:1)
+│  │  └─ No Group instances defined - skipping
 │  ├─ PASS: GET /ngroups
-│  ├─ PASS: "ng1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-│  ├─ PASS: Value of "ng1" MUST NOT be nil
-│  ├─ PASS: Group: ng1
+│  │  ├─ PASS: 'GET /ngroups' MUST return 200
+│  │  ├─ PASS: 'GET /ngroups' MUST return a non-empty body
+│  │  └─ PASS: 'GET /ngroups' MUST return a JSON body
+│  ├─ PASS: GroupType: ngroups
+│  │  ├─ PASS: "ng1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+│  │  ├─ PASS: Value of "ng1" MUST NOT be nil
+│  │  └─ PASS: Group: ng1
+│  │     ├─ PASS: GET /ngroups/ng1
+│  │     │  ├─ PASS: 'GET /ngroups/ng1' MUST return 200
+│  │     │  ├─ PASS: 'GET /ngroups/ng1' MUST return a non-empty body
+│  │     │  └─ PASS: 'GET /ngroups/ng1' MUST return a JSON body
+│  │     ├─ PASS: "ngroupid" (ng1) MUST = "ng1"
+│  │     ├─ PASS: "self" (http://localhost:8181/ngroups/ng1) MUST =
+│  │     │        "http://localhost:8181/ngroups/ng1"
+│  │     ├─ PASS: "xid" (/ngroups/ng1) MUST = "/ngroups/ng1"
+│  │     ├─ PASS: "epoch" (1) MUST >= 0
+│  │     ├─ PASS: "name" MAY be present, and is absent
+│  │     ├─ PASS: "description" MAY be present, and is absent
+│  │     ├─ PASS: "documentation" MAY be present, and is absent
+│  │     ├─ PASS: "icon" MUST != "" (if present), and is absent
+│  │     ├─ PASS: "labels" MAY be present, and is absent
+│  │     ├─ PASS: "createdat" (2026-12-31T16:43:55.620994526Z) MUST =
+│  │     │        "<timestamp>"
+│  │     └─ PASS: "modifiedat" (2026-12-31T16:43:55.620994526Z) MUST =
+│  │              "<timestamp>"
 │  ├─ PASS: GET /zgroups
-│  ├─ PASS: "zg1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-│  ├─ PASS: Value of "zg1" MUST NOT be nil
-│  └─ PASS: Group: zg1
-└─ PASS: Resources (skip:3)
-   ├─ SKIP: Groups (cached)
-   ├─ PASS: GET /agroups/ag1/bresources
-   ├─ PASS: "br1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-   ├─ PASS: Value of "br1" MUST NOT be nil
-   ├─ PASS: Resource: br1
-   ├─ PASS: GET /agroups/ag1/mresources
-   ├─ SKIP: No resources defined for resource type  "mresources" - leaving
-   ├─ PASS: GET /agroups/ag1/yresources
-   ├─ PASS: "yr1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-   ├─ PASS: Value of "yr1" MUST NOT be nil
-   ├─ PASS: Resource: yr1
-   ├─ SKIP: No Resource Types defined for "ngroups" Group Type - leaving
-   ├─ PASS: GET /zgroups/zg1/aresources
-   ├─ PASS: "ar1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-   ├─ PASS: Value of "ar1" MUST NOT be nil
-   ├─ PASS: Resource: ar1
-   ├─ PASS: GET /zgroups/zg1/zresources
-   ├─ PASS: "zr1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
-   ├─ PASS: Value of "zr1" MUST NOT be nil
-   └─ PASS: Resource: zr1
-Pass: 231   Fail: 0   Warn: 0   Skip: 5
+│  │  ├─ PASS: 'GET /zgroups' MUST return 200
+│  │  ├─ PASS: 'GET /zgroups' MUST return a non-empty body
+│  │  └─ PASS: 'GET /zgroups' MUST return a JSON body
+│  └─ PASS: GroupType: zgroups
+│     ├─ PASS: "zg1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+│     ├─ PASS: Value of "zg1" MUST NOT be nil
+│     └─ PASS: Group: zg1
+│        ├─ PASS: GET /zgroups/zg1
+│        │  ├─ PASS: 'GET /zgroups/zg1' MUST return 200
+│        │  ├─ PASS: 'GET /zgroups/zg1' MUST return a non-empty body
+│        │  └─ PASS: 'GET /zgroups/zg1' MUST return a JSON body
+│        ├─ PASS: "zgroupid" (zg1) MUST = "zg1"
+│        ├─ PASS: "self" (http://localhost:8181/zgroups/zg1) MUST =
+│        │        "http://localhost:8181/zgroups/zg1"
+│        ├─ PASS: "xid" (/zgroups/zg1) MUST = "/zgroups/zg1"
+│        ├─ PASS: "epoch" (1) MUST >= 0
+│        ├─ PASS: "name" MAY be present, and is absent
+│        ├─ PASS: "description" MAY be present, and is absent
+│        ├─ PASS: "documentation" MAY be present, and is absent
+│        ├─ PASS: "icon" MUST != "" (if present), and is absent
+│        ├─ PASS: "labels" MAY be present, and is absent
+│        ├─ PASS: "createdat" (2026-12-31T16:43:55.620994526Z) MUST =
+│        │        "<timestamp>"
+│        └─ PASS: "modifiedat" (2026-12-31T16:43:55.620994526Z) MUST =
+│                 "<timestamp>"
+└─ PASS: Resources (skip:2)
+   ├─ PASS: Groups (cached)
+   ├─ PASS: Group Type: agroups (skip:1)
+   │  ├─ PASS: Resource Type: bresources
+   │  │  ├─ PASS: GET /agroups/ag1/bresources
+   │  │  │  ├─ PASS: 'GET /agroups/ag1/bresources' MUST return 200
+   │  │  │  ├─ PASS: 'GET /agroups/ag1/bresources' MUST return a non-empty
+   │  │  │  │        body
+   │  │  │  └─ PASS: 'GET /agroups/ag1/bresources' MUST return a JSON body
+   │  │  ├─ PASS: "br1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+   │  │  ├─ PASS: Value of "br1" MUST NOT be nil
+   │  │  └─ PASS: Resource: br1
+   │  │     ├─ PASS: GET /agroups/ag1/bresources/br1$details
+   │  │     │  ├─ PASS: 'GET /agroups/ag1/bresources/br1$details' MUST return
+   │  │     │  │        200
+   │  │     │  ├─ PASS: 'GET /agroups/ag1/bresources/br1$details' MUST return a
+   │  │     │  │        non-empty body
+   │  │     │  └─ PASS: 'GET /agroups/ag1/bresources/br1$details' MUST return a
+   │  │     │           JSON body
+   │  │     ├─ PASS: "bresourceid" (br1) MUST = "br1"
+   │  │     ├─ PASS: "self"
+   │  │     │        (http://localhost:8181/agroups/ag1/bresources/br1$details)
+   │  │     │        MUST >=
+   │  │     │        "http://localhost:8181/agroups/ag1/bresources/br1"
+   │  │     ├─ PASS: "xid" (/agroups/ag1/bresources/br1) MUST =
+   │  │     │        "/agroups/ag1/bresources/br1"
+   │  │     ├─ PASS: "epoch" (1) MUST >= 0
+   │  │     ├─ PASS: "name" MAY be present, and is absent
+   │  │     ├─ PASS: "description" MAY be present, and is absent
+   │  │     ├─ PASS: "documentation" MAY be present, and is absent
+   │  │     ├─ PASS: "icon" MUST != "" (if present), and is absent
+   │  │     ├─ PASS: "labels" MAY be present, and is absent
+   │  │     ├─ PASS: "createdat" (2026-12-31T16:43:55.620994526Z) MUST =
+   │  │     │        "<timestamp>"
+   │  │     └─ PASS: "modifiedat" (2026-12-31T16:43:55.620994526Z) MUST =
+   │  │              "<timestamp>"
+   │  ├─ SKIP: Resource Type: mresources (skip:1)
+   │  │  ├─ PASS: GET /agroups/ag1/mresources
+   │  │  │  ├─ PASS: 'GET /agroups/ag1/mresources' MUST return 200
+   │  │  │  ├─ PASS: 'GET /agroups/ag1/mresources' MUST return a non-empty
+   │  │  │  │        body
+   │  │  │  └─ PASS: 'GET /agroups/ag1/mresources' MUST return a JSON body
+   │  │  └─ No Resource instances defined - skipping
+   │  └─ PASS: Resource Type: yresources
+   │     ├─ PASS: GET /agroups/ag1/yresources
+   │     │  ├─ PASS: 'GET /agroups/ag1/yresources' MUST return 200
+   │     │  ├─ PASS: 'GET /agroups/ag1/yresources' MUST return a non-empty
+   │     │  │        body
+   │     │  └─ PASS: 'GET /agroups/ag1/yresources' MUST return a JSON body
+   │     ├─ PASS: "yr1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+   │     ├─ PASS: Value of "yr1" MUST NOT be nil
+   │     └─ PASS: Resource: yr1
+   │        ├─ PASS: GET /agroups/ag1/yresources/yr1$details
+   │        │  ├─ PASS: 'GET /agroups/ag1/yresources/yr1$details' MUST return
+   │        │  │        200
+   │        │  ├─ PASS: 'GET /agroups/ag1/yresources/yr1$details' MUST return a
+   │        │  │        non-empty body
+   │        │  └─ PASS: 'GET /agroups/ag1/yresources/yr1$details' MUST return a
+   │        │           JSON body
+   │        ├─ PASS: "yresourceid" (yr1) MUST = "yr1"
+   │        ├─ PASS: "self"
+   │        │        (http://localhost:8181/agroups/ag1/yresources/yr1$details)
+   │        │        MUST >=
+   │        │        "http://localhost:8181/agroups/ag1/yresources/yr1"
+   │        ├─ PASS: "xid" (/agroups/ag1/yresources/yr1) MUST =
+   │        │        "/agroups/ag1/yresources/yr1"
+   │        ├─ PASS: "epoch" (1) MUST >= 0
+   │        ├─ PASS: "name" MAY be present, and is absent
+   │        ├─ PASS: "description" MAY be present, and is absent
+   │        ├─ PASS: "documentation" MAY be present, and is absent
+   │        ├─ PASS: "icon" MUST != "" (if present), and is absent
+   │        ├─ PASS: "labels" MAY be present, and is absent
+   │        ├─ PASS: "createdat" (2026-12-31T16:43:55.620994526Z) MUST =
+   │        │        "<timestamp>"
+   │        └─ PASS: "modifiedat" (2026-12-31T16:43:55.620994526Z) MUST =
+   │                 "<timestamp>"
+   ├─ SKIP: Group Type: ngroups (skip:1)
+   │  └─ No Resource Types defined - skipping
+   └─ PASS: Group Type: zgroups
+      ├─ PASS: Resource Type: aresources
+      │  ├─ PASS: GET /zgroups/zg1/aresources
+      │  │  ├─ PASS: 'GET /zgroups/zg1/aresources' MUST return 200
+      │  │  ├─ PASS: 'GET /zgroups/zg1/aresources' MUST return a non-empty
+      │  │  │        body
+      │  │  └─ PASS: 'GET /zgroups/zg1/aresources' MUST return a JSON body
+      │  ├─ PASS: "ar1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+      │  ├─ PASS: Value of "ar1" MUST NOT be nil
+      │  └─ PASS: Resource: ar1
+      │     ├─ PASS: GET /zgroups/zg1/aresources/ar1$details
+      │     │  ├─ PASS: 'GET /zgroups/zg1/aresources/ar1$details' MUST return
+      │     │  │        200
+      │     │  ├─ PASS: 'GET /zgroups/zg1/aresources/ar1$details' MUST return a
+      │     │  │        non-empty body
+      │     │  └─ PASS: 'GET /zgroups/zg1/aresources/ar1$details' MUST return a
+      │     │           JSON body
+      │     ├─ PASS: "aresourceid" (ar1) MUST = "ar1"
+      │     ├─ PASS: "self"
+      │     │        (http://localhost:8181/zgroups/zg1/aresources/ar1$details)
+      │     │        MUST >=
+      │     │        "http://localhost:8181/zgroups/zg1/aresources/ar1"
+      │     ├─ PASS: "xid" (/zgroups/zg1/aresources/ar1) MUST =
+      │     │        "/zgroups/zg1/aresources/ar1"
+      │     ├─ PASS: "epoch" (1) MUST >= 0
+      │     ├─ PASS: "name" MAY be present, and is absent
+      │     ├─ PASS: "description" MAY be present, and is absent
+      │     ├─ PASS: "documentation" MAY be present, and is absent
+      │     ├─ PASS: "icon" MUST != "" (if present), and is absent
+      │     ├─ PASS: "labels" MAY be present, and is absent
+      │     ├─ PASS: "createdat" (2026-12-31T16:43:55.620994526Z) MUST =
+      │     │        "<timestamp>"
+      │     └─ PASS: "modifiedat" (2026-12-31T16:43:55.620994526Z) MUST =
+      │              "<timestamp>"
+      └─ PASS: Resource Type: zresources
+         ├─ PASS: GET /zgroups/zg1/zresources
+         │  ├─ PASS: 'GET /zgroups/zg1/zresources' MUST return 200
+         │  ├─ PASS: 'GET /zgroups/zg1/zresources' MUST return a non-empty
+         │  │        body
+         │  └─ PASS: 'GET /zgroups/zg1/zresources' MUST return a JSON body
+         ├─ PASS: "zr1" MUST match "^[a-zA-Z0-9_][a-zA-Z0-9-\\._~:@]{0,127}$"
+         ├─ PASS: Value of "zr1" MUST NOT be nil
+         └─ PASS: Resource: zr1
+            ├─ PASS: GET /zgroups/zg1/zresources/zr1$details
+            │  ├─ PASS: 'GET /zgroups/zg1/zresources/zr1$details' MUST return
+            │  │        200
+            │  ├─ PASS: 'GET /zgroups/zg1/zresources/zr1$details' MUST return a
+            │  │        non-empty body
+            │  └─ PASS: 'GET /zgroups/zg1/zresources/zr1$details' MUST return a
+            │           JSON body
+            ├─ PASS: "zresourceid" (zr1) MUST = "zr1"
+            ├─ PASS: "self"
+            │        (http://localhost:8181/zgroups/zg1/zresources/zr1$details)
+            │        MUST >=
+            │        "http://localhost:8181/zgroups/zg1/zresources/zr1"
+            ├─ PASS: "xid" (/zgroups/zg1/zresources/zr1) MUST =
+            │        "/zgroups/zg1/zresources/zr1"
+            ├─ PASS: "epoch" (1) MUST >= 0
+            ├─ PASS: "name" MAY be present, and is absent
+            ├─ PASS: "description" MAY be present, and is absent
+            ├─ PASS: "documentation" MAY be present, and is absent
+            ├─ PASS: "icon" MUST != "" (if present), and is absent
+            ├─ PASS: "labels" MAY be present, and is absent
+            ├─ PASS: "createdat" (2026-12-31T16:43:55.620994526Z) MUST =
+            │        "<timestamp>"
+            └─ PASS: "modifiedat" (2026-12-31T16:43:55.620994526Z) MUST =
+                     "<timestamp>"
+Pass: 242   Fail: 0   Warn: 0   Skip: 3
 `, "", 0)
 
 	XCLI(t, "conform -d2 "+target, "",
-		`PASS: http://localhost:8181 (skip:7)
+		`PASS: http://localhost:8181 (skip:4)
 ├─ PASS: Sniff
 ├─ PASS: Model
 ├─ PASS: Capabilities
 ├─ PASS: Registry
-├─ SKIP: Groups (skip:2)
-├─ PASS: Resources (skip:3)
-├─ PASS: Filter (skip:1)
+├─ PASS: Groups (skip:1)
+├─ PASS: Resources (skip:2)
+├─ PASS: Filter
 └─ SKIP: Mutations (skip:1)
-Pass: 248   Fail: 0   Warn: 0   Skip: 7
+Pass: 260   Fail: 0   Warn: 0   Skip: 4
 `, "", 0)
 
 	XCLI(t, "conform --run all -d2 "+target, "",
-		`PASS: http://localhost:8181 (skip:7)
+		`PASS: http://localhost:8181 (skip:4)
 ├─ PASS: Sniff
 ├─ PASS: Model
 ├─ PASS: Capabilities
 ├─ PASS: Registry
-├─ SKIP: Groups (skip:2)
-├─ PASS: Resources (skip:3)
-├─ PASS: Filter (skip:1)
+├─ PASS: Groups (skip:1)
+├─ PASS: Resources (skip:2)
+├─ PASS: Filter
 └─ SKIP: Mutations (skip:1)
-Pass: 248   Fail: 0   Warn: 0   Skip: 7
+Pass: 260   Fail: 0   Warn: 0   Skip: 4
 `, "", 0)
 }
 
@@ -3740,8 +4007,8 @@ Pass: 6   Fail: 0   Warn: 0   Skip: 0
 
 	XCLI(t, "conform --allow-mutations -d1 "+
 		"http://localhost:8282/conform", "",
-		`PASS: http://localhost:8282/conform (skip:10)
-Pass: 60   Fail: 0   Warn: 0   Skip: 10
+		`PASS: http://localhost:8282/conform (skip:6)
+Pass: 60   Fail: 0   Warn: 0   Skip: 6
 `, "", 0).
 		ExpectCount(clog, "Request: PUT ", 0).
 		ExpectCount(clog, "Request: DELETE ", 0)
@@ -3794,15 +4061,15 @@ Pass: 60   Fail: 0   Warn: 0   Skip: 10
 `)
 
 		XCLI(t, "conform --run mutations --allow-mutations -d3 "+target, "",
-			`PASS: http://localhost:8181 (skip:2)
-└─ PASS: Mutations (skip:2)
+			`PASS: http://localhost:8181 (skip:1)
+└─ PASS: Mutations (skip:1)
    ├─ PASS: Model
-   ├─ PASS: Capabilities (skip:2)
+   ├─ PASS: Capabilities (skip:1)
    ├─ PASS: Confirm target Group is absent
    ├─ PASS: Create run-owned Group
    ├─ PASS: Read run-owned Group
    └─ PASS: Clean up run-owned Group
-Pass: 73   Fail: 0   Warn: 0   Skip: 2
+Pass: 73   Fail: 0   Warn: 0   Skip: 1
 `, "", 0)
 
 		expectedCollection := `{
@@ -3836,8 +4103,8 @@ Pass: 73   Fail: 0   Warn: 0   Skip: 2
 
 		XCLI(t,
 			"conform --run all --allow-mutations -d1 "+target,
-			"", `PASS: http://localhost:8181 (skip:5)
-Pass: 134   Fail: 0   Warn: 0   Skip: 5
+			"", `PASS: http://localhost:8181 (skip:4)
+Pass: 135   Fail: 0   Warn: 0   Skip: 4
 `, "", 0).
 			ExpectCount(clog, "Request: PUT ", 1).
 			ExpectCount(clog, "Request: DELETE ", 1)
@@ -3881,15 +4148,15 @@ Pass: 134   Fail: 0   Warn: 0   Skip: 5
 `)
 
 		XCLI(t, "conform --run mutations --allow-mutations -d3 "+target, "",
-			`PASS: http://localhost:8181 (skip:2)
-└─ PASS: Mutations (skip:2)
+			`PASS: http://localhost:8181 (skip:1)
+└─ PASS: Mutations (skip:1)
    ├─ PASS: Model
-   ├─ PASS: Capabilities (skip:2)
+   ├─ PASS: Capabilities (skip:1)
    ├─ PASS: Confirm target Group is absent
    ├─ PASS: Create run-owned Group
    ├─ PASS: Read run-owned Group
    └─ PASS: Clean up run-owned Group
-Pass: 73   Fail: 0   Warn: 0   Skip: 2
+Pass: 73   Fail: 0   Warn: 0   Skip: 1
 `, "", 0)
 
 		XHTTP(t, reg, "GET", "/dirs", "", 200, "{}\n")
@@ -3906,13 +4173,13 @@ Pass: 73   Fail: 0   Warn: 0   Skip: 2
 		{
 			name:    "entities are read only",
 			mutable: false,
-			reason:  "Registry entities are not advertised as mutable - leaving",
+			reason:  "Registry entities are not advertised as mutable - skipping",
 		},
 		{
 			name:     "model has no Group Types",
 			mutable:  true,
 			noGroups: true,
-			reason:   "No Group Type supports run-owned creation - leaving",
+			reason:   "No Group Type supports run-owned creation - skipping",
 			detail:   "The model defines no Group Types.",
 		},
 		{
@@ -3925,7 +4192,7 @@ Pass: 73   Fail: 0   Warn: 0   Skip: 2
               "required": true
             }
           }`,
-			reason: "No Group Type supports run-owned creation - leaving",
+			reason: "No Group Type supports run-owned creation - skipping",
 			detail: `Group Type "dirs" requires client attribute(s) with no ` +
 				`default: name.`,
 		},
@@ -4057,10 +4324,10 @@ Pass: 73   Fail: 0   Warn: 0   Skip: 2
 `)
 			}
 
-			expected := `PASS: http://localhost:8181 (skip:4)
-└─ SKIP: Mutations (skip:4)
+			expected := `PASS: http://localhost:8181 (skip:2)
+└─ SKIP: Mutations (skip:2)
    ├─ PASS: Model
-   ├─ PASS: Capabilities (skip:2)
+   ├─ PASS: Capabilities (skip:1)
    │  ├─ PASS: Retrieving capabilities
    │  ├─ PASS: capabilities.available MUST include "capabilities"
    │  ├─ PASS: capabilities.available MUST include "entities"
@@ -4070,17 +4337,17 @@ Pass: 73   Fail: 0   Warn: 0   Skip: 2
    │  ├─ PASS: Parsing capabilities MUST work
    │  ├─ PASS: GET /
    │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
-   │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
-   │  │  └─ SKIP: ?inline not supported
+   │  ├─ SKIP: Testing ?inline=capabilities (skip:1)
+   │  │  └─ ?inline not supported
    │  └─ PASS: Parsing Capabilities MUST work
-   └─ SKIP: ` + test.reason + `
-Pass: 30   Fail: 0   Warn: 0   Skip: 4
+   └─ ` + test.reason + `
+Pass: 30   Fail: 0   Warn: 0   Skip: 2
 `
 			if test.detail != "" {
-				expected = `PASS: http://localhost:8181 (skip:3)
-└─ SKIP: Mutations (skip:3)
+				expected = `PASS: http://localhost:8181 (skip:2)
+└─ SKIP: Mutations (skip:2)
    ├─ PASS: Model
-   ├─ PASS: Capabilities (skip:2)
+   ├─ PASS: Capabilities (skip:1)
    │  ├─ PASS: Retrieving capabilities
    │  ├─ PASS: capabilities.available MUST include "capabilities"
    │  ├─ PASS: capabilities.available MUST include "entities"
@@ -4090,14 +4357,14 @@ Pass: 30   Fail: 0   Warn: 0   Skip: 4
    │  ├─ PASS: Parsing capabilities MUST work
    │  ├─ PASS: GET /
    │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
-   │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
-   │  │  └─ SKIP: ?inline not supported
+   │  ├─ SKIP: Testing ?inline=capabilities (skip:1)
+   │  │  └─ ?inline not supported
    │  └─ PASS: Parsing Capabilities MUST work
    ├─ Mutation tests require a Group Type whose client-required attributes all
    │  have server defaults.
    ├─ ` + test.detail + `
    └─ ` + test.reason + `
-Pass: 30   Fail: 0   Warn: 0   Skip: 3
+Pass: 30   Fail: 0   Warn: 0   Skip: 2
 `
 			}
 			XCLI(t, "conform --run mutations --allow-mutations --skips -d3 "+
@@ -4203,10 +4470,10 @@ func TestXRConformMutationCleanupOutput(t *testing.T) {
 				XEqual(t, "Run-owned Group GET requests", gotGroupGets, 2)
 				XEqual(t, "Cleanup DELETE requests", gotDeletes, 0)
 
-				expected := `FAIL: http://mutation-test (skip:2)
-└─ FAIL: Mutations (skip:2)
+				expected := `FAIL: http://mutation-test (skip:1)
+└─ FAIL: Mutations (skip:1)
    ├─ PASS: Model
-   ├─ PASS: Capabilities (skip:2)
+   ├─ PASS: Capabilities (skip:1)
    ├─ PASS: Confirm target Group is absent
    ├─ PASS: Create run-owned Group
    ├─ PASS: Read run-owned Group
@@ -4216,7 +4483,7 @@ func TestXRConformMutationCleanupOutput(t *testing.T) {
       ├─ HTTP body: cleanup unavailable
 ` + "      │  \n" + `      ├─ FAIL: Cleanup GET MUST return 200
       └─ Run-owned Group may remain: /dirs/xr-conform-RUN
-Pass: 59   Fail: 4   Warn: 0   Skip: 2
+Pass: 59   Fail: 4   Warn: 0   Skip: 1
 `
 				if output == "json" {
 					expected = expectedOutput(t,
@@ -4387,10 +4654,10 @@ Pass: 6   Fail: 0   Warn: 0   Skip: 0
 func TestXRConformRepeatedTargetsUseFreshRegistries(t *testing.T) {
 	const target = "http://localhost:8282/conform"
 	cliResult := XCLI(t, "conform --run registry --skips -vvv "+target+" "+target, "",
-		`PASS: http://localhost:8282/conform (skip:2)
-└─ PASS: Registry (skip:2)
+		`PASS: http://localhost:8282/conform (skip:1)
+└─ PASS: Registry (skip:1)
    ├─ PASS: Model
-   ├─ PASS: Capabilities (skip:2)
+   ├─ PASS: Capabilities (skip:1)
    │  ├─ PASS: Retrieving capabilities
    │  ├─ PASS: capabilities.available MUST include "capabilities"
    │  ├─ PASS: capabilities.available MUST include "entities"
@@ -4400,11 +4667,11 @@ func TestXRConformRepeatedTargetsUseFreshRegistries(t *testing.T) {
    │  ├─ PASS: Parsing capabilities MUST work
    │  ├─ PASS: GET /
    │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
-   │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
-   │  │  └─ SKIP: ?inline not supported
+   │  ├─ SKIP: Testing ?inline=capabilities (skip:1)
+   │  │  └─ ?inline not supported
    │  └─ PASS: Parsing Capabilities MUST work
    ├─ PASS: GET /
-   ├─ PASS: "specversion" (1.0-rc4) MUST > "1.0"
+   ├─ PASS: "specversion" (`+SPECVERSION+`) MUST > "1.0"
    ├─ PASS: "registryid" (conform) MUST != ""
    ├─ PASS: "self" (http://localhost:8282/conform/) MUST != ""
    ├─ PASS: "shortself" MUST NOT be present, and isn't
@@ -4420,12 +4687,12 @@ func TestXRConformRepeatedTargetsUseFreshRegistries(t *testing.T) {
    ├─ PASS: "capabilities" MUST NOT be present, and isn't
    ├─ PASS: "model" MUST NOT be present, and isn't
    └─ PASS: "modelsource" MUST NOT be present, and isn't
-Pass: 51   Fail: 0   Warn: 0   Skip: 2
+Pass: 51   Fail: 0   Warn: 0   Skip: 1
 
-PASS: http://localhost:8282/conform (skip:2)
-└─ PASS: Registry (skip:2)
+PASS: http://localhost:8282/conform (skip:1)
+└─ PASS: Registry (skip:1)
    ├─ PASS: Model
-   ├─ PASS: Capabilities (skip:2)
+   ├─ PASS: Capabilities (skip:1)
    │  ├─ PASS: Retrieving capabilities
    │  ├─ PASS: capabilities.available MUST include "capabilities"
    │  ├─ PASS: capabilities.available MUST include "entities"
@@ -4435,11 +4702,11 @@ PASS: http://localhost:8282/conform (skip:2)
    │  ├─ PASS: Parsing capabilities MUST work
    │  ├─ PASS: GET /
    │  ├─ PASS: 'GET /' MUST NOT include 'capabilities' attribute
-   │  ├─ SKIP: Testing ?inline=capabilities (skip:2)
-   │  │  └─ SKIP: ?inline not supported
+   │  ├─ SKIP: Testing ?inline=capabilities (skip:1)
+   │  │  └─ ?inline not supported
    │  └─ PASS: Parsing Capabilities MUST work
    ├─ PASS: GET /
-   ├─ PASS: "specversion" (1.0-rc4) MUST > "1.0"
+   ├─ PASS: "specversion" (`+SPECVERSION+`) MUST > "1.0"
    ├─ PASS: "registryid" (conform) MUST != ""
    ├─ PASS: "self" (http://localhost:8282/conform/) MUST != ""
    ├─ PASS: "shortself" MUST NOT be present, and isn't
@@ -4455,7 +4722,7 @@ PASS: http://localhost:8282/conform (skip:2)
    ├─ PASS: "capabilities" MUST NOT be present, and isn't
    ├─ PASS: "model" MUST NOT be present, and isn't
    └─ PASS: "modelsource" MUST NOT be present, and isn't
-Pass: 51   Fail: 0   Warn: 0   Skip: 2
+Pass: 51   Fail: 0   Warn: 0   Skip: 1
 `, `*`, 0)
 
 	for _, check := range []struct {
@@ -4489,7 +4756,7 @@ func TestXRConformMalformedCapabilitiesRenderCompleteResult(t *testing.T) {
    │  ├─ PASS: 'GET /' MUST return a non-empty body
    │  └─ PASS: 'GET /' MUST return a JSON body
    ├─ ==== PASSing tests ====
-   ├─ PASS: "specversion" (1.0-rc4) MUST = "1.0-rc4"
+   ├─ PASS: "specversion" (`+SPECVERSION+`) MUST = "`+SPECVERSION+`"
    ├─ PASS: "registryid" (conform-error) MUST != ""
    ├─ PASS: "self" (http://localhost:8282/conform-error/) MUST != ""
    ├─ PASS: "xid" (/) MUST = "/"
@@ -4511,14 +4778,14 @@ func TestXRConformFailureExitCode(t *testing.T) {
 └─ FAIL: TDDepFail
    ├─ FAIL: TDInitFail
    │  └─ FAIL: Init
-   └─ Dependency "TDInitFail" failed, leaving
+   └─ Dependency "TDInitFail" failed, stopping
 Pass: 0   Fail: 4   Warn: 0   Skip: 0
 
 FAIL: http://two.example
 └─ FAIL: TDDepFail
    ├─ FAIL: TDInitFail
    │  └─ FAIL: Init
-   └─ Dependency "TDInitFail" failed, leaving
+   └─ Dependency "TDInitFail" failed, stopping
 Pass: 0   Fail: 4   Warn: 0   Skip: 0
 `, "", 1)
 
@@ -4574,7 +4841,7 @@ func TestXRConformBasic(t *testing.T) {
 ├─ PASS: Resources
 ├─ PASS: Filter
 └─ SKIP: Mutations (skip:1)
-Pass: 127   Fail: 0   Warn: 0   Skip: 1
+Pass: 130   Fail: 0   Warn: 0   Skip: 1
 `, ``, 0)
 
 	XCLI(t, "conform --run TDAllPass -d0", "", `PASS: http://localhost:8181
@@ -4603,7 +4870,7 @@ Pass: 18   Fail: 0   Warn: 0   Skip: 0
 └─ FAIL: TDDepFail
    ├─ FAIL: TDInitFail
    │  └─ FAIL: Init
-   └─ Dependency "TDInitFail" failed, leaving
+   └─ Dependency "TDInitFail" failed, stopping
 Pass: 0   Fail: 4   Warn: 0   Skip: 0
 `, ``, 1)
 
@@ -4631,12 +4898,12 @@ Pass: 0   Fail: 4   Warn: 0   Skip: 0
    │  ├─ FAIL: TDLevel3DepF
    │  │  ├─ FAIL: TDInitFail
    │  │  │  └─ FAIL: Init
-   │  │  └─ Dependency "TDInitFail" failed, leaving
-   │  └─ Dependency "TDLevel3DepF" failed, leaving
+   │  │  └─ Dependency "TDInitFail" failed, stopping
+   │  └─ Dependency "TDLevel3DepF" failed, stopping
    ├─ FAIL: TDLevel2DepF
    │  └─ FAIL: TDLevel3DepF
    │     ├─ FAIL: TDInitFail (cached)
-   │     └─ Dependency "TDInitFail" failed, leaving
+   │     └─ Dependency "TDInitFail" failed, stopping
    ├─ PASS: TDLevel23Skip (skip:1)
    │  ├─ PASS: TDSimpleSkip (cached)
    │  ├─ PASS: TDLevel3Skip (skip:1)
@@ -4644,7 +4911,7 @@ Pass: 0   Fail: 4   Warn: 0   Skip: 0
    │  └─ PASS: Level23Skip-2PASS
    ├─ FAIL: TDDepCacheFail
    │  ├─ FAIL: TDSimpleFail (cached)
-   │  └─ Dependency "TDSimpleFail" failed, leaving
+   │  └─ Dependency "TDSimpleFail" failed, stopping
    └─ FAIL: TDLevel23Fail
       ├─ FAIL: TDLevel3Fail
       │  └─ FAIL: Level3Fail
@@ -4688,16 +4955,16 @@ Pass: 4   Fail: 3   Warn: 0   Skip: 0
    │  ├─ FAIL: TDLevel3DepF
    │  │  ├─ FAIL: TDInitFail
    │  │  │  └─ FAIL: Init
-   │  │  └─ Dependency "TDInitFail" failed, leaving
-   │  └─ Dependency "TDLevel3DepF" failed, leaving
+   │  │  └─ Dependency "TDInitFail" failed, stopping
+   │  └─ Dependency "TDLevel3DepF" failed, stopping
    ├─ FAIL: TDLevel2DepF
    │  └─ FAIL: TDLevel3DepF
    │     ├─ FAIL: TDInitFail (cached)
-   │     └─ Dependency "TDInitFail" failed, leaving
+   │     └─ Dependency "TDInitFail" failed, stopping
    ├─ PASS: TDLevel23Skip (skip:1)
    ├─ FAIL: TDDepCacheFail
    │  ├─ FAIL: TDSimpleFail (cached)
-   │  └─ Dependency "TDSimpleFail" failed, leaving
+   │  └─ Dependency "TDSimpleFail" failed, stopping
    └─ FAIL: TDLevel23Fail
       ├─ FAIL: TDLevel3Fail
       │  └─ FAIL: Level3Fail
@@ -4721,16 +4988,16 @@ Pass: 16   Fail: 17   Warn: 1   Skip: 3
    │  ├─ FAIL: TDLevel3DepF (pass:0,fail:3,warn:0,skip:0)
    │  │  ├─ FAIL: TDInitFail (pass:0,fail:2,warn:0,skip:0)
    │  │  │  └─ FAIL: Init
-   │  │  └─ Dependency "TDInitFail" failed, leaving
-   │  └─ Dependency "TDLevel3DepF" failed, leaving
+   │  │  └─ Dependency "TDInitFail" failed, stopping
+   │  └─ Dependency "TDLevel3DepF" failed, stopping
    ├─ FAIL: TDLevel2DepF (pass:0,fail:3,warn:0,skip:0)
    │  └─ FAIL: TDLevel3DepF (pass:0,fail:2,warn:0,skip:0)
    │     ├─ FAIL: TDInitFail (cached - pass:1,fail:0,warn:0,skip:0)
-   │     └─ Dependency "TDInitFail" failed, leaving
+   │     └─ Dependency "TDInitFail" failed, stopping
    ├─ PASS: TDLevel23Skip (pass:4,fail:0,warn:0,skip:1)
    ├─ FAIL: TDDepCacheFail (pass:0,fail:2,warn:0,skip:0)
    │  ├─ FAIL: TDSimpleFail (cached - pass:1,fail:0,warn:0,skip:0)
-   │  └─ Dependency "TDSimpleFail" failed, leaving
+   │  └─ Dependency "TDSimpleFail" failed, stopping
    └─ FAIL: TDLevel23Fail (pass:1,fail:3,warn:0,skip:0)
       ├─ FAIL: TDLevel3Fail (pass:0,fail:2,warn:0,skip:0)
       │  └─ FAIL: Level3Fail

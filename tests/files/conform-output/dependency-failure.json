@@ -34,7 +34,7 @@
             },
             {
               "status": "MSG",
-              "text": "Dependency \"TDInitFail\" failed, leaving"
+              "text": "Dependency \"TDInitFail\" failed, stopping"
             }
           ]
         }
@@ -76,7 +76,7 @@
             },
             {
               "status": "MSG",
-              "text": "Dependency \"TDInitFail\" failed, leaving"
+              "text": "Dependency \"TDInitFail\" failed, stopping"
             }
           ]
         }

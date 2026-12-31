@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"io"
 	"net/http"
+	"strings"
 	"testing"
 
 	. "github.com/xregistry/server/common"
@@ -10595,8 +10596,9 @@ func TestHTTPSpecVersionPatchIgnore(t *testing.T) {
 	// Patch version zero is ignored: "1.0.0-rc4" -> "1.0-rc4"
 	XHTTP(t, reg, "GET", "/capabilities?specversion=1.0.0-rc4", ``, 200, caps)
 
-	// Case-insensitive: "`+SPECVERSION+`" -> "1.0-rc4"
-	XHTTP(t, reg, "GET", "/capabilities?specversion="+SPECVERSION, ``, 200, caps)
+	// Case-insensitive: "1.0.0-RC4" -> "1.0-rc4"
+	XHTTP(t, reg, "GET", "/capabilities?specversion="+
+		strings.ToUpper(SPECVERSION), ``, 200, caps)
 
 	// Different suffix is rejected
 	XHTTP(t, reg, "GET", "/capabilities?specversion=1.0-rc1", ``, 400, `{

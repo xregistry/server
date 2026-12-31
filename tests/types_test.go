@@ -1828,7 +1828,7 @@ func TestTypesBinary(t *testing.T) {
 	XHTTP(t, reg, "PUT", "/modelsource", model, 200, model)
 
 	XHTTP(t, reg, "PATCH", "/", `{"regbin":"aGVsbG8="}`, 200, `{
-  "specversion": "1.0-rc4",
+  "specversion": "`+SPECVERSION+`4",
   "registryid": "TestTypesBinary",
   "self": "http://localhost:8181/",
   "xid": "/",
@@ -1842,7 +1842,7 @@ func TestTypesBinary(t *testing.T) {
 }
 `)
 	XHTTP(t, reg, "GET", "/?filter=regbin=aGVsbG8=", ``, 200, `{
-  "specversion": "1.0-rc4",
+  "specversion": "`+SPECVERSION+`4",
   "registryid": "TestTypesBinary",
   "self": "http://localhost:8181/",
   "xid": "/",
@@ -1856,7 +1856,7 @@ func TestTypesBinary(t *testing.T) {
 }
 `)
 	XHTTP(t, reg, "PATCH", "/", `{"regmapbin":{"k":"AA=="}}`, 200, `{
-  "specversion": "1.0-rc4",
+  "specversion": "`+SPECVERSION+`4",
   "registryid": "TestTypesBinary",
   "self": "http://localhost:8181/",
   "xid": "/",
@@ -1873,7 +1873,7 @@ func TestTypesBinary(t *testing.T) {
 }
 `)
 	XHTTP(t, reg, "PATCH", "/", `{"regbin":""}`, 200, `{
-  "specversion": "1.0-rc4",
+  "specversion": "`+SPECVERSION+`4",
   "registryid": "TestTypesBinary",
   "self": "http://localhost:8181/",
   "xid": "/",
@@ -2173,7 +2173,7 @@ func TestTypesBinaryModel(t *testing.T) {
 
 	// Default is applied when the attribute isn't specified
 	XHTTP(t, reg, "GET", "/", ``, 200, `{
-  "specversion": "1.0-rc4",
+  "specversion": "`+SPECVERSION+`",
   "registryid": "TestTypesBinaryModel",
   "self": "http://localhost:8181/",
   "xid": "/",
@@ -2186,7 +2186,7 @@ func TestTypesBinaryModel(t *testing.T) {
 
 	// Value in the enum
 	XHTTP(t, reg, "PATCH", "/", `{"bin":"AA=="}`, 200, `{
-  "specversion": "1.0-rc4",
+  "specversion": "`+SPECVERSION+`4",
   "registryid": "TestTypesBinaryModel",
   "self": "http://localhost:8181/",
   "xid": "/",

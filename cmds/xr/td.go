@@ -100,7 +100,7 @@ func (fn TestFn) Name() string {
 
 // "args" is an sprintf set of args - e.g. ["foo %d", 5] to allow for
 // dynamic naming of the new TD
-func NewTD(parent *TD, args ...any) *TD {
+func NewTD(args ...any) *TD {
 	name := ""
 
 	if len(args) > 0 {
@@ -113,7 +113,7 @@ func NewTD(parent *TD, args ...any) *TD {
 
 	newTD := &TD{
 		TestName: name,
-		Parent:   parent,
+		Parent:   nil,
 		Logs:     []*LogEntry{},
 
 		Status: PASS,
@@ -124,18 +124,24 @@ func NewTD(parent *TD, args ...any) *TD {
 		NumPass: 1,
 	}
 
-	if parent != nil {
-		newLE := &LogEntry{
-			Date:    time.Now(),
-			Type:    0,
-			Text:    "",
-			Subtest: newTD,
-		}
-		parent.Logs = append(parent.Logs, newLE)
-		parent.AddStatus(PASS)
+	return newTD
+}
 
-		newTD.Config = parent.Config
+func (td *TD) NewTD(args ...any) *TD {
+	newTD := NewTD(args...)
+
+	newTD.Parent = td
+	newTD.Config = td.Config
+
+	newLE := &LogEntry{
+		Date:    time.Now(),
+		Type:    0,
+		Text:    "",
+		Subtest: newTD,
 	}
+
+	td.Logs = append(td.Logs, newLE)
+	td.AddStatus(PASS)
 
 	return newTD
 }
@@ -432,6 +438,16 @@ func (td *TD) recordStatus(status int, args ...any) int {
 	return status
 }
 
+// IMPORTANT!!!! No args means set the status of "td", while any args
+// means we want a nested/child log entry with the passed-in status.
+// So td.Skip() will set td's status to SKIP
+// while td.Skip("hello") will NOT changes td's status directly, it'll
+// add a new log entry with a status of SKIP.
+// The pattern for setting a TD and adding a comment about "why?" is to do:
+// td.Msg("...reason...")
+// td.Skip()
+// NOT: td.Skip("...reason...")
+// Consider adding: SkipReason(args), others?
 func (td *TD) Pass(args ...any)    { td.Report(PASS, args...) }
 func (td *TD) Fail(args ...any)    { td.Report(FAIL, args...) }
 func (td *TD) FailNow(args ...any) { td.Report(FAIL, args...); td.Stop() }
@@ -465,7 +481,7 @@ func (td *TD) DependsOn(fn TestFn) {
 
 	if depStatus == FAIL {
 		td.AddStatus(FAIL)
-		td.Msg("Dependency %q failed, leaving", fn.Name())
+		td.Msg("Dependency %q failed, stopping", fn.Name())
 		td.Stop()
 	}
 }
@@ -481,7 +497,7 @@ func (td *TD) RunNamed(fnName string, fn TestFn) *TD {
 	if name == "" {
 		name = before
 	}
-	newTD := NewTD(td, name)
+	newTD := td.NewTD(name)
 
 	// Save in the cache
 	td.Config.TestRuns[fnName] = newTD
@@ -536,7 +552,7 @@ func (td *TD) MustEqual(exp any, got any, args ...any) {
 	expInt, ok1 := exp.(int)
 	gotInt, ok2 := got.(int)
 	if ok1 && ok2 && (expInt != gotInt) {
-		nTD := NewTD(td, args...)
+		nTD := td.NewTD(args...)
 		nTD.Log("Exp(%T): %d", exp, exp)
 		nTD.Log("Got(%T): %d", got, got)
 		nTD.Fail()
@@ -548,7 +564,7 @@ func (td *TD) MustEqual(exp any, got any, args ...any) {
 
 	if expJSON != gotJSON {
 		// Created nested TD to indent diff
-		nTD := NewTD(td, args...)
+		nTD := td.NewTD(args...)
 		nTD.Log("Exp(%T): %s", exp, expJSON)
 		nTD.Log("Got(%T): %s", got, gotJSON)
 		nTD.Log("Diff(exp/got): %s", Diff("Exp", expJSON, "Got", gotJSON))
@@ -786,7 +802,7 @@ func (td *TD) ShouldEqual(exp any, got any, args ...any) {
 // HTTPGetJSON records a request subtest and returns nil after a failed check.
 // FailFast still stops execution on the first failure.
 func (td *TD) HTTPGetJSON(path string) *HttpResponse {
-	nTD := NewTD(td, "GET %s", path)
+	nTD := td.NewTD("GET %s", path)
 	res, xErr := HttpDo(&HttpRequest{
 		Verb:    "GET",
 		URL:     td.GetRegistry().WithPath(path),
@@ -1268,7 +1284,7 @@ func (td *TD) ObjCheck(obj map[string]any, attr string, args ...any) {
 			/*
 				if !passed {
 					// Created nested TD to indent diff
-					nestedTD = NewTD(td)
+					nestedTD = td.NewTD()
 					expJSON := ToJSON(expAny)
 					attrJSON := ToJSON(attrAny)
 					nestedTD.Log("Exp(%T): %s", expAny, expJSON)
@@ -1384,7 +1400,7 @@ func (td *TD) ObjCheck(obj map[string]any, attr string, args ...any) {
 
 	if !passed && daType == "any" {
 		// Created nested TD to indent diff
-		nestedTD = NewTD(td)
+		nestedTD = td.NewTD()
 
 		// Special-case int so it looks nicer
 		expInt, ok1 := expAny.(int)

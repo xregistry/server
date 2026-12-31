@@ -2,10 +2,10 @@
   {
     "name": "http://localhost:8181",
     "status": "PASS",
-    "pass": 64,
+    "pass": 67,
     "fail": 0,
     "warn": 0,
-    "skip": 11,
+    "skip": 5,
     "entries": [
       {
         "subtest": {
@@ -112,7 +112,7 @@
           "pass": 17,
           "fail": 0,
           "warn": 0,
-          "skip": 2,
+          "skip": 1,
           "entries": [
             {
               "subtest": {
@@ -211,10 +211,10 @@
                 "pass": 0,
                 "fail": 0,
                 "warn": 0,
-                "skip": 2,
+                "skip": 1,
                 "entries": [
                   {
-                    "status": "SKIP",
+                    "status": "MSG",
                     "text": "?inline not supported"
                   }
                 ]
@@ -321,11 +321,11 @@
             },
             {
               "status": "PASS",
-              "text": "\"createdat\" (2026-12-31T00:31:21.26748476Z) MUST = \"\u003ctimestamp\u003e\""
+              "text": "\"createdat\" (2026-12-31T16:22:26.068248369Z) MUST = \"\u003ctimestamp\u003e\""
             },
             {
               "status": "PASS",
-              "text": "\"modifiedat\" (2026-12-31T00:31:21.267940644Z) MUST = \"\u003ctimestamp\u003e\""
+              "text": "\"modifiedat\" (2026-12-31T16:22:26.068608812Z) MUST = \"\u003ctimestamp\u003e\""
             },
             {
               "status": "PASS",
@@ -353,11 +353,11 @@
       {
         "subtest": {
           "name": "Groups",
-          "status": "SKIP",
-          "pass": 7,
+          "status": "PASS",
+          "pass": 8,
           "fail": 0,
           "warn": 0,
-          "skip": 2,
+          "skip": 1,
           "entries": [
             {
               "status": "PASS",
@@ -396,8 +396,20 @@
               }
             },
             {
-              "status": "SKIP",
-              "text": "No groups defined for group type \"widgets\""
+              "subtest": {
+                "name": "GroupType: widgets",
+                "status": "SKIP",
+                "pass": 0,
+                "fail": 0,
+                "warn": 0,
+                "skip": 1,
+                "entries": [
+                  {
+                    "status": "MSG",
+                    "text": "No Group instances defined - skipping"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -406,18 +418,18 @@
         "subtest": {
           "name": "Resources",
           "status": "SKIP",
-          "pass": 0,
+          "pass": 1,
           "fail": 0,
           "warn": 0,
-          "skip": 3,
+          "skip": 1,
           "entries": [
             {
-              "status": "SKIP",
+              "status": "PASS",
               "text": "Groups (cached)"
             },
             {
-              "status": "SKIP",
-              "text": "No Group Types defined - leaving"
+              "status": "MSG",
+              "text": "No eligible Group Types found - skipping"
             }
           ]
         }
@@ -426,22 +438,22 @@
         "subtest": {
           "name": "Filter",
           "status": "SKIP",
-          "pass": 1,
+          "pass": 2,
           "fail": 0,
           "warn": 0,
-          "skip": 3,
+          "skip": 1,
           "entries": [
             {
               "status": "PASS",
               "text": "Capabilities (cached)"
             },
             {
-              "status": "SKIP",
+              "status": "PASS",
               "text": "Groups (cached)"
             },
             {
-              "status": "SKIP",
-              "text": "No observable Group Types defined - leaving"
+              "status": "MSG",
+              "text": "No eligible Group Types found - skipping"
             }
           ]
         }
@@ -457,7 +469,7 @@
           "entries": [
             {
               "status": "MSG",
-              "text": "Mutation tests require --allow-mutations - leaving"
+              "text": "Mutation tests require --allow-mutations - skipping"
             }
           ]
         }

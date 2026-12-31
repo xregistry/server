@@ -5,7 +5,7 @@
     "pass": 59,
     "fail": 4,
     "warn": 0,
-    "skip": 2,
+    "skip": 1,
     "entries": [
       {
         "subtest": {
@@ -14,7 +14,7 @@
           "pass": 59,
           "fail": 3,
           "warn": 0,
-          "skip": 2,
+          "skip": 1,
           "entries": [
             {
               "subtest": {
@@ -117,7 +117,7 @@
                 "pass": 17,
                 "fail": 0,
                 "warn": 0,
-                "skip": 2,
+                "skip": 1,
                 "entries": [
                   {
                     "subtest": {
@@ -216,10 +216,10 @@
                       "pass": 0,
                       "fail": 0,
                       "warn": 0,
-                      "skip": 2,
+                      "skip": 1,
                       "entries": [
                         {
-                          "status": "SKIP",
+                          "status": "MSG",
                           "text": "?inline not supported"
                         }
                       ]
