@@ -591,7 +591,11 @@ func TestMutationsCleanup(t *testing.T) {
 			if test.withoutEpochFlag {
 				root.GetRegistry().Capabilities.Flags = nil
 			}
-			result := root.Run(ctests.Mutations)
+			var result *TD
+			CatchFailFast(func() { result = root.Run(ctests.Mutations) })
+			if result == nil {
+				result = root
+			}
 
 			mu.Lock()
 			gotMethods := strings.Join(methods, ",")

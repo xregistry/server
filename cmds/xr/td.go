@@ -375,7 +375,7 @@ func (td *TD) Expect(status int) {
 func (td *TD) Report(status int, args ...any) {
 	status = td.recordStatus(status, args...)
 	if td.Config.FailFast && status == FAIL {
-		td.Stop()
+		panic(failFastStop)
 	}
 }
 
@@ -486,21 +486,41 @@ func (td *TD) RunNamed(fnName string, fn TestFn) *TD {
 	// Save in the cache
 	td.Config.TestRuns[fnName] = newTD
 
-	// Run it and catch any panic()
-	func() {
-		defer func() {
-			if r := recover(); r != nil {
-				// Do nothing
-				// Just allow the panic() caller to exit immediately
-				if r != "stop" {
-					panic(r)
-				}
-			}
-		}()
-		fn(newTD)
-	}()
+	runCatchStop(fn, newTD)
 
 	return newTD
+}
+
+// RunInline runs fn against td itself instead of a new child TD, so fn adds
+// no level of its own (or any stats) to the results.
+func (td *TD) RunInline(fn TestFn) {
+	runCatchStop(fn, td)
+}
+
+// failFastStop is panic'd (rather than "stop") when --failfast sees a
+// failure so that it unwinds through every enclosing test instead of just
+// the failing one. Use CatchFailFast at the top to stop the whole run.
+const failFastStop = "failfast"
+
+// CatchFailFast runs fn and swallows a --failfast stop, which ends fn
+// immediately. The failure is already recorded in the TD tree.
+func CatchFailFast(fn func()) {
+	defer func() {
+		if r := recover(); r != nil && r != failFastStop {
+			panic(r)
+		}
+	}()
+	fn()
+}
+
+// runCatchStop runs fn(td) and catches any panic("stop") from td.Stop().
+func runCatchStop(fn TestFn, td *TD) {
+	defer func() {
+		if r := recover(); r != nil && r != "stop" {
+			panic(r)
+		}
+	}()
+	fn(td)
 }
 
 func (td *TD) Must(expr bool, args ...any) {

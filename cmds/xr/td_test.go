@@ -277,10 +277,12 @@ func TestTDHTTPGetJSON(t *testing.T) {
 		td.SetRegistry(reg)
 		td.Config.FailFast = true
 		continued := false
-		td.Run(func(td *TD) {
-			td.HTTPGetJSON("/widgets?filter=widgetid=NULL")
-			continued = true
-			td.HTTPGetJSON("/widgets?filter=widgetid=null")
+		CatchFailFast(func() {
+			td.Run(func(td *TD) {
+				td.HTTPGetJSON("/widgets?filter=widgetid=NULL")
+				continued = true
+				td.HTTPGetJSON("/widgets?filter=widgetid=null")
+			})
 		})
 		XEqual(t, "Root status", td.Status, FAIL)
 		XEqual(t, "Requests", requests.Load(), int32(1))
@@ -434,7 +436,8 @@ func TestFailedDependenciesPropagateConsistently(t *testing.T) {
 
 	freshRoot := newTestTD("fresh")
 	freshRoot.Config.FailFast = true
-	freshDependent := freshRoot.Run(dependencyCaller)
+	CatchFailFast(func() { freshRoot.Run(dependencyCaller) })
+	freshDependent := freshRoot.Logs[0].Subtest
 	fresh := printTD(freshRoot)
 
 	cachedRoot := newTestTD("cached")
@@ -451,9 +454,8 @@ func TestFailedDependenciesPropagateConsistently(t *testing.T) {
 	XEqual(t, "Fresh Dependent Status", freshDependent.Status, FAIL)
 	XEqual(t, "Fresh Dependency Output", fresh, `FAIL: fresh
 └─ FAIL: dependencyCaller
-   ├─ FAIL: dependencyFailure
-   │  └─ FAIL: dependency failed
-   └─ Dependency "dependencyFailure" failed, leaving
+   └─ FAIL: dependencyFailure
+      └─ FAIL: dependency failed
 Pass: 0   Fail: 4   Warn: 0   Skip: 0
 `)
 
@@ -486,6 +488,88 @@ func TestStopOnFail(t *testing.T) {
 	XEqual(t, "Status", result.Status, FAIL)
 	XEqual(t, "Deferred cleanup", deferred, true)
 	XEqual(t, "Continued after failure", continued, false)
+}
+
+func TestFailFastStopsEnclosingTests(t *testing.T) {
+	for _, failFast := range []bool{false, true} {
+		ran := []string{}
+		root := newTestTD("root")
+		root.Config.FailFast = failFast
+		var parent *TD
+		CatchFailFast(func() {
+			parent = root.Run(TestFn(func(td *TD) {
+				td.Run(TestFn(func(td *TD) {
+					ran = append(ran, "first")
+					td.Fail("boom")
+					ran = append(ran, "after-fail")
+				}))
+				ran = append(ran, "second")
+			}))
+			root.Run(TestFn(func(td *TD) { ran = append(ran, "sibling") }))
+		})
+
+		if failFast {
+			XEqual(t, "FailFast ran", ran, []string{"first"})
+			XEqual(t, "Root status", root.Status, FAIL)
+		} else {
+			XEqual(t, "Default ran", ran, []string{
+				"first", "after-fail", "second", "sibling"})
+			XEqual(t, "Parent status", parent.Status, FAIL)
+		}
+	}
+}
+
+func TestFailFastStopsInsideInlineTests(t *testing.T) {
+	ran := []string{}
+	root := newTestTD("root")
+	root.Config.FailFast = true
+	CatchFailFast(func() {
+		root.RunInline(TestFn(func(td *TD) {
+			td.Run(TestFn(func(td *TD) {
+				ran = append(ran, "first")
+				td.Fail("boom")
+			}))
+			td.Run(TestFn(func(td *TD) { ran = append(ran, "second") }))
+		}))
+		ran = append(ran, "after-inline")
+	})
+	XEqual(t, "Ran", ran, []string{"first"})
+	XEqual(t, "Status", root.Status, FAIL)
+}
+
+func TestFailFastNestedInlineAndLocalStop(t *testing.T) {
+	ran := []string{}
+	root := newTestTD("root")
+	root.Config.FailFast = true
+
+	// Plain Stop() only aborts the current test, even with FailFast
+	root.Run(TestFn(func(td *TD) {
+		td.Run(TestFn(func(td *TD) {
+			ran = append(ran, "stopped")
+			td.Stop()
+		}))
+		ran = append(ran, "after-stop")
+	}))
+	XEqual(t, "Local stop", ran, []string{"stopped", "after-stop"})
+	XEqual(t, "Local stop status", root.Status, PASS)
+
+	// A failure under a nested RunInline stops everything, siblings included
+	ran = []string{}
+	CatchFailFast(func() {
+		root.RunInline(TestFn(func(td *TD) {
+			td.RunInline(TestFn(func(td *TD) {
+				td.Run(TestFn(func(td *TD) {
+					ran = append(ran, "first")
+					td.Fail("boom")
+				}))
+				ran = append(ran, "inner-after")
+			}))
+			ran = append(ran, "outer-after")
+		}))
+		ran = append(ran, "after-inline")
+	})
+	XEqual(t, "Nested inline", ran, []string{"first"})
+	XEqual(t, "Nested status", root.Status, FAIL)
 }
 
 func TestLogHTTP(t *testing.T) {

@@ -193,18 +193,26 @@ func testServer(td *TD) {
 		runTests = []string{"All"}
 	}
 
-	for _, name := range runTests {
-		canonical, fn, ok := FindTest(name)
-		if !ok {
-			td.Fail("Unknown test: %s", name)
-			break
+	// With --failfast the first failure unwinds to here and ends the run
+	CatchFailFast(func() {
+		for _, name := range runTests {
+			canonical, fn, ok := FindTest(name)
+			if !ok {
+				td.Fail("Unknown test: %s", name)
+				return
+			}
+			if inlineTests[canonical] {
+				td.RunInline(fn)
+			} else {
+				td.RunNamed(canonical, fn)
+			}
 		}
-		result := td.RunNamed(canonical, fn)
-		if config.FailFast && result.Status == FAIL {
-			break
-		}
-	}
+	})
 }
+
+// inlineTests are grouping tests that only call other tests. They run
+// directly on the parent TD so they don't add a level to the results.
+var inlineTests = map[string]bool{"All": true}
 
 // resolveConformRunTests validates the --run values, returning their
 // canonical names without duplicates.
