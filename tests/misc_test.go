@@ -287,7 +287,7 @@ func TestMiscCORS(t *testing.T) {
 	short := reg.GetXRServerConfig().GetAsString("path.defaultreg")
 
 	XHTTP(t, reg, "GET", "/", "", 200, `{
-  "specversion": "1.0-rc4",
+  "specversion": "`+SPECVERSION+`",
   "registryid": "TestMiscCORS",
   "self": "http://localhost:8181/",
   "xid": "/",
@@ -300,7 +300,7 @@ func TestMiscCORS(t *testing.T) {
 }
 `)
 	XHTTP(t, reg, "GET", "/"+regCollectionSegment+"/"+name, "", 200, `{
-  "specversion": "1.0-rc4",
+  "specversion": "`+SPECVERSION+`",
   "registryid": "TestMiscCORS",
   "self": "http://localhost:8181/`+regCollectionSegment+`/TestMiscCORS/",
   "xid": "/",
@@ -313,7 +313,7 @@ func TestMiscCORS(t *testing.T) {
 }
 `)
 	XHTTP(t, reg, "GET", "/"+short, "", 200, `{
-  "specversion": "1.0-rc4",
+  "specversion": "`+SPECVERSION+`",
   "registryid": "TestMiscCORS",
   "self": "http://localhost:8181/`+short+`/",
   "xid": "/",

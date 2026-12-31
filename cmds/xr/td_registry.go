@@ -24,11 +24,11 @@ func (ctests *CTests) Model(td *TD) {
 		return
 	}
 
-	nTD := NewTD(td, "Parsing model MUST work")
+	nTD := td.NewTD("Parsing model MUST work")
 	model, xErr := registry.ParseModel(res.Body, (*registry.Registry)(reg))
 	nTD.NoErrorStop(xErr)
 
-	nTD = NewTD(td, "Verifying model MUST work")
+	nTD = td.NewTD("Verifying model MUST work")
 	nTD.NoError(model.Verify())
 }
 
@@ -36,12 +36,12 @@ func (ctests *CTests) Capabilities(td *TD) {
 	// td.DependsOn(ctests.Model)
 	reg := td.GetRegistry()
 
-	nTD := NewTD(td, "Retrieving capabilities")
+	nTD := td.NewTD("Retrieving capabilities")
 	_, xErr := (*registry.Registry)(reg).GetCapabilities()
 	nTD.NoError(xErr)
 
 	if reg.Capabilities == nil {
-		td.Skip("No capabilities found - leaving")
+		td.Msg("No capabilities found - skipping")
 		td.Skip()
 		return
 	}
@@ -65,7 +65,7 @@ func (ctests *CTests) Capabilities(td *TD) {
 		return
 	}
 
-	nTD = NewTD(td, "Parsing capabilities MUST work")
+	nTD = td.NewTD("Parsing capabilities MUST work")
 	_, xErr = ParseCapabilities(res1.Body)
 	nTD.NoError(xErr)
 
@@ -79,7 +79,7 @@ func (ctests *CTests) Capabilities(td *TD) {
 
 	// If ?inline is supported then make sure it's the same capabilities
 	// td.Msg("Testing ?inline=capabilities")
-	nTD = NewTD(td, "Testing ?inline=capabilities")
+	nTD = td.NewTD("Testing ?inline=capabilities")
 	if reg.Capabilities.FlagEnabled("inline") {
 		// Load from / and look for "capabilities" attribute
 		inlineRes := nTD.HTTPGetJSON("/?inline=capabilities")
@@ -95,11 +95,11 @@ func (ctests *CTests) Capabilities(td *TD) {
 		nTD.ObjReqMustEq(inlineRes.JSON, "capabilities", res1.JSON,
 			"/capabilities MUST = ?inline=capabilities")
 	} else {
-		nTD.Skip("?inline not supported")
+		nTD.Msg("?inline not supported")
 		nTD.Skip()
 	}
 
-	nTD = NewTD(td, "Parsing Capabilities MUST work")
+	nTD = td.NewTD("Parsing Capabilities MUST work")
 	_, xErr = ParseCapabilities(res1.Body) // caps, xErr := ...
 	nTD.NoError(xErr)
 
@@ -112,7 +112,7 @@ func (ctests *CTests) Capabilities(td *TD) {
 	// }
 
 	// Can't validate when on the client
-	// nTD = NewTD(td, "Capabilities MUST validate")
+	// nTD = td.NewTD("Capabilities MUST validate")
 	// nTD.NoError(caps.Validate(), "Capabilities MUST validate")
 }
 
@@ -184,7 +184,7 @@ func (ctests *CTests) Groups(td *TD) {
 	td.NoErrorStop(xErr, "Retrieving the model MUST work")
 
 	if len(reg.Model.Groups) == 0 {
-		td.Skip("No Group Types defined - leaving")
+		td.Msg("No Group Types defined - skipping")
 		td.Skip()
 		return
 	}
@@ -199,20 +199,22 @@ func (ctests *CTests) Groups(td *TD) {
 			continue
 		}
 
-		td.Log(gmPath + ":" + ToJSON(gmRes.JSON))
+		nTD := td.NewTD("GroupType: %s", groupType)
+		nTD.Log(gmPath + ":" + ToJSON(gmRes.JSON))
 
 		if len(gmRes.JSON) == 0 {
-			td.Skip("No groups defined for group type %q", groupType)
-			td.Skip()
+			nTD.Msg("No Group instances defined - skipping")
+			nTD.Skip()
+			continue
 		}
 
 		for _, id := range SortedKeys(gmRes.JSON) {
 			v := gmRes.JSON[id]
-			td.Must(reSingularID.MatchString(id), "%q MUST match %q", id,
+			nTD.Must(reSingularID.MatchString(id), "%q MUST match %q", id,
 				reSingularID)
-			td.Must(!IsNil(v), "Value of %q MUST NOT be nil", id)
+			nTD.Must(!IsNil(v), "Value of %q MUST NOT be nil", id)
 
-			gTD := NewTD(td, "Group: %s", id)
+			gTD := nTD.NewTD("Group: %s", id)
 			gPath := gmPath + "/" + id
 
 			gRes := gTD.HTTPGetJSON(gPath)
@@ -249,13 +251,13 @@ func (ctests *CTests) Filter(td *TD) {
 	reg := td.GetRegistry()
 
 	if reg.Capabilities == nil {
-		td.Skip("No capabilities found - leaving")
+		td.Msg("No capabilities found - skipping")
 		td.Skip()
 		return
 	}
 
 	if !reg.Capabilities.FlagEnabled("filter") {
-		td.Skip("?filter not supported - leaving")
+		td.Msg("?filter not supported - skipping")
 		td.Skip()
 		return
 	}
@@ -264,7 +266,7 @@ func (ctests *CTests) Filter(td *TD) {
 
 	groupPathsAny, ok := reg.GetStuff("groupPaths")
 	if !ok {
-		td.Skip("No observable Group Types defined - leaving")
+		td.Msg("No eligible Group Types found - skipping")
 		td.Skip()
 		return
 	}
@@ -272,7 +274,7 @@ func (ctests *CTests) Filter(td *TD) {
 	PanicIf(!ok, "reg.stuff.groupPaths != map[string]string")
 
 	if len(groupPaths) == 0 {
-		td.Skip("No observable Group Types defined - leaving")
+		td.Msg("No eligible Group Types found - skipping")
 		td.Skip()
 		return
 	}
@@ -293,9 +295,9 @@ func (ctests *CTests) Filter(td *TD) {
 	matchRes := td.HTTPGetJSON(matchPath)
 	if matchRes != nil {
 		td.MustEqual([]string{xid.GroupID}, SortedKeys(matchRes.JSON),
-			"'GET %s' MUST return exactly group %q", matchPath, xid.GroupID)
+			"'GET %s' MUST return exactly Group %q", matchPath, xid.GroupID)
 		td.Must(!IsNil(matchRes.JSON[xid.GroupID]),
-			"'GET %s' group %q MUST NOT be nil", matchPath, xid.GroupID)
+			"'GET %s' Group %q MUST NOT be nil", matchPath, xid.GroupID)
 	}
 
 	absentPath := collectionPath + "?filter=" + filterAttr + "=null"
@@ -312,7 +314,7 @@ func (ctests *CTests) Resources(td *TD) {
 
 	groupPathsAny, ok := reg.GetStuff("groupPaths")
 	if !ok {
-		td.Skip("No Group Types defined - leaving")
+		td.Msg("No eligible Group Types found - skipping")
 		td.Skip()
 		return
 	}
@@ -320,44 +322,51 @@ func (ctests *CTests) Resources(td *TD) {
 	PanicIf(!ok, "reg.stuff.groupPaths(%v) != map[string]string", groupPathsAny)
 
 	if len(groupPaths) == 0 {
-		td.Skip("No Group Types defined - leaving")
+		td.Msg("No eligible Group Types found - skipping")
 		td.Skip()
 		return
 	}
 
+	typesWithData := 0
 	for _, groupType := range SortedKeys(groupPaths) {
 		groupPath := groupPaths[groupType]
 		gm := reg.Model.Groups[groupType]
 
+		gTD := td.NewTD("Group Type: %s", groupType)
+
 		if len(gm.Resources) == 0 {
-			td.Skip("No Resource Types defined for %q Group Type - leaving",
-				gm.Plural)
+			gTD.Msg("No Resource Types defined - skipping")
+			gTD.Skip()
 			continue
 		}
 
 		for _, k := range SortedKeys(gm.Resources) {
 			rm := gm.Resources[k]
 
+			rtTD := gTD.NewTD("Resource Type: %s", rm.Plural)
+
 			rPath := groupPath + "/" + rm.Plural
-			rmRes := td.HTTPGetJSON(rPath)
+			rmRes := rtTD.HTTPGetJSON(rPath)
 			if rmRes == nil {
 				continue
 			}
 
-			td.Log(rPath + ":" + ToJSON(rmRes.JSON))
+			rtTD.Log(rPath + ":" + ToJSON(rmRes.JSON))
 
 			if len(rmRes.JSON) == 0 {
-				td.Skip("No resources defined for resource type  %q - leaving",
-					rm.Plural)
+				rtTD.Msg("No Resource instances defined - skipping")
+				rtTD.Skip()
+				continue
 			}
 
+			typesWithData++
 			for _, k := range SortedKeys(rmRes.JSON) {
 				v := rmRes.JSON[k]
-				td.Must(reSingularID.MatchString(k), "%q MUST match %q", k,
+				rtTD.Must(reSingularID.MatchString(k), "%q MUST match %q", k,
 					reSingularID)
-				td.Must(!IsNil(v), "Value of %q MUST NOT be nil", k)
+				rtTD.Must(!IsNil(v), "Value of %q MUST NOT be nil", k)
 
-				rTD := NewTD(td, "Resource: %s", k)
+				rTD := rtTD.NewTD("Resource: %s", k)
 				// TODO conditional $details - check xReg http headers
 				rPath := rPath + "/" + k + "$details"
 
@@ -384,8 +393,14 @@ func (ctests *CTests) Resources(td *TD) {
 				rTD.ObjReqMustEq(rRes.JSON, "createdat", "ts")
 				rTD.ObjReqMustEq(rRes.JSON, "modifiedat", "ts")
 
+				// Stop after one
 				break
 			}
 		}
+	}
+
+	if typesWithData == 0 {
+		td.Msg("No instances found - skipping")
+		td.Skip()
 	}
 }

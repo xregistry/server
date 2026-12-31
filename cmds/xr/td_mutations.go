@@ -15,7 +15,7 @@ const conformMutationEpochSentinel = "xr-conform-create-only"
 
 func (ctests *CTests) Mutations(td *TD) {
 	if !td.Config.AllowMutations {
-		td.Msg("Mutation tests require --allow-mutations - leaving")
+		td.Msg("Mutation tests require --allow-mutations - skipping")
 		td.Skip()
 		return
 	}
@@ -29,12 +29,12 @@ func (ctests *CTests) Mutations(td *TD) {
 	capabilities, xErr := registryReg.GetCapabilities()
 	td.NoErrorStop(xErr, "Retrieving capabilities MUST work")
 	if capabilities == nil {
-		td.Skip("No capabilities found - leaving")
+		td.Msg("No capabilities found - skipping")
 		td.Skip()
 		return
 	}
 	if !capabilities.IsAvailableMutable("entities") {
-		td.Skip("Registry entities are not advertised as mutable - leaving")
+		td.Msg("Registry entities are not advertised as mutable - skipping")
 		td.Skip()
 		return
 	}
@@ -49,7 +49,7 @@ func (ctests *CTests) Mutations(td *TD) {
 		for _, reason := range reasons {
 			td.Msg(reason)
 		}
-		td.Msg("No Group Type supports run-owned creation - leaving")
+		td.Msg("No Group Type supports run-owned creation - skipping")
 		td.Skip()
 		return
 	}
@@ -61,7 +61,7 @@ func (ctests *CTests) Mutations(td *TD) {
 		"epoch":                    conformMutationEpochSentinel,
 	}))
 
-	preflightTD := NewTD(td, "Confirm target Group is absent")
+	preflightTD := td.NewTD("Confirm target Group is absent")
 	preflightRes, xErr := HttpDo(&HttpRequest{
 		Verb:    "GET",
 		URL:     reg.WithPath(path),
@@ -79,7 +79,7 @@ func (ctests *CTests) Mutations(td *TD) {
 		"Preflight GET of mutation destination")
 	preflightTD.StopOnFail()
 
-	createTD := NewTD(td, "Create run-owned Group")
+	createTD := td.NewTD("Create run-owned Group")
 	confirmedCreate := (*HttpResponse)(nil)
 	defer func() {
 		if confirmedCreate == nil {
@@ -118,7 +118,7 @@ func (ctests *CTests) Mutations(td *TD) {
 		expectedURL, "Create MUST return the exact Location")
 	createTD.StopOnFail()
 
-	readTD := NewTD(td, "Read run-owned Group")
+	readTD := td.NewTD("Read run-owned Group")
 	readRes := readTD.HTTPGetJSON(path)
 	readTD.StopOnFail()
 	conformMutationGroupState(readTD, readRes, groupModel, path, id)
@@ -189,7 +189,7 @@ func conformMutationGroupState(td *TD, res *HttpResponse,
 func cleanupConformMutationGroup(td *TD, groupModel *registry.GroupModel,
 	confirmedCreate *HttpResponse, useEpochFlag bool) {
 
-	cleanupTD := NewTD(td, "Clean up run-owned Group")
+	cleanupTD := td.NewTD("Clean up run-owned Group")
 	idName := groupModel.Singular + "id"
 	id := confirmedCreate.JSON[idName].(string)
 	path := confirmedCreate.JSON["xid"].(string)

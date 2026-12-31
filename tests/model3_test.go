@@ -4281,7 +4281,7 @@ func TestModelAttrSerialization(t *testing.T) {
       "type": "string",
       "readonly": true,
       "required": true,
-      "default": "1.0-rc4"
+      "default": "`+SPECVERSION+`"
     },
     "registryid": {
       "name": "registryid",

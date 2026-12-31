@@ -159,7 +159,7 @@ func TestPrettyPrint(t *testing.T) {
 }
 
 func TestTDPrintUsesSuppliedWriter(t *testing.T) {
-	td := NewTD(nil, "writer")
+	td := NewTD("writer")
 	td.Pass("entry")
 
 	out := bytes.Buffer{}
@@ -324,7 +324,7 @@ func TestCapabilitiesMissingResponseStatus(t *testing.T) {
 			XEqual(t, "Requests", requests.Load(), int32(1))
 			XEqual(t, "Diagnostic",
 				td.Logs[len(td.Logs)-1].Text,
-				"No capabilities found - leaving")
+				"No capabilities found - skipping")
 		})
 	}
 }
@@ -376,7 +376,7 @@ func TestModelLeavesOperationalModelDiscoveryToRegistry(t *testing.T) {
 }
 
 func TestRunConformIsolatesOutputAndConfigState(t *testing.T) {
-	staleRun := NewTD(nil, "stale")
+	staleRun := NewTD("stale")
 	staleRun.Fail("stale failure")
 
 	reg, xErr := registry.DefineRegistry("http://stale.example", XRConfig)
@@ -442,7 +442,7 @@ func TestFailedDependenciesPropagateConsistently(t *testing.T) {
 
 	cachedRoot := newTestTD("cached")
 	// Seed the cached failure before enabling FailFast for the dependent.
-	cachedDependency := NewTD(nil, TestFn(dependencyFailure).Name())
+	cachedDependency := NewTD(TestFn(dependencyFailure).Name())
 	cachedDependency.Fail("dependency failed")
 	cachedRoot.Config.FailFast = true
 	cachedRoot.Config.TestRuns[TestFn(dependencyFailure).Name()] =
@@ -464,7 +464,7 @@ Pass: 0   Fail: 4   Warn: 0   Skip: 0
 	XEqual(t, "Cached Dependency Output", cached, `FAIL: cached
 └─ FAIL: dependencyCaller
    ├─ FAIL: dependencyFailure (cached)
-   └─ Dependency "dependencyFailure" failed, leaving
+   └─ Dependency "dependencyFailure" failed, stopping
 Pass: 0   Fail: 3   Warn: 0   Skip: 0
 `)
 }
@@ -639,57 +639,57 @@ func TestLogHTTP(t *testing.T) {
 }
 
 func TestSetTDStatus(t *testing.T) {
-	td := NewTD(nil, "").Run(func(td *TD) { td.Skip() })
+	td := NewTD("").Run(func(td *TD) { td.Skip() })
 	XEqual(t, "", printTD(td), `SKIP: func1 (skip:1)
 Pass: 0   Fail: 0   Warn: 0   Skip: 1
 `)
 
-	td = NewTD(nil, "").Run(func(td *TD) { td.Fail(); td.Skip() })
+	td = NewTD("").Run(func(td *TD) { td.Fail(); td.Skip() })
 	XEqual(t, "", printTD(td), `FAIL: func2
 Pass: 0   Fail: 1   Warn: 0   Skip: 0
 `)
 
-	td = NewTD(nil, "").Run(func(td *TD) { td.Fail(); td.Warn() })
+	td = NewTD("").Run(func(td *TD) { td.Fail(); td.Warn() })
 	XEqual(t, "", printTD(td), `FAIL: func3
 Pass: 0   Fail: 1   Warn: 0   Skip: 0
 `)
 
-	td = NewTD(nil, "").Run(func(td *TD) { td.Fail(); td.Pass() })
+	td = NewTD("").Run(func(td *TD) { td.Fail(); td.Pass() })
 	XEqual(t, "", printTD(td), `FAIL: func4
 Pass: 0   Fail: 1   Warn: 0   Skip: 0
 `)
 
-	td = NewTD(nil, "").Run(func(td *TD) { td.Warn(); td.Skip() })
+	td = NewTD("").Run(func(td *TD) { td.Warn(); td.Skip() })
 	XEqual(t, "", printTD(td), `WARN: func5 (warn:1)
 Pass: 0   Fail: 0   Warn: 1   Skip: 0
 `)
 
-	td = NewTD(nil, "").Run(func(td *TD) { td.Warn(); td.Fail() })
+	td = NewTD("").Run(func(td *TD) { td.Warn(); td.Fail() })
 	XEqual(t, "", printTD(td), `FAIL: func6
 Pass: 0   Fail: 1   Warn: 0   Skip: 0
 `)
 
-	td = NewTD(nil, "").Run(func(td *TD) { td.Warn(); td.Skip() })
+	td = NewTD("").Run(func(td *TD) { td.Warn(); td.Skip() })
 	XEqual(t, "", printTD(td), `WARN: func7 (warn:1)
 Pass: 0   Fail: 0   Warn: 1   Skip: 0
 `)
 
-	td = NewTD(nil, "").Run(func(td *TD) { td.Warn(); td.Pass() })
+	td = NewTD("").Run(func(td *TD) { td.Warn(); td.Pass() })
 	XEqual(t, "", printTD(td), `WARN: func8 (warn:1)
 Pass: 0   Fail: 0   Warn: 1   Skip: 0
 `)
 
-	td = NewTD(nil, "").Run(func(td *TD) { td.Skip(); td.Fail() })
+	td = NewTD("").Run(func(td *TD) { td.Skip(); td.Fail() })
 	XEqual(t, "", printTD(td), `FAIL: func9
 Pass: 0   Fail: 1   Warn: 0   Skip: 0
 `)
 
-	td = NewTD(nil, "").Run(func(td *TD) { td.Skip(); td.Warn() })
+	td = NewTD("").Run(func(td *TD) { td.Skip(); td.Warn() })
 	XEqual(t, "", printTD(td), `WARN: func10 (warn:1)
 Pass: 0   Fail: 0   Warn: 1   Skip: 0
 `)
 
-	td = NewTD(nil, "").Run(func(td *TD) { td.Skip(); td.Pass() })
+	td = NewTD("").Run(func(td *TD) { td.Skip(); td.Pass() })
 	XEqual(t, "", printTD(td), `SKIP: func11 (skip:1)
 Pass: 0   Fail: 0   Warn: 0   Skip: 1
 `)
@@ -706,7 +706,7 @@ func dependencyCaller(td *TD) {
 }
 
 func newTestTD(name string) *TD {
-	td := NewTD(nil, name)
+	td := NewTD(name)
 	td.Config = &TDConfig{
 		IgnoreWarn: true,
 		TestRuns:   map[string]*TD{},
@@ -721,7 +721,7 @@ func printTD(td *TD) string {
 }
 
 func cachePassedTest(td *TD, fn TestFn) {
-	cached := NewTD(nil, fn.Name())
+	cached := NewTD(fn.Name())
 	cached.Config = td.Config
 	td.Config.TestRuns[fn.Name()] = cached
 }
@@ -777,10 +777,10 @@ func TestTreeEdges(t *testing.T) {
 }
 
 func TestTDJSONPreservesOrderAndEscaping(t *testing.T) {
-	root := NewTD(nil, `root "quoted"`)
+	root := NewTD(`root "quoted"`)
 	root.Config.ShowLogs = true
 
-	child := NewTD(root, "child")
+	child := root.NewTD("child")
 	child.Pass("line\n\"value\"")
 	root.Warn("careful")
 	root.Log("<raw>")

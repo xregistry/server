@@ -120,7 +120,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 
 	// Bad type checks - always fail, not warn
 	// //////////////////////////////////////////////////
-	nTD := NewTD(td, "Bad type tests")
+	nTD := td.NewTD("Bad type tests")
 
 	nTD.Expect(FAIL)
 	nTD.ObjReqMustEq(res.JSON, "registryid", 5) // Fail: bad type
@@ -131,9 +131,9 @@ func (ctests *CTests) TDUtils(td *TD) {
 
 	// String checks
 	// //////////////////////////////////////////////////
-	nTD = NewTD(td, "String tests")
+	nTD = td.NewTD("String tests")
 
-	nnTD := NewTD(nTD, "testing RE")
+	nnTD := nTD.NewTD("testing RE")
 	// testing: RE
 	nnTD.ObjReqMustRe(res.JSON, "registryid", ".*")
 	nnTD.Expect(FAIL)
@@ -145,7 +145,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayRe(res.JSON, "registryid", ".*zBOGUSz*")
 
 	// testing: EQ & must/should/may
-	nnTD = NewTD(nTD, "testing EQ & must/should/may")
+	nnTD = nTD.NewTD("testing EQ & must/should/may")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustEq(res.JSON, "registryid", "hi") // Fail
 	nnTD.Expect(WARN)
@@ -155,14 +155,14 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjCheck(res.JSON, "registryid", TD_REQUIRED, TD_EQ, "hi") // def=MUST
 
 	// testing: NE
-	nnTD = NewTD(nTD, "testing NE")
+	nnTD = nTD.NewTD("testing NE")
 	nnTD.ObjReqMustNe(res.JSON, "registryid", "")
 	nnTD.ObjReqMustNe(res.JSON, "registryid", "hi")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustNe(res.JSON, "registryid", "TestXRConformBasic") // Fail
 
 	// testing: LT
-	nnTD = NewTD(nTD, "testing LT")
+	nnTD = nTD.NewTD("testing LT")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustLt(res.JSON, "registryid", "") // Fail
 	nnTD.ObjReqMustLt(res.JSON, "registryid", "ZZ")
@@ -170,14 +170,14 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMustLt(res.JSON, "registryid", "TestXRConformBasic") // Fail
 
 	// testing: LE
-	nnTD = NewTD(nTD, "testing LE")
+	nnTD = nTD.NewTD("testing LE")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustLe(res.JSON, "registryid", "") // Fail
 	nnTD.ObjReqMustLe(res.JSON, "registryid", "ZZ")
 	nnTD.ObjReqMustLe(res.JSON, "registryid", "TestXRConformBasic")
 
 	// testing: GT
-	nnTD = NewTD(nTD, "testing GT")
+	nnTD = nTD.NewTD("testing GT")
 	nnTD.ObjReqMustGt(res.JSON, "registryid", "")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustGt(res.JSON, "registryid", "ZZ") // Fail
@@ -185,14 +185,14 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMustGt(res.JSON, "registryid", "TestXRConformBasic") // Fail
 
 	// testing: GE
-	nnTD = NewTD(nTD, "testing GE")
+	nnTD = nTD.NewTD("testing GE")
 	nnTD.ObjReqMustGe(res.JSON, "registryid", "")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustGe(res.JSON, "registryid", "ZZ") // Fail
 	nnTD.ObjReqMustGe(res.JSON, "registryid", "TestXRConformBasic")
 
 	// testing: EXIST
-	nnTD = NewTD(nTD, "testing EXIST")
+	nnTD = nTD.NewTD("testing EXIST")
 	nnTD.ObjCheck(res.JSON, "registryid", TD_MUST, TD_EXIST)
 	nnTD.Expect(FAIL)
 	nnTD.ObjCheck(res.JSON, "name", TD_MUST, TD_EXIST) // Fail: must exist
@@ -200,7 +200,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjCheck(res.JSON, "registryid", TD_EXIST, 5) // Fail: bad type
 
 	// testing: OPTIONAL
-	nnTD = NewTD(nTD, "testing OPTIONAL")
+	nnTD = nTD.NewTD("testing OPTIONAL")
 	nnTD.ObjOptMustEq(res.JSON, "registryid", "TestXRConformBasic")
 	nnTD.Expect(FAIL)
 	nnTD.ObjOptMustEq(res.JSON, "registryid", "")
@@ -210,7 +210,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjOptMustNe(res.JSON, "name", "")
 
 	// testing: REQUIRED
-	nnTD = NewTD(nTD, "testing REQUIRED")
+	nnTD = nTD.NewTD("testing REQUIRED")
 	nnTD.ObjReqMustNe(res.JSON, "registryid", "")
 	nnTD.ObjReqMustEq(res.JSON, "registryid", "TestXRConformBasic")
 	nnTD.Expect(FAIL)
@@ -218,9 +218,9 @@ func (ctests *CTests) TDUtils(td *TD) {
 
 	// Timestamp checks
 	// //////////////////////////////////////////////////
-	nTD = NewTD(td, "Timestamp testsQ")
+	nTD = td.NewTD("Timestamp testsQ")
 	// testing: EQ
-	nnTD = NewTD(nTD, "EQ")
+	nnTD = nTD.NewTD("EQ")
 	nnTD.ObjReqMustEq(res.JSON, "createdat", "ts")
 	nnTD.ObjReqShouldEq(res.JSON, "createdat", "ts")
 	nnTD.ObjReqMayEq(res.JSON, "createdat", "ts")
@@ -248,7 +248,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.Expect(FAIL) // optional description isn't a TS
 	nnTD.ObjReqMustEq(res.JSON, "description", "ts")
 
-	nnTD = NewTD(nTD, "NE")
+	nnTD = nTD.NewTD("NE")
 	// testing: NE
 	nnTD.ObjReqMustNe(res.JSON, "createdat", "2026-01-01T12:00:00Z")
 	nnTD.Expect(FAIL)
@@ -278,7 +278,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayNe(res.JSON, "foo", "YYYY-MM-DD")
 
 	// testing: LT
-	nnTD = NewTD(nTD, "LT")
+	nnTD = nTD.NewTD("LT")
 	nnTD.ObjReqMustLt(res.JSON, "createdat", "3026-01-01T12:00:00Z")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustLt(res.JSON, "createdat", "2026-01-01T12:00:00Z")
@@ -290,7 +290,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMustNe(res.JSON, "createdat", "YYYY-MM-DD")
 
 	// testing: LE
-	nnTD = NewTD(nTD, "LE")
+	nnTD = nTD.NewTD("LE")
 	nnTD.ObjReqMustLe(res.JSON, "createdat", "3026-01-01T12:00:00Z")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustLe(res.JSON, "createdat", "2026-01-01T12:00:00Z")
@@ -301,7 +301,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMustLe(res.JSON, "createdat", "YYYY-MM-DD")
 
 	// testing: GT
-	nnTD = NewTD(nTD, "GT")
+	nnTD = nTD.NewTD("GT")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustGt(res.JSON, "createdat", "3026-01-01T12:00:00Z")
 	nnTD.ObjReqMustGt(res.JSON, "createdat", "2026-01-01T12:00:00Z")
@@ -313,7 +313,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMustGt(res.JSON, "createdat", "YYYY-MM-DD")
 
 	// testing: GE
-	nnTD = NewTD(nTD, "GE")
+	nnTD = nTD.NewTD("GE")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustGe(res.JSON, "createdat", "3026-01-01T12:00:00Z")
 	nnTD.ObjReqMustGe(res.JSON, "createdat", "2026-01-01T12:00:00Z")
@@ -324,7 +324,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMustGe(res.JSON, "createdat", "YYYY-MM-DD")
 
 	// testing: OPTIONAL
-	nnTD = NewTD(nTD, "OPTIONAL")
+	nnTD = nTD.NewTD("OPTIONAL")
 	nnTD.ObjOptMustEq(res.JSON, "createdat", "ts")
 	nnTD.ObjOptMustEq(res.JSON, "createdat", res.JSON["createdat"])
 	nnTD.Expect(FAIL)
@@ -335,10 +335,10 @@ func (ctests *CTests) TDUtils(td *TD) {
 
 	// Int checks
 	// //////////////////////////////////////////////////
-	nTD = NewTD(td, "Int checks")
+	nTD = td.NewTD("Int checks")
 
 	// testing: EQ
-	nnTD = NewTD(nTD, "EQ")
+	nnTD = nTD.NewTD("EQ")
 	nnTD.ObjReqMustEq(res.JSON, "epoch", res.JSON["epoch"])
 	nnTD.ObjReqShouldEq(res.JSON, "epoch", res.JSON["epoch"])
 	nnTD.ObjReqMayEq(res.JSON, "epoch", res.JSON["epoch"])
@@ -357,7 +357,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMustEq(res.JSON, "xid", 1)
 
 	// testing: NE
-	nnTD = NewTD(nTD, "NE")
+	nnTD = nTD.NewTD("NE")
 	nnTD.ObjReqMustNe(res.JSON, "epoch", 0)
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustNe(res.JSON, "epoch", res.JSON["epoch"])
@@ -370,7 +370,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayNe(res.JSON, "epoch", res.JSON["epoch"])
 
 	// testing: LT
-	nnTD = NewTD(nTD, "LT")
+	nnTD = nTD.NewTD("LT")
 	nnTD.ObjReqMustLt(res.JSON, "epoch", 100000)
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustLt(res.JSON, "epoch", 0)
@@ -383,7 +383,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayLt(res.JSON, "epoch", 0)
 
 	// testing: LE
-	nnTD = NewTD(nTD, "LE")
+	nnTD = nTD.NewTD("LE")
 	nnTD.ObjReqMustLe(res.JSON, "epoch", 100000)
 	nnTD.ObjReqMustLe(res.JSON, "epoch", res.JSON["epoch"])
 	nnTD.Expect(FAIL)
@@ -399,7 +399,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayLe(res.JSON, "epoch", 0)
 
 	// testing: GT
-	nnTD = NewTD(nTD, "GT")
+	nnTD = nTD.NewTD("GT")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustGt(res.JSON, "epoch", 10000)
 	nnTD.Expect(FAIL)
@@ -417,7 +417,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayGt(res.JSON, "epoch", 0)
 
 	// testing: GE
-	nnTD = NewTD(nTD, "GE")
+	nnTD = nTD.NewTD("GE")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustGe(res.JSON, "epoch", 10000)
 	nnTD.ObjReqMustGe(res.JSON, "epoch", res.JSON["epoch"])
@@ -433,7 +433,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayGe(res.JSON, "epoch", 0)
 
 	// testing: OPTIONAL
-	nnTD = NewTD(nTD, "OPTIONAL")
+	nnTD = nTD.NewTD("OPTIONAL")
 	nnTD.Expect(FAIL)
 	nnTD.ObjOptMustEq(res.JSON, "epoch", 10000)
 	nnTD.ObjOptMustEq(res.JSON, "epoch", res.JSON["epoch"])
@@ -443,10 +443,10 @@ func (ctests *CTests) TDUtils(td *TD) {
 
 	// Float checks
 	// //////////////////////////////////////////////////
-	nTD = NewTD(td, "Float/decimal tests")
+	nTD = td.NewTD("Float/decimal tests")
 
 	// testing: EQ
-	nnTD = NewTD(nTD, "EQ")
+	nnTD = nTD.NewTD("EQ")
 	nnTD.ObjReqMustEq(res.JSON, "dec", res.JSON["dec"])
 	nnTD.ObjReqShouldEq(res.JSON, "dec", res.JSON["dec"])
 	nnTD.ObjReqMayEq(res.JSON, "dec", res.JSON["dec"])
@@ -465,7 +465,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMustEq(res.JSON, "xid", 0.0)
 
 	// testing: NE
-	nnTD = NewTD(nTD, "NE")
+	nnTD = nTD.NewTD("NE")
 	nnTD.ObjReqMustNe(res.JSON, "dec", 0.0)
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustNe(res.JSON, "dec", res.JSON["dec"])
@@ -478,7 +478,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayNe(res.JSON, "dec", res.JSON["dec"])
 
 	// testing: LT
-	nnTD = NewTD(nTD, "LT")
+	nnTD = nTD.NewTD("LT")
 	nnTD.ObjReqMustLt(res.JSON, "dec", 100000.0)
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustLt(res.JSON, "dec", 0.0)
@@ -491,7 +491,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayLt(res.JSON, "dec", 0.0)
 
 	// testing: LE
-	nnTD = NewTD(nTD, "LE")
+	nnTD = nTD.NewTD("LE")
 	nnTD.ObjReqMustLe(res.JSON, "dec", 100000.0)
 	nnTD.ObjReqMustLe(res.JSON, "dec", res.JSON["dec"])
 	nnTD.Expect(FAIL)
@@ -507,7 +507,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayLe(res.JSON, "dec", 0.0)
 
 	// testing: GT
-	nnTD = NewTD(nTD, "GT")
+	nnTD = nTD.NewTD("GT")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustGt(res.JSON, "dec", 10000.0)
 	nnTD.Expect(FAIL)
@@ -525,7 +525,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayGt(res.JSON, "dec", 0.0)
 
 	// testing: GE
-	nnTD = NewTD(nTD, "GE")
+	nnTD = nTD.NewTD("GE")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustGe(res.JSON, "dec", 10000.0)
 	nnTD.ObjReqMustGe(res.JSON, "dec", res.JSON["dec"])
@@ -541,7 +541,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayGe(res.JSON, "dec", 0.0)
 
 	// testing: OPTIONAL
-	nnTD = NewTD(nTD, "OPTIONAL")
+	nnTD = nTD.NewTD("OPTIONAL")
 	nnTD.Expect(FAIL)
 	nnTD.ObjOptMustEq(res.JSON, "dec", 10000.0)
 	nnTD.ObjOptMustEq(res.JSON, "dec", res.JSON["dec"])
@@ -551,10 +551,10 @@ func (ctests *CTests) TDUtils(td *TD) {
 
 	// Bool checks
 	// //////////////////////////////////////////////////
-	nTD = NewTD(td, "Bool checks")
+	nTD = td.NewTD("Bool checks")
 
 	// testing: EQ
-	nnTD = NewTD(nTD, "EQ")
+	nnTD = nTD.NewTD("EQ")
 	nnTD.ObjReqMustEq(res.JSON, "bool", res.JSON["bool"])
 	nnTD.ObjReqShouldEq(res.JSON, "bool", res.JSON["bool"])
 	nnTD.ObjReqMayEq(res.JSON, "bool", res.JSON["bool"])
@@ -573,7 +573,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMustEq(res.JSON, "xid", true)
 
 	// testing: NE
-	nnTD = NewTD(nTD, "NE")
+	nnTD = nTD.NewTD("NE")
 	nnTD.ObjReqMustNe(res.JSON, "bool", false)
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustNe(res.JSON, "bool", res.JSON["bool"])
@@ -586,7 +586,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayNe(res.JSON, "bool", res.JSON["bool"])
 
 	// testing: LT
-	nnTD = NewTD(nTD, "LT")
+	nnTD = nTD.NewTD("LT")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustLt(res.JSON, "bool", false)
 	nnTD.Expect(FAIL)
@@ -601,7 +601,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayLt(res.JSON, "bool", true)
 
 	// testing: LE
-	nnTD = NewTD(nTD, "LE")
+	nnTD = nTD.NewTD("LE")
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustLe(res.JSON, "bool", false)
 	nnTD.ObjReqMustLe(res.JSON, "bool", true)
@@ -614,7 +614,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayLe(res.JSON, "bool", true)
 
 	// testing: GT
-	nnTD = NewTD(nTD, "GT")
+	nnTD = nTD.NewTD("GT")
 	nnTD.ObjReqMustGt(res.JSON, "bool", false)
 	nnTD.Expect(FAIL)
 	nnTD.ObjReqMustGt(res.JSON, "bool", true)
@@ -627,7 +627,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayGt(res.JSON, "bool", true)
 
 	// testing: GE
-	nnTD = NewTD(nTD, "GE")
+	nnTD = nTD.NewTD("GE")
 	nnTD.ObjReqMustGe(res.JSON, "bool", false)
 	nnTD.ObjReqMustGe(res.JSON, "bool", true)
 
@@ -638,7 +638,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjReqMayGe(res.JSON, "bool", true)
 
 	// testing: OPTIONAL
-	nnTD = NewTD(nTD, "OPTIONAL")
+	nnTD = nTD.NewTD("OPTIONAL")
 	nnTD.Expect(FAIL)
 	nnTD.ObjOptMustEq(res.JSON, "bool", false)
 	nnTD.ObjOptMustEq(res.JSON, "bool", true)
@@ -647,10 +647,10 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.ObjOptMustNe(res.JSON, "foo", true)
 
 	// Exist checks
-	// //////////////////////////////////////////////////
-	nTD = NewTD(td, "Exists checks")
+	//////////////////////////////////////////////////
+	nTD = td.NewTD("Exists checks")
 
-	nnTD = NewTD(nTD, "MUST")
+	nnTD = nTD.NewTD("MUST")
 	nnTD.ObjMustExist(res.JSON, "xid")             // any type
 	nnTD.ObjMustExist(res.JSON, "registryid", "")  // string
 	nnTD.ObjMustExist(res.JSON, "epoch", 5)        // int
@@ -670,7 +670,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.Expect(FAIL)
 	nnTD.ObjMustExist(res.JSON, "epoch", "foo") // bad type
 
-	nnTD = NewTD(nTD, "SHOULD")
+	nnTD = nTD.NewTD("SHOULD")
 	nnTD.ObjShouldExist(res.JSON, "xid")             // any type
 	nnTD.ObjShouldExist(res.JSON, "registryid", "")  // string
 	nnTD.ObjShouldExist(res.JSON, "epoch", 5)        // int
@@ -690,7 +690,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.Expect(FAIL)
 	nnTD.ObjShouldExist(res.JSON, "epoch", "foo") // bad type
 
-	nnTD = NewTD(nTD, "MAY")
+	nnTD = nTD.NewTD("MAY")
 	nnTD.ObjMayExist(res.JSON, "xid")             // any type
 	nnTD.ObjMayExist(res.JSON, "registryid", "")  // string
 	nnTD.ObjMayExist(res.JSON, "epoch", 5)        // int
@@ -707,7 +707,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 
 	// ----
 
-	nnTD = NewTD(nTD, "MUST NOT")
+	nnTD = nTD.NewTD("MUST NOT")
 	nnTD.Expect(FAIL)
 	nnTD.ObjMustNotExist(res.JSON, "xid") // any type
 	nnTD.Expect(FAIL)
@@ -724,7 +724,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.Expect(FAIL)
 	nnTD.ObjMustNotExist(res.JSON, "xid", 5) // bad type
 
-	nnTD = NewTD(nTD, "SHOULD NOT")
+	nnTD = nTD.NewTD("SHOULD NOT")
 	nnTD.Expect(WARN)
 	nnTD.ObjShouldNotExist(res.JSON, "xid") // any type
 	nnTD.Expect(WARN)
@@ -743,7 +743,7 @@ func (ctests *CTests) TDUtils(td *TD) {
 	nnTD.Expect(FAIL)
 	nnTD.ObjShouldNotExist(res.JSON, "xid", 5) // bad type
 
-	nnTD = NewTD(nTD, "MAY NOT")
+	nnTD = nTD.NewTD("MAY NOT")
 	nnTD.ObjMayNotExist(res.JSON, "xid")             // any type
 	nnTD.ObjMayNotExist(res.JSON, "registryid", "")  // string
 	nnTD.ObjMayNotExist(res.JSON, "epoch", 5)        // int
